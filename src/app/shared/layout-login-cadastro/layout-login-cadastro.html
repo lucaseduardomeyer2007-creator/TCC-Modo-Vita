@@ -1,0 +1,49 @@
+<div class="auth">
+  <!-- ===== Painel esquerdo (marca) ===== -->
+  <aside class="painel">
+    <div class="logo">
+      <span class="logo-icone">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21s-7-4.4-9.3-9C1.2 8.9 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 20.8 8.9 19.3 12 17 16.6 12 21 12 21Z" />
+        </svg>
+      </span>
+      <span class="logo-nome">Modo Vitta</span>
+    </div>
+
+    <h1 class="titulo">Mais tempo para o que importa: sua família.</h1>
+    <p class="subtitulo">Rotina, finanças e cuidado em um só lugar.</p>
+
+    <div class="ilustracao">
+      <div class="blob blob-escuro"></div>
+      <div class="blob blob-claro"></div>
+      <div class="foto">
+        @if (temFoto()) {
+          <img src="images/familia.jpg" alt="Família sorrindo junta" (error)="temFoto.set(false)" />
+        } @else {
+          <span class="foto-vazia">Coloque a foto em<br /><code>public/images/familia.jpg</code></span>
+        }
+      </div>
+
+      <div class="card-cuidado">
+        <span class="card-icone">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21s-7-4.4-9.3-9C1.2 8.9 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 20.8 8.9 19.3 12 17 16.6 12 21 12 21Z" />
+          </svg>
+        </span>
+        <div>
+          <strong>Cada cuidado conta.</strong>
+          <small>Você não está sozinho(a).</small>
+        </div>
+      </div>
+    </div>
+
+    <p class="rodape">Feito para todas as gerações. Simples para toda a família.</p>
+  </aside>
+
+  <!-- ===== Área do formulário ===== -->
+  <main class="conteudo">
+    <div class="caixa">
+      <ng-content />
+    </div>
+  </main>
+</div>

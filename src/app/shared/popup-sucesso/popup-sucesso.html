@@ -1,0 +1,12 @@
+<div class="fundo" (click)="fechar.emit()">
+  <div class="popup" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+    <span class="icone">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>
+    </span>
+    <h3>{{ titulo() }}</h3>
+    @if (mensagem()) {
+      <p>{{ mensagem() }}</p>
+    }
+    <button type="button" (click)="fechar.emit()">OK</button>
+  </div>
+</div>

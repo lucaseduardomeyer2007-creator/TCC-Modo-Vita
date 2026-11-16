@@ -1,0 +1,48 @@
+/* ===== Modo Vitta — estilos globais ===== */
+:root {
+  --verde-escuro: #0b5a2e;
+  --verde: #127a3f;
+  --verde-medio: #1f9d55;
+  --verde-claro: #3fc46b;
+  --verde-suave: #e6f5ec;
+  --texto: #1c2321;
+  --texto-suave: #6b7570;
+  --borda: #e3e7e5;
+  --campo: #f3f5f4;
+  --branco: #ffffff;
+  --raio: 8px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--texto);
+  background: var(--branco);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--verde);
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+button,
+input {
+  font-family: inherit;
+}

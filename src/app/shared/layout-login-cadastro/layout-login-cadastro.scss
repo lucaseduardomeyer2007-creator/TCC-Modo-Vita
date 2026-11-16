@@ -1,0 +1,185 @@
+.auth {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  min-height: 100vh;
+}
+
+/* ===== Painel esquerdo ===== */
+.painel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 40px 48px;
+  overflow: hidden;
+  color: var(--branco);
+  background: linear-gradient(160deg, var(--verde) 0%, var(--verde-escuro) 100%);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.logo-icone {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--branco);
+
+  svg {
+    width: 18px;
+    height: 18px;
+    fill: var(--verde);
+  }
+}
+
+.titulo {
+  margin: 40px 0 8px;
+  max-width: 440px;
+  font-size: clamp(1.8rem, 2.6vw, 2.4rem);
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.subtitulo {
+  margin: 0;
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+/* ===== Ilustração com blobs ===== */
+.ilustracao {
+  position: relative;
+  flex: 1;
+  min-height: 360px;
+  margin: 32px 0 24px;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 58% 42% 55% 45% / 50% 55% 45% 50%;
+}
+
+.blob-escuro {
+  inset: 2% 4% 10% 22%;
+  background: #0a4a26;
+  transform: rotate(-12deg);
+}
+
+.blob-claro {
+  inset: 18% 30% 0 -10%;
+  background: var(--verde-claro);
+  transform: rotate(18deg);
+}
+
+.foto {
+  position: absolute;
+  inset: 8% 26% 6% -2%; /* foto um pouco mais para a esquerda */
+  overflow: hidden;
+  border-radius: 46% 54% 42% 58% / 52% 44% 56% 48%;
+  background: rgba(255, 255, 255, 0.15);
+  display: grid;
+  place-items: center;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.foto-vazia {
+  text-align: center;
+  font-size: 0.8rem;
+  opacity: 0.9;
+
+  code {
+    font-size: 0.75rem;
+  }
+}
+
+.card-cuidado {
+  position: absolute;
+  right: 6%;
+  bottom: 10%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: var(--branco);
+  color: var(--texto);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+
+  strong {
+    display: block;
+    color: var(--verde);
+    font-size: 0.85rem;
+  }
+
+  small {
+    color: var(--texto-suave);
+    font-size: 0.72rem;
+  }
+}
+
+.card-icone {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--verde-suave);
+
+  svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: var(--verde);
+    stroke-width: 2;
+  }
+}
+
+.rodape {
+  margin: 0;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+/* ===== Área do formulário ===== */
+.conteudo {
+  display: grid;
+  place-items: center;
+  padding: 48px 24px;
+  background: var(--branco);
+}
+
+.caixa {
+  width: 100%;
+  max-width: 420px;
+}
+
+/* ===== Responsivo (celular/tablet) ===== */
+@media (max-width: 900px) {
+  .auth {
+    grid-template-columns: 1fr;
+  }
+
+  .painel {
+    padding: 28px 24px;
+  }
+
+  .titulo {
+    margin-top: 24px;
+  }
+
+  .ilustracao,
+  .rodape {
+    display: none;
+  }
+}
