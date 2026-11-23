@@ -66,5 +66,5 @@
 </app-layout-login-cadastro>
 
 @if (sucesso()) {
-  <app-popup-sucesso titulo="Login realizado com sucesso!" mensagem="Bem-vindo(a) de volta ao Modo Vitta." (fechar)="sucesso.set(false)" />
+  <app-popup-sucesso titulo="Login realizado com sucesso!" mensagem="Bem-vindo(a) de volta ao Modo Vitta." (fechar)="irParaHome()" />
 }

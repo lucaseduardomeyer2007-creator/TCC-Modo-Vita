@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { LayoutLoginCadastro } from '../../shared/layout-login-cadastro/layout-login-cadastro';
 import { PopupSucesso } from '../../shared/popup-sucesso/popup-sucesso';
 
@@ -16,6 +16,9 @@ export class Login {
   protected manterConectado = false;
   protected readonly mostrarSenha = signal(false);
   protected readonly sucesso = signal(false);
+  private timerHome?: ReturnType<typeof setTimeout>;
+
+  constructor(private readonly router: Router) {}
 
   protected entrar(form: NgForm): void {
     // Só continua se o e-mail estiver preenchido e em formato válido.
@@ -24,6 +27,14 @@ export class Login {
     // Apenas visual por enquanto — a integração com o back-end vem depois.
     console.log('Login (visual):', { email: this.email, manterConectado: this.manterConectado });
     this.sucesso.set(true);
+    // Mostra o pop-up por um instante e segue para a Home.
+    this.timerHome = setTimeout(() => this.irParaHome(), 1500);
+  }
+
+  protected irParaHome(): void {
+    clearTimeout(this.timerHome);
+    this.sucesso.set(false);
+    this.router.navigate(['/home']);
   }
 
   protected entrarComGoogle(): void {

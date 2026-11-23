@@ -1,0 +1,385 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+small {
+  color: var(--texto-suave);
+  font-size: 0.7rem;
+}
+
+/* ===== Saudação ===== */
+.saudacao {
+  h1 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 700;
+  }
+
+  .sol {
+    color: #f2b630;
+    font-size: 1.4rem;
+  }
+
+  p {
+    margin: 4px 0 0;
+    color: var(--texto-suave);
+    font-size: 0.8rem;
+  }
+}
+
+/* ===== Destaque verde ===== */
+.destaque {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 28px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--verde-escuro) 0%, #0a4a26 100%);
+  color: var(--branco);
+
+  h2 {
+    margin: 10px 0 6px;
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.78rem;
+    opacity: 0.85;
+  }
+}
+
+.destaque-texto {
+  flex: 1;
+  min-width: 0;
+}
+
+.selo {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--verde-suave);
+  color: var(--verde-escuro);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.membros {
+  display: flex;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.membro {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--branco);
+  color: var(--verde);
+  font-size: 0.62rem;
+  font-weight: 600;
+}
+
+.destaque-casa {
+  width: 72px;
+  height: 72px;
+  fill: none;
+  stroke: var(--verde-claro);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  opacity: 0.6;
+}
+
+.btn-claro {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--branco);
+  color: var(--verde-escuro);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--verde-suave);
+  }
+}
+
+/* ===== Cards ===== */
+.card {
+  padding: 20px;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  background: var(--branco);
+}
+
+.resumo {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.card-resumo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--texto-suave);
+    font-size: 0.75rem;
+
+    app-icone {
+      color: var(--verde-medio);
+      font-size: 1rem;
+    }
+  }
+
+  strong {
+    font-size: 1.4rem;
+    font-weight: 700;
+  }
+}
+
+/* ===== Grade principal ===== */
+.grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.card-topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+
+  a {
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+}
+
+.lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--borda);
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  .clicavel {
+    cursor: pointer;
+  }
+
+  .vazio {
+    padding: 20px 0;
+    border: 0;
+  }
+}
+
+.item-icone {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: var(--verde-suave);
+  color: var(--verde);
+  font-size: 1rem;
+}
+
+.item-texto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+
+  strong {
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+}
+
+.tag {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--verde-suave);
+  color: var(--verde);
+  font-size: 0.62rem;
+  font-weight: 600;
+}
+
+.horario {
+  color: var(--verde);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.chevron {
+  color: var(--texto-suave);
+}
+
+/* ===== Pequenas tarefas ===== */
+.progresso-linha {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.progresso {
+  flex: 1;
+}
+
+.progresso-rotulo {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.barra {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--campo);
+  overflow: hidden;
+}
+
+.barra-cheia {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--verde-medio);
+  transition: width 0.3s;
+}
+
+.btn-contorno {
+  padding: 9px 14px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: var(--branco);
+  color: var(--texto);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--campo);
+  }
+}
+
+.pequenas-texto {
+  display: block;
+  margin-top: 12px;
+}
+
+/* ===== Assistente ===== */
+.assistente {
+  display: flex;
+  flex-direction: column;
+  background: var(--verde-suave);
+  border-color: transparent;
+}
+
+.assistente-sub {
+  margin-top: 2px;
+}
+
+.pergunta {
+  margin: 14px 0 6px;
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+.assistente-texto {
+  margin: 0 0 16px;
+  color: var(--texto-suave);
+  font-size: 0.72rem;
+}
+
+.btn-verde {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--verde);
+  color: var(--branco);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--verde-escuro);
+  }
+}
+
+/* ===== Responsivo ===== */
+@media (max-width: 1100px) {
+  .resumo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .grade {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .destaque {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px;
+  }
+
+  .destaque-casa {
+    display: none;
+  }
+
+  .resumo {
+    grid-template-columns: 1fr;
+  }
+
+  .progresso-linha {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

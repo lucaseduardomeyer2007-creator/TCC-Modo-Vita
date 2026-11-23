@@ -1,0 +1,170 @@
+<!-- ===== Saudação ===== -->
+<section class="saudacao">
+  <h1>
+    Bom dia{{ nomeUsuario() ? ', ' + nomeUsuario() : '' }}
+    <app-icone nome="sol" class="sol" />
+  </h1>
+  <p>Vamos cuidar do dia, juntos.</p>
+</section>
+
+<!-- ===== Destaque ===== -->
+<section class="destaque">
+  <div class="destaque-texto">
+    @if (familia().nome) {
+      <span class="selo">Família {{ familia().nome }}</span>
+    }
+    <h2>Tudo conectado. Mais tranquilidade.</h2>
+    <p>
+      @if (tarefasPendentes() > 0) {
+        Seu dia tem {{ tarefasPendentes() }} tarefas pendentes.
+      } @else {
+        Nenhuma tarefa pendente para hoje.
+      }
+    </p>
+    @if (familia().membros.length) {
+      <div class="membros">
+        @for (m of familia().membros; track m.nome) {
+          <span class="membro">{{ m.iniciais }}</span>
+        }
+      </div>
+    }
+  </div>
+
+  <svg class="destaque-casa" viewBox="0 0 64 64" aria-hidden="true">
+    <path d="M8 30 32 10l24 20" /><path d="M14 26v28h36V26" /><path d="M27 54V40h10v14" />
+  </svg>
+
+  <button type="button" class="btn-claro">
+    <app-icone nome="seta-direita" /> Ver rotina de hoje
+  </button>
+</section>
+
+<!-- ===== Cards de resumo ===== -->
+<section class="resumo">
+  <article class="card card-resumo">
+    <header><span>Tarefas de hoje</span><app-icone nome="tarefas" /></header>
+    <strong>{{ resumo().tarefasConcluidas }} de {{ resumo().tarefasTotal }}</strong>
+    <small>{{ resumo().tarefasTotal ? tarefasPendentes() + ' pendentes' : 'Nenhuma tarefa cadastrada' }}</small>
+  </article>
+
+  <article class="card card-resumo">
+    <header><span>Disponível no mês</span><app-icone nome="carteira" /></header>
+    <strong>{{ saldoFormatado() }}</strong>
+    <small>{{ resumo().saldoMes === null ? 'Sem receitas ou despesas registradas' : 'Receitas menos despesas registradas' }}</small>
+  </article>
+
+  <article class="card card-resumo">
+    <header><span>Próximo compromisso</span><app-icone nome="calendario" /></header>
+    <strong>{{ resumo().proximoCompromisso?.quando ?? '—' }}</strong>
+    <small>{{ resumo().proximoCompromisso?.descricao ?? 'Nenhum compromisso agendado' }}</small>
+  </article>
+
+  <article class="card card-resumo">
+    <header><span>Cuidados de hoje</span><app-icone nome="coracao" /></header>
+    <strong>{{ resumo().cuidadosFeitos }} de {{ resumo().cuidadosTotal }}</strong>
+    <small>{{ resumo().cuidadosTotal ? 'Próximo registro em breve' : 'Nenhum cuidado registrado' }}</small>
+  </article>
+</section>
+
+<!-- ===== Grade principal ===== -->
+<div class="grade">
+  <!-- Seu dia em família -->
+  <article class="card dia">
+    <header class="card-topo">
+      <div>
+        <h3>Seu dia em família</h3>
+        <small>Hoje</small>
+      </div>
+      <a href="#" (click)="$event.preventDefault()">Abrir calendário</a>
+    </header>
+
+    <ul class="lista">
+      @for (t of tarefasDoDia(); track t.titulo) {
+        <li>
+          <span class="item-icone"><app-icone [nome]="t.icone" /></span>
+          <div class="item-texto">
+            <strong>{{ t.titulo }}</strong>
+            <small>{{ t.detalhe }}</small>
+          </div>
+          @if (t.concluida) {
+            <span class="tag">Concluído</span>
+          } @else {
+            <span class="horario">{{ t.horario }}</span>
+          }
+        </li>
+      } @empty {
+        <li class="vazio">
+          <span class="item-icone"><app-icone nome="calendario" /></span>
+          <div class="item-texto">
+            <strong>Nada programado para hoje</strong>
+            <small>As atividades da família aparecerão aqui.</small>
+          </div>
+        </li>
+      }
+    </ul>
+  </article>
+
+  <!-- Lembretes importantes -->
+  <article class="card lembretes">
+    <header class="card-topo">
+      <h3>Lembretes importantes</h3>
+      @if (lembretes().length) {
+        <a href="#" (click)="$event.preventDefault()">Ver {{ lembretes().length }} novos</a>
+      }
+    </header>
+
+    <ul class="lista">
+      @for (l of lembretes(); track l.titulo) {
+        <li class="clicavel">
+          <span class="item-icone"><app-icone [nome]="l.icone" /></span>
+          <div class="item-texto">
+            <strong>{{ l.titulo }}</strong>
+            <small>{{ l.detalhe }}</small>
+          </div>
+          <app-icone nome="chevron" class="chevron" />
+        </li>
+      } @empty {
+        <li class="vazio">
+          <span class="item-icone"><app-icone nome="sino" /></span>
+          <div class="item-texto">
+            <strong>Nenhum lembrete</strong>
+            <small>Avisos importantes aparecerão aqui.</small>
+          </div>
+        </li>
+      }
+    </ul>
+  </article>
+
+  <!-- Pequenas tarefas -->
+  <article class="card pequenas">
+    <header class="card-topo">
+      <h3>Pequenas tarefas, grandes cuidados</h3>
+      <a href="#" (click)="$event.preventDefault()">Ver todas</a>
+    </header>
+
+    <div class="progresso-linha">
+      <div class="progresso">
+        <div class="progresso-rotulo">
+          <small>Progresso do dia</small>
+          <small>{{ progresso() }}%</small>
+        </div>
+        <div class="barra"><div class="barra-cheia" [style.width.%]="progresso()"></div></div>
+      </div>
+      <button type="button" class="btn-contorno">Abrir tarefas</button>
+    </div>
+    <small class="pequenas-texto">
+      {{ pequenasTarefas().total ? pequenasTarefas().feitas + ' de ' + pequenasTarefas().total + ' tarefas feitas.' : 'Nenhuma tarefa dividida na família ainda.' }}
+    </small>
+  </article>
+
+  <!-- Assistente -->
+  <article class="card assistente">
+    <h3>Uma ajuda para organizar</h3>
+    <small class="assistente-sub">Assistente Vitta • IA</small>
+    <p class="pergunta">"O que precisamos lembrar esta semana?"</p>
+    <p class="assistente-texto">Consulte o resumo dos compromissos e tarefas da sua família. Você decide o que fazer.</p>
+    <button type="button" class="btn-verde">
+      <app-icone nome="brilho" /> Perguntar ao assistente
+    </button>
+  </article>
+</div>

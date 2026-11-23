@@ -1,0 +1,113 @@
+<div class="app" [class.menu-aberto]="menuAberto()">
+  <!-- ===== Menu lateral ===== -->
+  <aside class="lateral">
+    <div class="logo">
+      <span class="logo-icone">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-8-4.9-8-11a4.6 4.6 0 0 1 8-3.1A4.6 4.6 0 0 1 20 10c0 6.1-8 11-8 11Z" /></svg>
+      </span>
+      Modo Vitta
+      <button type="button" class="btn-fechar-menu" (click)="menuAberto.set(false)" aria-label="Fechar menu">
+        <app-icone nome="fechar" />
+      </button>
+    </div>
+
+    <button type="button" class="seletor-familia">
+      <span class="seletor-icone"><app-icone nome="home" /></span>
+      <span class="seletor-texto">
+        <strong>{{ familia().nome || 'Sua família' }}</strong>
+        <small>{{ familia().nome ? 'Seu espaço familiar' : 'Nenhuma família ainda' }}</small>
+      </span>
+      <app-icone nome="chevron-baixo" class="seletor-seta" />
+    </button>
+
+    <nav class="nav">
+      @for (item of menu; track item.rotulo) {
+        @if (item.rota) {
+          <a class="nav-item" [routerLink]="item.rota" routerLinkActive="ativo" (click)="menuAberto.set(false)">
+            <app-icone [nome]="item.icone" />
+            {{ item.rotulo }}
+          </a>
+        } @else {
+          <a class="nav-item" href="#" (click)="$event.preventDefault()" title="Em breve">
+            <app-icone [nome]="item.icone" />
+            {{ item.rotulo }}
+            @if (item.rotulo === 'Notificações' && notificacoes() > 0) {
+              <span class="badge">{{ notificacoes() }}</span>
+            }
+          </a>
+        }
+      }
+    </nav>
+
+    <div class="lateral-rodape">
+      <div class="sintonia">
+        <strong><app-icone nome="sintonia" /> Família em sintonia</strong>
+        <small>Nenhuma atualização ainda</small>
+      </div>
+
+      <a class="nav-item" href="#" (click)="$event.preventDefault()"><app-icone nome="config" /> Configurações</a>
+      <a class="nav-item" href="#" (click)="$event.preventDefault()"><app-icone nome="suporte" /> Suporte / Contato</a>
+
+      <div class="perfil">
+        <span class="avatar">
+          @if (usuario().iniciais) {
+            {{ usuario().iniciais }}
+          } @else {
+            <app-icone nome="usuario" />
+          }
+        </span>
+        <span class="perfil-texto">
+          <strong>{{ usuario().nome || 'Seu perfil' }}</strong>
+          <small>Meu perfil</small>
+        </span>
+        <button type="button" class="btn-sair" (click)="sair()" aria-label="Sair" title="Sair">
+          <app-icone nome="sair" />
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Fundo escuro do menu no celular -->
+  <div class="sombra" (click)="menuAberto.set(false)"></div>
+
+  <!-- ===== Área principal ===== -->
+  <div class="principal">
+    <header class="topo">
+      <button type="button" class="btn-menu" (click)="menuAberto.set(true)" aria-label="Abrir menu">
+        <app-icone nome="menu" />
+      </button>
+
+      <p class="trilha">Seu espaço familiar / <strong>Home</strong></p>
+
+      <label class="busca">
+        <app-icone nome="busca" />
+        <input type="search" placeholder="Buscar na família" />
+        <kbd>Ctrl K</kbd>
+      </label>
+
+      <button type="button" class="btn-icone" aria-label="Notificações">
+        <app-icone nome="sino" />
+      </button>
+      <span class="avatar avatar-topo">
+        @if (usuario().iniciais) {
+          {{ usuario().iniciais }}
+        } @else {
+          <app-icone nome="usuario" />
+        }
+      </span>
+    </header>
+
+    <main class="conteudo">
+      <router-outlet />
+    </main>
+
+    <footer class="rodape">
+      <span>Modo Vitta • Cuidar da vida, juntos.</span>
+      <nav>
+        <a href="#" (click)="$event.preventDefault()">Privacidade</a>
+        <a href="#" (click)="$event.preventDefault()">Ajuda</a>
+        <span>Português (Brasil)</span>
+      </nav>
+    </footer>
+  </div>
+</div>
