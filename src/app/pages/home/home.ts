@@ -1,4 +1,5 @@
 import { Component, computed, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Icone } from '../../shared/icone/icone';
 
 /** Item da lista "Seu dia em família". */
@@ -29,7 +30,7 @@ export interface ResumoDia {
 
 @Component({
   selector: 'app-home',
-  imports: [Icone],
+  imports: [Icone, RouterLink],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })

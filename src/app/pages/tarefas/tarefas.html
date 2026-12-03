@@ -1,0 +1,114 @@
+<!-- ===== Cabeçalho ===== -->
+<section class="pagina-cabecalho">
+  <div>
+    <h1>Cada um faz um pouco. Juntos, fazemos mais.</h1>
+    <p>Responsabilidades claras para a vida do dia a dia.</p>
+  </div>
+  <button type="button" class="btn-verde" (click)="avisar('Tarefa criada com sucesso!')"><app-icone nome="mais" /> Nova tarefa</button>
+</section>
+
+<!-- ===== Resumo ===== -->
+<section class="resumo-cards">
+  <article class="card card-resumo">
+    <header><span>Tarefas de hoje</span><app-icone nome="tarefas" /></header>
+    <strong>{{ tarefas().length }}</strong>
+    <small>{{ tarefas().length ? 'Distribuídas entre a família' : 'Nenhuma tarefa cadastrada' }}</small>
+  </article>
+  <article class="card card-resumo">
+    <header><span>Concluídas</span><app-icone nome="check" /></header>
+    <strong>{{ concluidas().length }}</strong>
+    <small>{{ concluidas().length ? 'Bom trabalho, família!' : 'Nada concluído ainda' }}</small>
+  </article>
+  <article class="card card-resumo">
+    <header><span>Pendentes</span><app-icone nome="relogio" /></header>
+    <strong>{{ pendentes().length }}</strong>
+    <small>{{ pendentes().length ? 'Ainda para hoje' : 'Nenhuma pendência' }}</small>
+  </article>
+</section>
+
+<!-- ===== Filtros ===== -->
+<section class="filtros">
+  <div class="abas" role="tablist">
+    <button type="button" [class.ativa]="aba() === 'todas'" (click)="aba.set('todas')">
+      Todas ({{ tarefas().length }})
+    </button>
+    <button type="button" [class.ativa]="aba() === 'pendentes'" (click)="aba.set('pendentes')">
+      Pendentes ({{ pendentes().length }})
+    </button>
+    <button type="button" [class.ativa]="aba() === 'concluidas'" (click)="aba.set('concluidas')">
+      Concluídas ({{ concluidas().length }})
+    </button>
+  </div>
+  <div class="pagina-acoes">
+    <button type="button" class="btn-contorno"><app-icone nome="familia" /> Ver por pessoa</button>
+    <button type="button" class="btn-contorno"><app-icone nome="calendario" /> Hoje</button>
+  </div>
+</section>
+
+<!-- ===== Lista + Detalhe ===== -->
+<div class="grade">
+  <article class="card">
+    <header class="card-topo">
+      <div>
+        <h3>Tarefas de hoje</h3>
+        <small>Marque o que já foi feito.</small>
+      </div>
+    </header>
+
+    <ul class="lista">
+      @for (t of tarefasVisiveis(); track t.titulo) {
+        <li>
+          <span class="caixa" [class.marcada]="t.status === 'Concluída'"><app-icone nome="check" /></span>
+          <span class="item-icone"><app-icone [nome]="t.icone" /></span>
+          <div class="item-texto">
+            <strong>{{ t.titulo }}</strong>
+            <small>{{ t.responsavel }} • {{ t.horario }} • {{ t.repeticao }}</small>
+          </div>
+          <span class="tag" [class.tag-neutra]="t.status !== 'Concluída'">{{ t.status }}</span>
+        </li>
+      } @empty {
+        <li class="sem-borda">
+          <div class="estado-vazio">
+            <span class="item-icone"><app-icone nome="tarefas" /></span>
+            <strong>Nenhuma tarefa por aqui</strong>
+            <small>Crie tarefas e divida as responsabilidades da casa.</small>
+          </div>
+        </li>
+      }
+    </ul>
+  </article>
+
+  <aside class="card detalhe">
+    <div class="estado-vazio">
+      <span class="item-icone"><app-icone nome="editar" /></span>
+      <strong>Nenhuma tarefa selecionada</strong>
+      <small>Escolha uma tarefa da lista para ver o responsável, data, horário e repetição.</small>
+    </div>
+  </aside>
+</div>
+
+<!-- ===== Distribuição ===== -->
+<article class="card">
+  <header class="card-topo">
+    <h3>Distribuição de hoje</h3>
+  </header>
+
+  <div class="distribuicao">
+    @for (d of distribuicao(); track d.nome) {
+      <div class="pessoa">
+        <span class="pessoa-avatar">{{ d.iniciais }}</span>
+        <div class="item-texto">
+          <strong>{{ d.nome }}</strong>
+          <small>{{ d.feitas }} de {{ d.total }} feitas</small>
+        </div>
+      </div>
+    } @empty {
+      <small>Quando houver tarefas, você verá quantas ficaram com cada pessoa.</small>
+    }
+  </div>
+</article>
+
+<!-- ===== Pop-up de sucesso (simulação, sem back-end) ===== -->
+@if (aviso(); as a) {
+  <app-popup-sucesso [titulo]="a.titulo" [mensagem]="a.mensagem" (fechar)="aviso.set(null)" />
+}

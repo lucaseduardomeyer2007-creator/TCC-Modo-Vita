@@ -1,0 +1,331 @@
+/*
+ * ===== Estilos compartilhados das páginas logadas =====
+ * Carregado uma vez em src/styles.scss e usado por Família, Tarefas, Rotina,
+ * Calendário e Financeiro. Tudo fica dentro de `.conteudo` (área principal do
+ * LayoutApp) para não afetar Login e Cadastro.
+ */
+.conteudo {
+  h3 {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  small {
+    color: var(--texto-suave);
+    font-size: 0.7rem;
+  }
+
+  /* ----- Cabeçalho da página (título + botão principal) ----- */
+  .pagina-cabecalho {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+
+    h1 {
+      margin: 0;
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 4px 0 0;
+      color: var(--texto-suave);
+      font-size: 0.8rem;
+    }
+  }
+
+  .pagina-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* ----- Cards ----- */
+  .card {
+    padding: 20px;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    background: var(--branco);
+  }
+
+  .card-verde {
+    border-color: transparent;
+    background: var(--verde-suave);
+  }
+
+  .card-topo {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+
+    a {
+      font-size: 0.72rem;
+      white-space: nowrap;
+    }
+  }
+
+  /* Linha de cards de resumo (números no topo das páginas) */
+  .resumo-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .card-resumo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--texto-suave);
+      font-size: 0.75rem;
+
+      app-icone {
+        color: var(--verde-medio);
+        font-size: 1rem;
+      }
+    }
+
+    strong {
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+  }
+
+  /* ----- Listas ----- */
+  .lista {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--borda);
+
+      &:last-child {
+        border-bottom: 0;
+      }
+    }
+  }
+
+  .item-icone {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: var(--verde-suave);
+    color: var(--verde);
+    font-size: 1rem;
+  }
+
+  .item-texto {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+
+    strong {
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+  }
+
+  .tag {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--verde-suave);
+    color: var(--verde);
+    font-size: 0.62rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* Bloco mostrado quando ainda não há dados */
+  .estado-vazio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 28px 16px;
+    text-align: center;
+
+    .item-icone {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 4px;
+      font-size: 1.2rem;
+    }
+
+    strong {
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+  }
+
+  /* ----- Botões ----- */
+  .btn-verde,
+  .btn-contorno {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none; // também usados em <a> (links com cara de botão)
+    cursor: pointer;
+  }
+
+  .btn-verde {
+    border: 0;
+    background: var(--verde);
+    color: var(--branco);
+
+    &:hover {
+      background: var(--verde-escuro);
+    }
+  }
+
+  .btn-contorno {
+    border: 1px solid var(--borda);
+    background: var(--branco);
+    color: var(--texto);
+    font-weight: 500;
+
+    &:hover {
+      background: var(--campo);
+    }
+  }
+
+  .btn-icone-pequeno {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    background: var(--branco);
+    color: var(--texto);
+    cursor: pointer;
+
+    &:hover {
+      background: var(--campo);
+    }
+  }
+
+  /* ----- Abas (Todas / Pendentes / Concluídas ...) ----- */
+  .abas {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    background: var(--branco);
+
+    button {
+      padding: 7px 14px;
+      border: 0;
+      border-radius: 7px;
+      background: none;
+      color: var(--texto-suave);
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+
+      &.ativa {
+        background: var(--verde-suave);
+        color: var(--verde-escuro);
+        font-weight: 600;
+      }
+    }
+  }
+
+  /* ----- Barra de progresso ----- */
+  .barra {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--campo);
+    overflow: hidden;
+  }
+
+  .barra-cheia {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--verde-medio);
+    transition: width 0.3s;
+  }
+
+  /* ----- Campos de formulário ----- */
+  .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.72rem;
+    font-weight: 500;
+
+    input,
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--borda);
+      border-radius: 8px;
+      background: var(--campo);
+      color: var(--texto);
+      font: inherit;
+      font-weight: 400;
+
+      &:focus {
+        outline: 2px solid var(--verde-claro);
+        outline-offset: -1px;
+      }
+    }
+  }
+
+  /* ----- Tabelas ----- */
+  .tabela-rolagem {
+    overflow-x: auto;
+  }
+
+  .tabela {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.75rem;
+
+    th {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--borda);
+      color: var(--texto-suave);
+      font-weight: 500;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 12px 8px;
+      border-bottom: 1px solid var(--borda);
+    }
+
+    .linha-vazia td {
+      padding: 24px 8px;
+      border-bottom: 0;
+      color: var(--texto-suave);
+      text-align: center;
+    }
+  }
+}

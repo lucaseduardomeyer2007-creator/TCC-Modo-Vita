@@ -2,6 +2,11 @@ import { Routes } from '@angular/router';
 import { Login } from './pages/login/login';
 import { Cadastro } from './pages/cadastro/cadastro';
 import { Home } from './pages/home/home';
+import { Familia } from './pages/familia/familia';
+import { Tarefas } from './pages/tarefas/tarefas';
+import { Rotina } from './pages/rotina/rotina';
+import { Calendario } from './pages/calendario/calendario';
+import { Financeiro } from './pages/financeiro/financeiro';
 import { LayoutApp } from './shared/layout-app/layout-app';
 
 export const routes: Routes = [
@@ -10,11 +15,18 @@ export const routes: Routes = [
   { path: 'cadastro', component: Cadastro, title: 'Criar conta | Modo Vitta' },
 
   // Telas logadas: todas usam o LayoutApp (menu lateral + topo + rodapé).
-  // Novas páginas (Família, Financeiro, ...) entram aqui em "children".
+  // Novas páginas (ex.: Saúde) entram aqui em "children".
   {
     path: '',
     component: LayoutApp,
-    children: [{ path: 'home', component: Home, title: 'Home | Modo Vitta' }],
+    children: [
+      { path: 'home', component: Home, title: 'Home | Modo Vitta' },
+      { path: 'familia', component: Familia, title: 'Família | Modo Vitta' },
+      { path: 'financeiro', component: Financeiro, title: 'Financeiro | Modo Vitta' },
+      { path: 'rotina', component: Rotina, title: 'Rotina | Modo Vitta' },
+      { path: 'calendario', component: Calendario, title: 'Calendário | Modo Vitta' },
+      { path: 'tarefas', component: Tarefas, title: 'Tarefas | Modo Vitta' },
+    ],
   },
 
   { path: '**', redirectTo: 'login' },

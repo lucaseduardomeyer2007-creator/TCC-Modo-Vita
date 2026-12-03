@@ -1,6 +1,15 @@
 import { Component, input, output } from '@angular/core';
 
-/** Pop-up simples de sucesso, usado no Login e no Cadastro. */
+/** Texto do pop-up. As páginas guardam um `signal<Aviso | null>`: null = fechado. */
+export interface Aviso {
+  titulo: string;
+  mensagem: string;
+}
+
+/**
+ * Pop-up simples de sucesso, usado no Login, no Cadastro e nos botões de ação
+ * das páginas logadas (Convidar pessoa, Nova tarefa, Nova transação...).
+ */
 @Component({
   selector: 'app-popup-sucesso',
   templateUrl: './popup-sucesso.html',

@@ -33,6 +33,24 @@ import { Component, input } from '@angular/core';
         @case ('brilho') { <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" /> }
         @case ('sol') { <circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /> }
         @case ('usuario') { <circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" /> }
+        @case ('mais') { <path d="M12 5v14M5 12h14" /> }
+        @case ('enviar') { <path d="M21 3 10 14" /><path d="M21 3 14.5 21l-4.5-7-7-4.5Z" /> }
+        @case ('editar') { <path d="M4 20h4L19 9l-4-4L4 16Z" /><path d="m13.5 6.5 4 4" /> }
+        @case ('cadeado') { <rect x="5" y="10.5" width="14" height="10" rx="2" /><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" /> }
+        @case ('repetir') { <path d="M4 11V9a3 3 0 0 1 3-3h12M16 3l3 3-3 3" /><path d="M20 13v2a3 3 0 0 1-3 3H5M8 21l-3-3 3-3" /> }
+        @case ('check') { <path d="m5 12.5 4.5 4.5L19 7.5" /> }
+        @case ('chevron-esquerda') { <path d="m15 6-6 6 6 6" /> }
+        @case ('relogio') { <circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /> }
+        @case ('filtro') { <path d="M4 5h16l-6 7.5V19l-4 1.5v-8Z" /> }
+        @case ('exportar') { <path d="M12 4v11M7.5 8.5 12 4l4.5 4.5" /><path d="M5 14v5h14v-5" /> }
+        @case ('cofre') { <rect x="3.5" y="5" width="17" height="14" rx="2" /><circle cx="12" cy="12" r="3" /><path d="M12 9v.01M6.5 19v2M17.5 19v2" /> }
+        @case ('info') { <circle cx="12" cy="12" r="8.5" /><path d="M12 11v5M12 8h.01" /> }
+        @case ('escudo') { <path d="M12 3 5 6v5.5c0 4.4 3 8 7 9.5 4-1.5 7-5.1 7-9.5V6Z" /><path d="m9 12 2 2 4-4" /> }
+        @case ('lua') { <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" /> }
+        @case ('nuvem-sol') { <circle cx="9" cy="8" r="3" /><path d="M9 2.5v1M3.5 8h1M5 4l.7.7M13 4l-.7.7" /><path d="M8 19h9a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1.5A2.8 2.8 0 0 0 8 19Z" /> }
+        @case ('grafico') { <path d="M12 3a9 9 0 1 0 9 9h-9Z" /><path d="M15 3.5A9 9 0 0 1 20.5 9H15Z" /> }
+        @case ('tendencia-cima') { <path d="m4 16 6-6 4 4 6-6" /><path d="M15 8h5v5" /> }
+        @case ('tendencia-baixo') { <path d="m4 8 6 6 4-4 6 6" /><path d="M15 16h5v-5" /> }
         @case ('vazio') { <rect x="4" y="4" width="16" height="16" rx="3" /><path d="M8 12h8" /> }
       }
     </svg>

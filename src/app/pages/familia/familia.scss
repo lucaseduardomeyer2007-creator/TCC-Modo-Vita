@@ -1,0 +1,112 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ===== Membros ===== */
+.membros {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+.membros-vazio {
+  grid-column: 1 / -1;
+}
+
+.membro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+
+  p {
+    flex: 1;
+    margin: 8px 0 12px;
+    color: var(--texto-suave);
+    font-size: 0.72rem;
+  }
+
+  .tag {
+    margin-top: 6px;
+  }
+
+  .btn-contorno {
+    width: 100%;
+  }
+}
+
+.membro-avatar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: var(--verde-suave);
+  color: var(--verde);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.tag-neutra {
+  background: var(--campo);
+  color: var(--texto-suave);
+}
+
+/* ===== Grades de duas colunas ===== */
+.grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.nota {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+/* ===== Convite ===== */
+.convite {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.convite-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 16px 0 10px;
+}
+
+/* ===== Combinados ===== */
+.chevron {
+  color: var(--texto-suave);
+}
+
+/* ===== Organização ===== */
+.organizacao {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  .item-icone {
+    margin: 8px 0 4px;
+    background: var(--branco);
+  }
+
+  strong {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .grade {
+    grid-template-columns: 1fr;
+  }
+}

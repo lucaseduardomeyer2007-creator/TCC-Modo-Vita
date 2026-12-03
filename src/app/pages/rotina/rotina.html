@@ -1,0 +1,133 @@
+<!-- ===== Cabeçalho ===== -->
+<section class="pagina-cabecalho">
+  <div>
+    <h1>Uma rotina mais leve</h1>
+    <p>Distribua e dê conta do que importa, respeitando o tempo de cada pessoa.</p>
+  </div>
+  <button type="button" class="btn-verde" (click)="avisar('Atividade adicionada com sucesso!')"><app-icone nome="mais" /> Adicionar atividade</button>
+</section>
+
+<!-- ===== Visão + semana ===== -->
+<section class="barra-semana">
+  <div class="abas">
+    <button type="button" [class.ativa]="visao() === 'familia'" (click)="visao.set('familia')">Minha família</button>
+    <button type="button" [class.ativa]="visao() === 'minhas'" (click)="visao.set('minhas')">Só minhas atividades</button>
+  </div>
+
+  <div class="navegacao">
+    <button type="button" class="btn-icone-pequeno" (click)="mudarSemana(-1)" aria-label="Semana anterior">
+      <app-icone nome="chevron-esquerda" />
+    </button>
+    <span>{{ periodo() }}</span>
+    <button type="button" class="btn-icone-pequeno" (click)="mudarSemana(1)" aria-label="Próxima semana">
+      <app-icone nome="chevron" />
+    </button>
+    <button type="button" class="btn-contorno" (click)="irParaHoje()">Hoje</button>
+  </div>
+</section>
+
+<section class="dias">
+  @for (d of diasDaSemana(); track d.data.getTime()) {
+    <button type="button" class="dia" [class.ativo]="selecionado(d.data)" [class.hoje]="d.hoje" (click)="diaSelecionado.set(d.data)">
+      <small>{{ d.nome }}</small>
+      <strong>{{ d.data.getDate().toString().padStart(2, '0') }}</strong>
+    </button>
+  }
+</section>
+
+<!-- ===== Turnos + lateral ===== -->
+<div class="grade">
+  <div class="turnos">
+    @for (t of turnos(); track t.nome) {
+      <article class="card turno">
+        <header class="turno-topo">
+          <span class="item-icone"><app-icone [nome]="t.icone" /></span>
+          <div>
+            <h3>{{ t.nome }}</h3>
+            <small>{{ t.faixa }}</small>
+          </div>
+        </header>
+
+        <ul class="lista">
+          @for (a of t.atividades; track a.titulo) {
+            <li>
+              <div class="item-texto">
+                <strong>{{ a.titulo }}</strong>
+                <small>{{ a.horario }} • {{ a.responsavel }}</small>
+              </div>
+              @if (a.feita) {
+                <span class="tag">Feito</span>
+              }
+            </li>
+          } @empty {
+            <li class="turno-vazio">
+              <small>Nenhuma atividade {{ t.nome === 'Manhã' ? 'pela manhã' : t.nome === 'Tarde' ? 'à tarde' : 'à noite' }}.</small>
+            </li>
+          }
+        </ul>
+      </article>
+    }
+  </div>
+
+  <aside class="lateral">
+    <article class="card">
+      <h3>Hoje, em números</h3>
+      <div class="numeros">
+        <strong>{{ atividadesFeitas() }} de {{ totalAtividades() }} tarefas</strong>
+        <small>{{ progresso() }}%</small>
+      </div>
+      <div class="barra"><div class="barra-cheia" [style.width.%]="progresso()"></div></div>
+      <small class="bloco">
+        {{ totalAtividades() ? 'Continue assim, cada passo conta.' : 'Adicione atividades para acompanhar o dia.' }}
+      </small>
+      <a routerLink="/tarefas" class="btn-contorno largura-total">Ver tarefas</a>
+    </article>
+
+    <article class="card card-verde">
+      <h3>Prepare o amanhã</h3>
+      @if (proximoCompromisso(); as c) {
+        <strong class="bloco">{{ c.titulo }}</strong>
+        <small>{{ c.quando }}</small>
+      } @else {
+        <small class="bloco">Nenhum compromisso para amanhã.</small>
+      }
+      <a routerLink="/calendario" class="btn-contorno largura-total">Ver compromissos</a>
+    </article>
+
+    <article class="card">
+      <h3>Lembretes do seu jeito</h3>
+      <small class="bloco">Escolha como e quando a família recebe os avisos da rotina.</small>
+      <a href="#" (click)="$event.preventDefault(); avisar('Lembretes configurados!')" class="link">Configurar lembretes <app-icone nome="seta-direita" /></a>
+    </article>
+  </aside>
+</div>
+
+<!-- ===== Combinados que se repetem ===== -->
+<article class="card">
+  <header class="card-topo">
+    <div>
+      <h3>Combinados que se repetem</h3>
+      <small>Atividades recorrentes da semana, sem precisar recriar.</small>
+    </div>
+    <a href="#" (click)="$event.preventDefault(); avisar('Combinados atualizados!')">Gerenciar</a>
+  </header>
+
+  <div class="combinados">
+    @for (c of combinados(); track c.titulo) {
+      <div class="combinado">
+        <span class="item-icone"><app-icone nome="repetir" /></span>
+        <div class="item-texto">
+          <strong>{{ c.titulo }}</strong>
+          <small>{{ c.quando }} • {{ c.responsavel }}</small>
+        </div>
+      </div>
+    } @empty {
+      <small>Nenhuma atividade recorrente ainda.</small>
+    }
+  </div>
+</article>
+
+<!-- ===== Pop-up de sucesso (simulação, sem back-end) ===== -->
+@if (aviso(); as a) {
+  <app-popup-sucesso [titulo]="a.titulo" [mensagem]="a.mensagem" (fechar)="aviso.set(null)" />
+}

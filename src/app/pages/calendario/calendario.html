@@ -1,0 +1,100 @@
+<!-- ===== Cabeçalho ===== -->
+<section class="pagina-cabecalho">
+  <div>
+    <h1>O mês da sua família</h1>
+    <p>Compromissos, rotinas e datas importantes em um só lugar.</p>
+  </div>
+  <button type="button" class="btn-verde" (click)="avisar('Compromisso criado com sucesso!')"><app-icone nome="mais" /> Novo compromisso</button>
+</section>
+
+<div class="grade">
+  <!-- ===== Calendário do mês ===== -->
+  <article class="card">
+    <header class="mes-topo">
+      <div class="navegacao">
+        <button type="button" class="btn-icone-pequeno" (click)="mudarMes(-1)" aria-label="Mês anterior">
+          <app-icone nome="chevron-esquerda" />
+        </button>
+        <h3>{{ tituloMes() }}</h3>
+        <button type="button" class="btn-icone-pequeno" (click)="mudarMes(1)" aria-label="Próximo mês">
+          <app-icone nome="chevron" />
+        </button>
+      </div>
+      <button type="button" class="btn-contorno" (click)="irParaHoje()">Hoje</button>
+    </header>
+
+    <div class="mes">
+      @for (nome of diasSemana; track nome) {
+        <span class="mes-semana">{{ nome }}</span>
+      }
+      @for (d of grade(); track d.data.getTime()) {
+        <button
+          type="button"
+          class="mes-dia"
+          [class.fora]="d.foraDoMes"
+          [class.hoje]="d.hoje"
+          [class.ativo]="selecionado(d.data)"
+          (click)="diaSelecionado.set(d.data)"
+        >
+          <span class="numero">{{ d.data.getDate() }}</span>
+          @for (c of d.compromissos; track c.titulo) {
+            <span class="evento" [class]="classeCategoria(c.categoria)">{{ c.titulo }}</span>
+          }
+        </button>
+      }
+    </div>
+
+    <footer class="legenda">
+      @for (c of categorias; track c.nome) {
+        <span><i [class]="c.classe"></i>{{ c.nome }}</span>
+      }
+    </footer>
+  </article>
+
+  <!-- ===== Lateral ===== -->
+  <aside class="lateral">
+    <article class="card">
+      <h3>{{ tituloDia() }}</h3>
+      <ul class="lista">
+        @for (c of compromissosDoDia(); track c.titulo) {
+          <li>
+            <i class="ponto" [class]="classeCategoria(c.categoria)"></i>
+            <div class="item-texto">
+              <strong>{{ c.titulo }}</strong>
+              <small>{{ c.horario }} • {{ c.responsavel }}</small>
+            </div>
+          </li>
+        } @empty {
+          <li class="dia-vazio">
+            <small>Nenhum compromisso neste dia.</small>
+          </li>
+        }
+      </ul>
+    </article>
+
+    <article class="card card-verde">
+      <h3>Próximo compromisso</h3>
+      @if (proximo(); as p) {
+        <strong class="bloco">{{ p.titulo }}</strong>
+        <small>{{ p.data.toLocaleDateString('pt-BR') }} • {{ p.horario }} • {{ p.responsavel }}</small>
+      } @else {
+        <small class="bloco">Nada agendado por enquanto.</small>
+      }
+      <button type="button" class="btn-contorno largura-total" (click)="avisar('Detalhes do compromisso abertos!')">Ver detalhes</button>
+    </article>
+  </aside>
+</div>
+
+<!-- ===== Aviso ===== -->
+<section class="aviso">
+  <app-icone nome="info" />
+  <span>
+    {{ compromissos().length ? 'Você tem ' + compromissos().length + ' compromissos cadastrados.' : 'Nenhum compromisso cadastrado ainda. Crie o primeiro e toda a família poderá ver.' }}
+  </span>
+  <a href="#" (click)="$event.preventDefault(); avisar('Calendário configurado!')">Configurar</a>
+</section>
+
+<!-- ===== Pop-up de sucesso (simulação, sem back-end) ===== -->
+@if (aviso(); as a) {
+  <app-popup-sucesso [titulo]="a.titulo" [mensagem]="a.mensagem" (fechar)="aviso.set(null)" />
+}

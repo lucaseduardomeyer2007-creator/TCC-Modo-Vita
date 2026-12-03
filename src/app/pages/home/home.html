@@ -34,9 +34,9 @@
     <path d="M8 30 32 10l24 20" /><path d="M14 26v28h36V26" /><path d="M27 54V40h10v14" />
   </svg>
 
-  <button type="button" class="btn-claro">
+  <a routerLink="/rotina" class="btn-claro">
     <app-icone nome="seta-direita" /> Ver rotina de hoje
-  </button>
+  </a>
 </section>
 
 <!-- ===== Cards de resumo ===== -->
@@ -75,7 +75,7 @@
         <h3>Seu dia em família</h3>
         <small>Hoje</small>
       </div>
-      <a href="#" (click)="$event.preventDefault()">Abrir calendário</a>
+      <a routerLink="/calendario">Abrir calendário</a>
     </header>
 
     <ul class="lista">
@@ -139,7 +139,7 @@
   <article class="card pequenas">
     <header class="card-topo">
       <h3>Pequenas tarefas, grandes cuidados</h3>
-      <a href="#" (click)="$event.preventDefault()">Ver todas</a>
+      <a routerLink="/tarefas">Ver todas</a>
     </header>
 
     <div class="progresso-linha">
@@ -150,7 +150,7 @@
         </div>
         <div class="barra"><div class="barra-cheia" [style.width.%]="progresso()"></div></div>
       </div>
-      <button type="button" class="btn-contorno">Abrir tarefas</button>
+      <a routerLink="/tarefas" class="btn-contorno">Abrir tarefas</a>
     </div>
     <small class="pequenas-texto">
       {{ pequenasTarefas().total ? pequenasTarefas().feitas + ' de ' + pequenasTarefas().total + ' tarefas feitas.' : 'Nenhuma tarefa dividida na família ainda.' }}

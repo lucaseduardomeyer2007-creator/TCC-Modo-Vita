@@ -1,0 +1,173 @@
+<!-- ===== Cabeçalho ===== -->
+<section class="pagina-cabecalho">
+  <div>
+    <h1>Finanças mais claras, juntos</h1>
+    <p>Acompanhe receitas, despesas e metas da família.</p>
+  </div>
+  <div class="pagina-acoes">
+    <button type="button" class="btn-contorno"><app-icone nome="calendario" /> {{ mesReferencia }}</button>
+    <button type="button" class="btn-verde" (click)="avisar('Transação registrada com sucesso!')"><app-icone nome="mais" /> Nova transação</button>
+  </div>
+</section>
+
+<!-- ===== Resumo ===== -->
+<section class="resumo-cards">
+  <article class="card card-resumo">
+    <header><span>Receitas do mês</span><app-icone nome="tendencia-cima" /></header>
+    <strong>{{ moeda(receitas()) }}</strong>
+    <small>{{ receitas() ? 'Entradas registradas' : 'Nenhuma receita registrada' }}</small>
+  </article>
+  <article class="card card-resumo">
+    <header><span>Despesas do mês</span><app-icone nome="tendencia-baixo" /></header>
+    <strong>{{ moeda(totalDespesas()) }}</strong>
+    <small>{{ despesas().length ? despesas().length + ' despesas' : 'Nenhuma despesa registrada' }}</small>
+  </article>
+  <article class="card card-resumo">
+    <header><span>Saldo disponível</span><app-icone nome="carteira" /></header>
+    <strong>{{ moeda(saldo()) }}</strong>
+    <small>Receitas menos despesas</small>
+  </article>
+  <article class="card card-resumo">
+    <header><span>Orçamento do mês</span><app-icone nome="grafico" /></header>
+    <strong>{{ usoOrcamento() }}% utilizado</strong>
+    <div class="barra"><div class="barra-cheia" [style.width.%]="usoOrcamento()"></div></div>
+  </article>
+</section>
+
+<!-- ===== Abas ===== -->
+<div class="abas">
+  <button type="button" [class.ativa]="aba() === 'geral'" (click)="aba.set('geral')">Visão geral</button>
+  <button type="button" [class.ativa]="aba() === 'transacoes'" (click)="aba.set('transacoes')">Transações</button>
+  <button type="button" [class.ativa]="aba() === 'metas'" (click)="aba.set('metas')">Metas</button>
+</div>
+
+<!-- ===== Despesas + Gráfico ===== -->
+<div class="grade">
+  <article class="card">
+    <header class="card-topo">
+      <div>
+        <h3>Despesas do mês</h3>
+        <small>Quem pagou, quanto e o que falta.</small>
+      </div>
+      <a href="#" (click)="$event.preventDefault()">Ver todas</a>
+    </header>
+
+    <div class="tabela-rolagem">
+      <table class="tabela">
+        <thead>
+          <tr>
+            <th>Descrição</th>
+            <th>Categoria</th>
+            <th>Responsável</th>
+            <th>Valor</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (d of despesas(); track d.descricao) {
+            <tr>
+              <td><strong>{{ d.descricao }}</strong></td>
+              <td>{{ d.categoria }}</td>
+              <td>{{ d.responsavel }}</td>
+              <td>{{ moeda(d.valor) }}</td>
+              <td><span class="tag" [class.tag-alerta]="d.status !== 'Pago'">{{ d.status }}</span></td>
+            </tr>
+          } @empty {
+            <tr class="linha-vazia">
+              <td colspan="5">Nenhuma despesa registrada neste mês.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <article class="card">
+    <h3>Para onde vai o dinheiro</h3>
+    <div class="rosca">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="40" class="rosca-fundo" />
+        @for (f of fatias(); track f.categoria) {
+          <circle
+            cx="50"
+            cy="50"
+            r="40"
+            [attr.stroke]="f.cor"
+            [attr.stroke-dasharray]="f.tamanho + ' ' + circunferencia"
+            [attr.stroke-dashoffset]="f.deslocamento"
+          />
+        }
+      </svg>
+      <div class="rosca-centro">
+        <strong>{{ moeda(totalDespesas()) }}</strong>
+        <small>gastos</small>
+      </div>
+    </div>
+
+    <ul class="legenda">
+      @for (f of fatias(); track f.categoria) {
+        <li>
+          <i [style.background]="f.cor"></i>
+          <span>{{ f.categoria }}</span>
+          <small>{{ f.porcentagem }}%</small>
+        </li>
+      } @empty {
+        <li><small>As categorias aparecerão quando houver despesas.</small></li>
+      }
+    </ul>
+  </article>
+</div>
+
+<!-- ===== Planejamento, Reserva, Vencimentos ===== -->
+<div class="trio">
+  <article class="card">
+    <h3>Planejamento do mês</h3>
+    <div class="linha-valor">
+      <small>{{ moeda(totalDespesas()) }} de {{ moeda(orcamento()) }}</small>
+      <small>{{ usoOrcamento() }}%</small>
+    </div>
+    <div class="barra"><div class="barra-cheia" [style.width.%]="usoOrcamento()"></div></div>
+    <small class="bloco">{{ orcamento() ? 'Dentro do combinado.' : 'Defina um orçamento para acompanhar os gastos.' }}</small>
+    <button type="button" class="btn-contorno largura-total" (click)="avisar('Orçamento atualizado!')"><app-icone nome="editar" /> Editar orçamento</button>
+  </article>
+
+  <article class="card card-reserva">
+    <header class="card-topo">
+      <h3>Reserva da família</h3>
+      <app-icone nome="cofre" />
+    </header>
+    <strong class="reserva-valor">{{ moeda(reserva().guardado) }}</strong>
+    <small>de {{ moeda(reserva().meta) }}</small>
+    <div class="barra"><div class="barra-cheia" [style.width.%]="usoReserva()"></div></div>
+    <small class="bloco">{{ reserva().meta ? usoReserva() + '% da meta' : 'Nenhuma meta de reserva definida.' }}</small>
+  </article>
+
+  <article class="card">
+    <h3>Próximos vencimentos</h3>
+    <ul class="lista">
+      @for (v of vencimentos(); track v.descricao) {
+        <li>
+          <span class="item-icone"><app-icone nome="calendario" /></span>
+          <div class="item-texto">
+            <strong>{{ v.descricao }}</strong>
+            <small>Vence em {{ v.data }}</small>
+          </div>
+          <strong>{{ moeda(v.valor) }}</strong>
+        </li>
+      } @empty {
+        <li>
+          <span class="item-icone"><app-icone nome="sino" /></span>
+          <div class="item-texto">
+            <strong>Nenhuma conta a vencer</strong>
+            <small>Contas com data de vencimento aparecerão aqui.</small>
+          </div>
+        </li>
+      }
+    </ul>
+  </article>
+</div>
+
+<!-- ===== Pop-up de sucesso (simulação, sem back-end) ===== -->
+@if (aviso(); as a) {
+  <app-popup-sucesso [titulo]="a.titulo" [mensagem]="a.mensagem" (fechar)="aviso.set(null)" />
+}

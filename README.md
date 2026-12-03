@@ -12,14 +12,22 @@ Aplicativo de gestão familiar (finanças, rotinas e tarefas). Por enquanto só 
 3. Acesse http://localhost:4200
 
 ## Telas prontas
-- `/login`    → src/app/pages/login
-- `/cadastro` → src/app/pages/cadastro
-- Painel verde compartilhado → src/app/shared/auth-layout
-- Estilos dos formulários → src/app/shared/_auth-form.scss
+- `/login`      → src/app/pages/login
+- `/cadastro`   → src/app/pages/cadastro
+- `/home`       → src/app/pages/home
+- `/familia`    → src/app/pages/familia
+- `/tarefas`    → src/app/pages/tarefas
+- `/rotina`     → src/app/pages/rotina
+- `/calendario` → src/app/pages/calendario
+- `/financeiro` → src/app/pages/financeiro
+- Layout das telas logadas (menu, topo, rodapé) → src/app/shared/layout-app
+- Estilos compartilhados das páginas → src/app/shared/_paginas.scss
 - Cores do projeto → src/styles.scss (variáveis `--verde`, etc.)
+
+Detalhes da última atualização: veja `ALTERACOES.md`.
 
 ## Foto da família
 Salve a imagem do Figma como `public/images/familia.jpg`.
 
 ## Próximo passo
-Criar a Home e registrar a rota em `src/app/app.routes.ts`.
+Criar as telas de Saúde, Notificações e Relatórios e, depois, conectar o back-end.

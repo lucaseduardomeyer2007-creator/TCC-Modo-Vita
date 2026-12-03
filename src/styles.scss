@@ -1,3 +1,6 @@
+/* Estilos compartilhados das páginas logadas (cards, listas, botões, abas...) */
+@use './app/shared/paginas';
+
 /* ===== Modo Vitta — estilos globais ===== */
 :root {
   --verde-escuro: #0b5a2e;

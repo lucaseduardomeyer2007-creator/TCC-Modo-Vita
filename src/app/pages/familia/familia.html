@@ -1,0 +1,141 @@
+<!-- ===== Cabeçalho ===== -->
+<section class="pagina-cabecalho">
+  <div>
+    <h1>Quem faz parte da sua vida</h1>
+    <p>
+      {{ nomeFamilia() ? 'Família ' + nomeFamilia() + ' • ' : '' }}Um espaço para dividir responsabilidades e
+      cuidar uns dos outros.
+    </p>
+  </div>
+  <button type="button" class="btn-verde" (click)="avisar('Convite enviado com sucesso!')"><app-icone nome="mais" /> Convidar pessoa</button>
+</section>
+
+<!-- ===== Membros ===== -->
+<section class="membros">
+  @for (m of membros(); track m.nome) {
+    <article class="card membro">
+      <span class="membro-avatar">{{ m.iniciais }}</span>
+      <h3>{{ m.nome }}</h3>
+      <small>{{ m.parentesco }}{{ m.idade !== null ? ' • ' + m.idade + ' anos' : '' }}</small>
+      <span class="tag" [class.tag-neutra]="m.papel === 'Membro'">{{ m.papel }}</span>
+      <p>{{ m.descricao }}</p>
+      <button type="button" class="btn-contorno" (click)="avisar('Perfil aberto!')">Ver perfil e permissões</button>
+    </article>
+  } @empty {
+    <article class="card membros-vazio">
+      <div class="estado-vazio">
+        <span class="item-icone"><app-icone nome="familia" /></span>
+        <strong>Ninguém na família ainda</strong>
+        <small>Convide as pessoas da sua casa para dividir rotinas, tarefas e cuidados.</small>
+      </div>
+    </article>
+  }
+</section>
+
+<!-- ===== Permissões + Convite ===== -->
+<div class="grade">
+  <article class="card">
+    <header class="card-topo">
+      <div>
+        <h3>Permissões da família</h3>
+        <small>Cada pessoa acessa apenas o que faz sentido.</small>
+      </div>
+      <a href="#" (click)="$event.preventDefault(); avisar('Permissões atualizadas!')">Editar permissões</a>
+    </header>
+
+    <div class="tabela-rolagem">
+      <table class="tabela">
+        <thead>
+          <tr>
+            <th>Pessoa</th>
+            <th>Rotina e tarefas</th>
+            <th>Financeiro</th>
+            <th>Saúde</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of permissoes(); track p.nome) {
+            <tr>
+              <td><strong>{{ p.nome }}</strong></td>
+              <td>{{ p.rotinaTarefas }}</td>
+              <td>{{ p.financeiro }}</td>
+              <td>{{ p.saude }}</td>
+            </tr>
+          } @empty {
+            <tr class="linha-vazia">
+              <td colspan="4">As permissões aparecerão quando houver pessoas na família.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <small class="nota">
+      <app-icone nome="cadeado" /> Informações de saúde são privadas. O controle de acesso é de cada pessoa.
+    </small>
+  </article>
+
+  <article class="card convite">
+    <h3>Convide alguém para o seu espaço</h3>
+    <small>O convite dá acesso à família após a confirmação.</small>
+
+    <form class="convite-form" (submit)="$event.preventDefault(); avisar('Convite enviado com sucesso!')">
+      <label class="campo">
+        E-mail da pessoa
+        <input type="email" placeholder="nome@exemplo.com" />
+      </label>
+      <label class="campo">
+        Permissão inicial
+        <select>
+          @for (p of papeis; track p) {
+            <option>{{ p }}</option>
+          }
+        </select>
+      </label>
+      <button type="submit" class="btn-verde"><app-icone nome="enviar" /> Enviar convite</button>
+    </form>
+    <small>Você pode alterar as permissões depois.</small>
+  </article>
+</div>
+
+<!-- ===== Combinados + Organização ===== -->
+<div class="grade">
+  <article class="card">
+    <header class="card-topo">
+      <h3>Combinados da casa</h3>
+      <a href="#" (click)="$event.preventDefault(); avisar('Combinados atualizados!')">Editar</a>
+    </header>
+
+    <ul class="lista combinados">
+      @for (c of combinados(); track c.titulo) {
+        <li>
+          <span class="item-icone"><app-icone [nome]="c.icone" /></span>
+          <div class="item-texto">
+            <strong>{{ c.titulo }}</strong>
+            <small>{{ c.descricao }}</small>
+          </div>
+          <app-icone nome="chevron" class="chevron" />
+        </li>
+      } @empty {
+        <li>
+          <span class="item-icone"><app-icone nome="escudo" /></span>
+          <div class="item-texto">
+            <strong>Nenhum combinado ainda</strong>
+            <small>Regras da casa combinadas entre todos aparecerão aqui.</small>
+          </div>
+        </li>
+      }
+    </ul>
+  </article>
+
+  <article class="card card-verde organizacao">
+    <h3>Organização compartilhada</h3>
+    <span class="item-icone"><app-icone nome="sintonia" /></span>
+    <strong>A mesma informação para todos.</strong>
+    <small>Atualizações em tarefas e compromissos aparecem para quem participa do espaço em tempo real.</small>
+  </article>
+</div>
+
+<!-- ===== Pop-up de sucesso (simulação, sem back-end) ===== -->
+@if (aviso(); as a) {
+  <app-popup-sucesso [titulo]="a.titulo" [mensagem]="a.mensagem" (fechar)="aviso.set(null)" />
+}
