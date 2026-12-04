@@ -1,6 +1,6 @@
-# Modo Vitta: novas telas (Família, Tarefas, Rotina, Calendário e Financeiro)
+# Modo Vitta: novas telas e campos obrigatórios no Login e no Cadastro
 
-Este arquivo explica o que foi criado e o que foi alterado nesta etapa.
+Este arquivo explica o que foi criado e o que foi alterado em cada etapa. A primeira parte trata das telas Família, Tarefas, Rotina, Calendário e Financeiro. A última seção trata dos campos obrigatórios no Login e no Cadastro.
 
 ## Decisões combinadas
 
@@ -108,3 +108,73 @@ Cada página tem 3 arquivos: `.ts` (dados e lógica), `.html` (estrutura) e `.sc
 - `ng build` concluído **sem erros e sem avisos**. Os estilos de todas as páginas ficaram abaixo do limite de 8 kB por componente.
 - As 5 telas foram abertas no navegador: elas carregam pelo menu, a trilha do topo mostra a página certa e o console não tem erros.
 - Os pop-ups foram testados no navegador: "Convidar pessoa" e "Nova transação" abrem o pop-up, e o botão OK fecha.
+
+---
+
+## Etapa seguinte: campos obrigatórios no Login e no Cadastro
+
+### 1. Atualização do projeto e execução
+
+- Foi feito o `git pull` do GitHub. Entrou o commit `5ab261e` ("Telas de Família, Tarefas, Rotina, Calendário e Financeiro"), explicado nas seções acima.
+- O `package.json` não mudou nesse commit, então não foi preciso rodar `npm install` de novo.
+- O projeto foi iniciado com `npm start` (`ng serve`) e abriu em **http://localhost:4200**. A compilação terminou sem erros e o console do navegador não mostrou erros.
+
+### 2. Campos obrigatórios
+
+Antes, só o **e-mail** era obrigatório. Os outros campos podiam ficar vazios e o formulário era enviado mesmo assim.
+
+Agora **todos os campos** do Login e do Cadastro são obrigatórios. Se algum estiver vazio ou inválido, o formulário não é enviado: o campo fica com a borda vermelha e uma mensagem aparece logo abaixo dele. Esse é o mesmo padrão que o e-mail já usava.
+
+#### Login
+
+| Campo | Regra | Mensagem de erro |
+|---|---|---|
+| E-mail | Obrigatório e em formato válido (já existia) | "Informe seu e-mail." / "Digite um e-mail válido (ex.: nome@email.com)." |
+| Senha | **Obrigatória** (novo) | "Informe sua senha." |
+
+No Login a senha só precisa estar preenchida. Não há regra de tamanho, porque quem entra usa uma senha que já foi criada.
+
+#### Cadastro
+
+| Campo | Regra | Mensagem de erro |
+|---|---|---|
+| Nome completo | **Obrigatório** (novo). Um nome só com espaços também é recusado. | "Informe seu nome." |
+| E-mail | Obrigatório e em formato válido (já existia) | "Informe seu e-mail." / "Digite um e-mail válido (ex.: nome@email.com)." |
+| Senha | **Obrigatória** (novo), com **no mínimo 8 caracteres, com letras e números** | "Crie uma senha." / "A senha precisa ter no mínimo 8 caracteres, com letras e números." |
+| Termos de uso e Política de privacidade | **A caixinha precisa estar marcada** (novo) | "É preciso aceitar os Termos de uso e a Política de privacidade." |
+
+A tela de Cadastro já mostrava a dica "Use no mínimo 8 caracteres, com letras e números.", mas não cobrava a regra. Agora ela é cobrada. A dica continua aparecendo e só é trocada pela mensagem de erro quando a senha não cumpre a regra.
+
+### Como funciona
+
+A validação usa só o que o Angular já oferece (`FormsModule`, formulários com `ngModel`). Nenhuma biblioteca nova foi instalada.
+
+- `required` em cada campo torna o campo obrigatório. Na caixinha dos Termos, o `required` exige que ela esteja marcada.
+- `pattern` define o formato aceito:
+  - Nome: `.*\S.*` (precisa ter pelo menos um caractere que não seja espaço).
+  - Senha do Cadastro: `^(?=.*[A-Za-z])(?=.*\d).{8,}$` (pelo menos uma letra, pelo menos um número, 8 caracteres ou mais).
+- Cada campo ganhou uma referência (`#nomeCtrl`, `#senhaCtrl`, `#termosCtrl`). Ela é usada para pintar a borda de vermelho (classe `invalido`) e para mostrar a mensagem certa.
+- As mensagens só aparecem **depois que a pessoa clica em Entrar / Criar a conta** (`form.submitted`). Assim a tela não começa cheia de erros.
+- No `.ts`, o método `entrar()` / `criarConta()` já tinha a linha `if (form.invalid) return;`. Como agora todos os campos entram nessa validação, ela passou a bloquear qualquer campo faltando. Só o comentário dessa linha foi atualizado.
+
+### Arquivos alterados
+
+| Arquivo | O que mudou |
+|---|---|
+| `src/app/pages/login/login.html` | Campo Senha com `required`, borda vermelha e a mensagem "Informe sua senha." |
+| `src/app/pages/login/login.ts` | Comentário da validação atualizado. |
+| `src/app/pages/cadastro/cadastro.html` | Nome, Senha e Termos com `required`. A Senha também ganhou o `pattern` da regra de 8 caracteres com letras e números. Foram adicionadas as mensagens de erro de cada um, e a caixinha dos Termos foi colocada dentro de um `div.campo` para a mensagem aparecer embaixo dela. |
+| `src/app/pages/cadastro/cadastro.ts` | Comentário da validação atualizado. |
+
+Nenhum estilo novo foi criado. As classes `.invalido`, `.erro` e `.dica` já existiam em `src/app/shared/_auth-form.scss`.
+
+### Verificação (feita no navegador)
+
+- **Login vazio** → clicar em "Entrar": continua na página e mostra "Informe seu e-mail." e "Informe sua senha."
+- **Cadastro vazio** → clicar em "Criar a conta": continua na página e mostra os 4 erros (nome, e-mail, senha e termos).
+- **Cadastro com senha "abc"** → mostra o aviso da regra de senha.
+- **Cadastro preenchido corretamente** (nome, e-mail válido, senha `senha1234` e termos marcados) → mostra o pop-up de sucesso e vai para a Home.
+
+### O que ficou de fora
+
+- A validação é só visual, no navegador. Quando houver back-end, ele também deve validar esses dados, porque a validação do navegador pode ser burlada.

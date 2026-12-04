@@ -21,7 +21,7 @@ export class Login {
   constructor(private readonly router: Router) {}
 
   protected entrar(form: NgForm): void {
-    // Só continua se o e-mail estiver preenchido e em formato válido.
+    // Só continua se todos os campos obrigatórios estiverem preenchidos e válidos.
     if (form.invalid) return;
 
     // Apenas visual por enquanto — a integração com o back-end vem depois.
