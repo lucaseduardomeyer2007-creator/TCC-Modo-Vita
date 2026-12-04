@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { Icone } from '../../shared/icone/icone';
 import { Aviso, PopupSucesso } from '../../shared/popup-sucesso/popup-sucesso';
+import { Convite, ModalConvite } from './modal-convite/modal-convite';
 
 /** Pessoa que faz parte da família. */
 export interface Membro {
@@ -31,7 +32,7 @@ export interface Combinado {
 
 @Component({
   selector: 'app-familia',
-  imports: [Icone, PopupSucesso],
+  imports: [Icone, PopupSucesso, ModalConvite],
   templateUrl: './familia.html',
   styleUrl: './familia.scss',
 })
@@ -44,6 +45,17 @@ export class Familia {
 
   /** Opções do campo "Permissão inicial" do convite. */
   protected readonly papeis = ['Membro', 'Administrador'];
+
+  // ===== Modal "Convidar pessoa" — false = fechado, true = aberto =====
+  protected readonly mostrarConvite = signal(false);
+
+  /** Chamado quando o modal envia o convite (evento `enviar`). */
+  protected convidar(convite: Convite): void {
+    // Apenas visual por enquanto — quando houver back-end, o convite será enviado para a API aqui.
+    console.log('Convite (visual):', convite);
+    this.mostrarConvite.set(false);
+    this.avisar('Convite enviado com sucesso!');
+  }
 
   // ===== Pop-up de sucesso — simula as ações até existir back-end =====
   protected readonly aviso = signal<Aviso | null>(null);

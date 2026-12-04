@@ -7,7 +7,7 @@
       cuidar uns dos outros.
     </p>
   </div>
-  <button type="button" class="btn-verde" (click)="avisar('Convite enviado com sucesso!')"><app-icone nome="mais" /> Convidar pessoa</button>
+  <button type="button" class="btn-verde" (click)="mostrarConvite.set(true)"><app-icone nome="mais" /> Convidar pessoa</button>
 </section>
 
 <!-- ===== Membros ===== -->
@@ -134,6 +134,11 @@
     <small>Atualizações em tarefas e compromissos aparecem para quem participa do espaço em tempo real.</small>
   </article>
 </div>
+
+<!-- ===== Modal "Convidar pessoa" ===== -->
+@if (mostrarConvite()) {
+  <app-modal-convite (fechar)="mostrarConvite.set(false)" (enviar)="convidar($event)" />
+}
 
 <!-- ===== Pop-up de sucesso (simulação, sem back-end) ===== -->
 @if (aviso(); as a) {
