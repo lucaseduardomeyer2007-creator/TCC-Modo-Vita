@@ -178,3 +178,48 @@ Nenhum estilo novo foi criado. As classes `.invalido`, `.erro` e `.dica` já exi
 ### O que ficou de fora
 
 - A validação é só visual, no navegador. Quando houver back-end, ele também deve validar esses dados, porque a validação do navegador pode ser burlada.
+
+---
+
+## Etapa seguinte: modal "Convidar pessoa" (tela Família)
+
+Antes, o botão **Convidar pessoa** só mostrava o pop-up de sucesso. Agora ele abre um modal com um formulário de convite.
+
+O passo a passo completo de como o modal foi feito, para servir de modelo para os próximos, está em [PASSO-A-PASSO-MODAL.md](PASSO-A-PASSO-MODAL.md).
+
+### Como funciona
+
+- O modal é um componente próprio, em `src/app/pages/familia/modal-convite/`. Ele fica dentro da pasta `familia` porque só essa tela usa.
+- A página Família guarda se o modal está aberto num `signal`: `mostrarConvite = signal(false)`. O botão faz `mostrarConvite.set(true)` e o HTML usa `@if (mostrarConvite())` para mostrar o modal.
+- O modal **não decide nada sozinho**. Ele avisa a página por dois `output`s:
+  - `fechar`: a pessoa clicou em Cancelar, no X, fora da caixa ou apertou **Esc**. A página fecha o modal.
+  - `enviar`: o formulário é válido. O modal manda os dados (`Convite`: nome, e-mail, parentesco e papel), a página fecha o modal e mostra o pop-up "Convite enviado com sucesso!".
+- Como o modal é criado e destruído pelo `@if`, os campos começam vazios toda vez que ele abre.
+
+### Campos
+
+| Campo | Regra | Mensagem de erro |
+|---|---|---|
+| Nome | Obrigatório (só espaços é recusado) | "Informe o nome da pessoa." |
+| E-mail da pessoa | Obrigatório e em formato válido | "Informe o e-mail da pessoa." / "Digite um e-mail válido (ex.: nome@email.com)." |
+| Parentesco | Obrigatório (Mãe, Pai, Filho(a), Cônjuge, Avô/Avó, Irmão(ã), Outro) | "Escolha o parentesco." |
+| Permissão inicial | Membro (padrão) ou Administrador | — |
+
+### Arquivos
+
+| Arquivo | O que mudou |
+|---|---|
+| `src/app/pages/familia/modal-convite/modal-convite.ts` | **Novo.** Componente do modal: campos, interface `Convite`, outputs `fechar` e `enviar`, e a tecla Esc. |
+| `src/app/pages/familia/modal-convite/modal-convite.html` | **Novo.** Fundo escuro, caixa, formulário com validação e botões Cancelar / Enviar convite. |
+| `src/app/pages/familia/modal-convite/modal-convite.scss` | **Novo.** Visual do modal. Campos e botões reaproveitam `_paginas.scss`. |
+| `src/app/pages/familia/familia.ts` | Importa o modal, cria o `mostrarConvite` e o método `convidar()`. |
+| `src/app/pages/familia/familia.html` | O botão "Convidar pessoa" abre o modal, e o modal foi colocado no fim da página. |
+
+O card "Convide alguém para o seu espaço", no meio da página, continua como estava (só mostra o pop-up).
+
+### Verificação (feita no navegador)
+
+- Enviar vazio mostra os 3 erros e o modal continua aberto.
+- Enviar preenchido fecha o modal, mostra o pop-up de sucesso e registra o convite no console.
+- Esc, clique fora e Cancelar fecham. Clique dentro da caixa não fecha.
+- Ao abrir de novo, os campos estão vazios.
