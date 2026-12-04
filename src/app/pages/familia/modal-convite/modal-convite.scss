@@ -1,0 +1,98 @@
+/* Os campos (.campo) e os botões (.btn-verde, .btn-contorno, .btn-icone-pequeno)
+   já vêm prontos de src/app/shared/_paginas.scss. Aqui fica só o que é do modal. */
+
+/* ===== Fundo escuro que cobre a tela inteira ===== */
+.fundo {
+  position: fixed;
+  inset: 0; // top, right, bottom e left = 0 → ocupa a tela toda
+  z-index: 1000;
+  display: grid;
+  place-items: center; // centraliza a caixa na tela
+  padding: 24px;
+  background: rgba(10, 30, 20, 0.45);
+  animation: aparecer 0.15s ease-out;
+}
+
+/* ===== Caixa branca ===== */
+.modal {
+  width: 100%;
+  max-width: 460px;
+  max-height: 100%;
+  overflow-y: auto; // em telas baixas, rola por dentro
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--branco);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  animation: subir 0.2s ease-out;
+}
+
+.modal-topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+
+  h2 {
+    margin: 0 0 4px;
+    font-size: 1.15rem;
+  }
+
+  p {
+    margin: 0;
+    color: var(--texto-suave);
+    font-size: 0.78rem;
+  }
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Parentesco e Permissão lado a lado */
+.linha {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.nota {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--texto-suave);
+  font-size: 0.72rem;
+}
+
+.modal-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* ===== Validação (mesmo visual do Login e do Cadastro) ===== */
+.campo .invalido {
+  border-color: #d93025;
+  background: #fdf3f2;
+}
+
+.erro {
+  color: #d93025;
+  font-size: 0.72rem;
+  font-weight: 400;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; }
+}
+
+@keyframes subir {
+  from { opacity: 0; transform: translateY(12px); }
+}

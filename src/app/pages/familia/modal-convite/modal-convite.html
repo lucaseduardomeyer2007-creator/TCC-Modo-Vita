@@ -1,0 +1,66 @@
+<!-- Fundo escuro: clicar fora da caixa fecha o modal -->
+<div class="fundo" (click)="fechar.emit()">
+  <!-- stopPropagation: clicar DENTRO da caixa não pode chegar até o fundo (senão fecharia) -->
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-convite" (click)="$event.stopPropagation()">
+    <header class="modal-topo">
+      <div>
+        <h2 id="titulo-convite">Convidar pessoa</h2>
+        <p>A pessoa recebe o convite por e-mail e entra na família depois de confirmar.</p>
+      </div>
+      <button type="button" class="btn-icone-pequeno" (click)="fechar.emit()" aria-label="Fechar">
+        <app-icone nome="fechar" />
+      </button>
+    </header>
+
+    <form #form="ngForm" (ngSubmit)="enviarConvite(form)" novalidate>
+      <label class="campo">
+        Nome
+        <input name="nome" type="text" placeholder="Como a pessoa se chama?" [(ngModel)]="nome" required pattern=".*\S.*" #nomeCtrl="ngModel" [class.invalido]="form.submitted && nomeCtrl.invalid" />
+        @if (form.submitted && nomeCtrl.invalid) {
+          <span class="erro">Informe o nome da pessoa.</span>
+        }
+      </label>
+
+      <label class="campo">
+        E-mail da pessoa
+        <input name="email" type="email" placeholder="nome@exemplo.com" [(ngModel)]="email" required pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$" #emailCtrl="ngModel" [class.invalido]="form.submitted && emailCtrl.invalid" />
+        @if (form.submitted && emailCtrl.errors?.['required']) {
+          <span class="erro">Informe o e-mail da pessoa.</span>
+        } @else if (form.submitted && emailCtrl.errors?.['pattern']) {
+          <span class="erro">Digite um e-mail válido (ex.: nome&#64;email.com).</span>
+        }
+      </label>
+
+      <div class="linha">
+        <label class="campo">
+          Parentesco
+          <select name="parentesco" [(ngModel)]="parentesco" required #parentescoCtrl="ngModel" [class.invalido]="form.submitted && parentescoCtrl.invalid">
+            <option value="" disabled>Escolha</option>
+            @for (p of parentescos; track p) {
+              <option [value]="p">{{ p }}</option>
+            }
+          </select>
+          @if (form.submitted && parentescoCtrl.invalid) {
+            <span class="erro">Escolha o parentesco.</span>
+          }
+        </label>
+
+        <label class="campo">
+          Permissão inicial
+          <select name="papel" [(ngModel)]="papel">
+            @for (p of papeis; track p) {
+              <option [value]="p">{{ p }}</option>
+            }
+          </select>
+        </label>
+      </div>
+
+      <small class="nota"><app-icone nome="info" /> Você pode alterar as permissões depois.</small>
+
+      <footer class="modal-acoes">
+        <button type="button" class="btn-contorno" (click)="fechar.emit()">Cancelar</button>
+        <button type="submit" class="btn-verde"><app-icone nome="enviar" /> Enviar convite</button>
+      </footer>
+    </form>
+  </div>
+</div>
