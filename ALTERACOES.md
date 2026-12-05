@@ -223,3 +223,21 @@ O card "Convide alguém para o seu espaço", no meio da página, continua como e
 - Enviar preenchido fecha o modal, mostra o pop-up de sucesso e registra o convite no console.
 - Esc, clique fora e Cancelar fecham. Clique dentro da caixa não fecha.
 - Ao abrir de novo, os campos estão vazios.
+
+---
+
+## Etapa seguinte: topo e barra de rolagem do menu em verde
+
+Pedido: deixar a barra do topo e a barra de rolagem do menu lateral verdes, na paleta do app. Tudo foi feito em `src/app/shared/layout-app/layout-app.scss`, então vale para todas as páginas logadas.
+
+| Parte | Antes | Agora |
+|---|---|---|
+| Barra do topo (`.topo`) | Branca, com linha cinza embaixo | `var(--verde-escuro)`, o mesmo verde do banner "Tudo conectado" da Home |
+| Trilha ("Seu espaço familiar / **Home**") | Cinza e preto | Branco (o nome da página em branco forte, o resto em branco 75%) |
+| Busca | Fundo cinza com borda | Fundo branco, para se destacar no verde. Ao clicar, borda `--verde-claro`. |
+| Sino de notificações e botão de menu (celular) | Cinza | Branco. No hover, um fundo branco transparente. |
+| Barra de rolagem do menu lateral (`.lateral`) | Cinza padrão do navegador | Fina, com a alça `--verde-medio` e o trilho `--verde-suave` (`scrollbar-color` e `scrollbar-width`) |
+
+O avatar do topo não mudou (círculo verde-claro), porque já combina com o fundo verde.
+
+Verificação: a Home foi aberta no navegador e as cores conferidas.
