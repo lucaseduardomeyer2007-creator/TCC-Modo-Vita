@@ -276,3 +276,22 @@ Com o menu e o topo no mesmo verde-escuro, a tela ficou pesada. Foi escolhido o 
 O menu lateral continua verde-escuro.
 
 Verificação: a Home foi aberta no navegador para conferir.
+
+---
+
+## Etapa seguinte: retirada da área de Saúde
+
+Pedido: retirar a página de Saúde. Ela ainda não existia (era um item "Em breve" no menu), então foram retirados o item do menu e o que dependia dessa área.
+
+| Arquivo | O que mudou |
+|---|---|
+| `src/app/shared/layout-app/layout-app.ts` | O item **Saúde** saiu da lista `menu`. |
+| `src/app/pages/familia/familia.html` | A tabela "Permissões da família" perdeu a coluna **Saúde** (o `colspan` da linha vazia passou de 4 para 3). O aviso "Informações de saúde são privadas..." virou "Cada pessoa só acessa as áreas para as quais tiver permissão." |
+| `src/app/pages/familia/familia.ts` | A interface `PermissaoMembro` perdeu o campo `saude`. |
+| `README.md` | Saúde saiu da lista de próximos passos. |
+
+**O que continua:**
+- A categoria **Saúde** do Calendário (legenda e cor `cat-saude`). Ela é um tipo de compromisso, como uma consulta médica, e não a página.
+- O ícone `saude` em `icone.ts`. Ele não é mais usado, mas não atrapalha.
+
+Verificação: o build passou sem erros, e no navegador o menu aparece sem Saúde e a tabela da Família com 3 colunas.
