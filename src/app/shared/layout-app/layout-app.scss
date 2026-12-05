@@ -270,7 +270,8 @@ $branco-linha: rgba(255, 255, 255, 0.14); // bordas e divisórias
   align-items: center;
   gap: 14px;
   padding: 14px 32px;
-  background: var(--verde-escuro); // mesmo verde do banner da Home
+  border-bottom: 1px solid #cfe9d9; // linha verde clarinha separando do conteúdo
+  background: var(--verde-suave);
 }
 
 .btn-menu {
@@ -278,7 +279,7 @@ $branco-linha: rgba(255, 255, 255, 0.14); // bordas e divisórias
   padding: 6px;
   border: 0;
   background: none;
-  color: var(--branco);
+  color: var(--verde-escuro);
   font-size: 1.3rem;
   cursor: pointer;
 }
@@ -286,11 +287,11 @@ $branco-linha: rgba(255, 255, 255, 0.14); // bordas e divisórias
 .trilha {
   flex: 1;
   margin: 0;
-  color: rgba(255, 255, 255, 0.75);
+  color: var(--verde);
   font-size: 0.75rem;
 
   strong {
-    color: var(--branco);
+    color: var(--verde-escuro);
     font-weight: 600;
   }
 }
@@ -301,7 +302,7 @@ $branco-linha: rgba(255, 255, 255, 0.14); // bordas e divisórias
   gap: 8px;
   width: min(280px, 100%);
   padding: 7px 10px;
-  border: 1px solid transparent;
+  border: 1px solid #cfe9d9;
   border-radius: 8px;
   background: var(--branco);
   color: var(--texto-suave);
@@ -324,7 +325,7 @@ $branco-linha: rgba(255, 255, 255, 0.14); // bordas e divisórias
   }
 
   &:focus-within {
-    border-color: var(--verde-claro);
+    border-color: var(--verde-medio);
   }
 }
 
@@ -335,13 +336,19 @@ $branco-linha: rgba(255, 255, 255, 0.14); // bordas e divisórias
   border: 0;
   border-radius: 8px;
   background: none;
-  color: var(--branco);
+  color: var(--verde-escuro);
   font-size: 1.1rem;
   cursor: pointer;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(18, 122, 63, 0.1); // --verde com 10% de opacidade
   }
+}
+
+// No topo verde-suave, o avatar inverte as cores para não sumir no fundo
+.avatar-topo {
+  background: var(--verde);
+  color: var(--branco);
 }
 
 .conteudo {
