@@ -260,3 +260,19 @@ Pedido depois: o menu lateral também deveria combinar com o topo. Agora ele tem
 Os tons de branco transparente ficaram em variáveis SCSS no topo da seção do menu (`$branco-texto`, `$branco-suave`, `$branco-hover`, `$branco-linha`), para facilitar ajustes.
 
 Verificação: a tela Financeiro foi aberta no navegador para conferir o menu com um item ativo.
+
+### Ajuste seguinte: topo em verde-suave
+
+Com o menu e o topo no mesmo verde-escuro, a tela ficou pesada. Foi escolhido o **verde-suave** para o topo, que contrasta com o menu escuro e continua na paleta.
+
+| Parte do topo | Agora |
+|---|---|
+| Fundo | `var(--verde-suave)`, com uma linha `#cfe9d9` (verde clarinho) embaixo |
+| Trilha | "Seu espaço familiar /" em `--verde`, e o nome da página em `--verde-escuro` |
+| Busca | Fundo branco com borda `#cfe9d9`. Ao clicar, a borda fica `--verde-medio`. |
+| Sino e botão de menu (celular) | `--verde-escuro`. No hover, um fundo verde transparente. |
+| Avatar do topo (`.avatar-topo`) | Cores invertidas: fundo `--verde` e ícone branco. Sem isso, o círculo verde-suave sumiria no fundo verde-suave. |
+
+O menu lateral continua verde-escuro.
+
+Verificação: a Home foi aberta no navegador para conferir.
