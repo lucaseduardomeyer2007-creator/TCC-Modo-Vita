@@ -30,4 +30,4 @@ Detalhes da última atualização: veja `ALTERACOES.md`.
 Salve a imagem do Figma como `public/images/familia.jpg`.
 
 ## Próximo passo
-Criar as telas de Saúde, Notificações e Relatórios e, depois, conectar o back-end.
+Criar as telas de Notificações e Relatórios e, depois, conectar o back-end.

@@ -50,7 +50,6 @@
             <th>Pessoa</th>
             <th>Rotina e tarefas</th>
             <th>Financeiro</th>
-            <th>Saúde</th>
           </tr>
         </thead>
         <tbody>
@@ -59,18 +58,17 @@
               <td><strong>{{ p.nome }}</strong></td>
               <td>{{ p.rotinaTarefas }}</td>
               <td>{{ p.financeiro }}</td>
-              <td>{{ p.saude }}</td>
             </tr>
           } @empty {
             <tr class="linha-vazia">
-              <td colspan="4">As permissões aparecerão quando houver pessoas na família.</td>
+              <td colspan="3">As permissões aparecerão quando houver pessoas na família.</td>
             </tr>
           }
         </tbody>
       </table>
     </div>
     <small class="nota">
-      <app-icone nome="cadeado" /> Informações de saúde são privadas. O controle de acesso é de cada pessoa.
+      <app-icone nome="cadeado" /> Cada pessoa só acessa as áreas para as quais tiver permissão.
     </small>
   </article>
 

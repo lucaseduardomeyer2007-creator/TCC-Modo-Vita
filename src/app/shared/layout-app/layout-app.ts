@@ -28,7 +28,6 @@ export class LayoutApp {
     { rotulo: 'Home', icone: 'home', rota: '/home' },
     { rotulo: 'Família', icone: 'familia', rota: '/familia' },
     { rotulo: 'Financeiro', icone: 'financeiro', rota: '/financeiro' },
-    { rotulo: 'Saúde', icone: 'saude' },
     { rotulo: 'Rotina', icone: 'rotina', rota: '/rotina' },
     { rotulo: 'Calendário', icone: 'calendario', rota: '/calendario' },
     { rotulo: 'Tarefas', icone: 'tarefas', rota: '/tarefas' },

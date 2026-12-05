@@ -20,7 +20,6 @@ export interface PermissaoMembro {
   nome: string;
   rotinaTarefas: NivelPermissao;
   financeiro: NivelPermissao;
-  saude: NivelPermissao;
 }
 
 /** Regra combinada entre a família (ex.: "Todo mundo participa"). */
