@@ -18,6 +18,9 @@ $largura-lateral: 232px;
   overflow-y: auto;
   border-right: 1px solid var(--borda);
   background: var(--branco);
+  // Barra de rolagem verde: cor da "alça" e depois cor do "trilho"
+  scrollbar-color: var(--verde-medio) var(--verde-suave);
+  scrollbar-width: thin;
 }
 
 .logo {
@@ -252,8 +255,7 @@ $largura-lateral: 232px;
   align-items: center;
   gap: 14px;
   padding: 14px 32px;
-  border-bottom: 1px solid var(--borda);
-  background: var(--branco);
+  background: var(--verde-escuro); // mesmo verde do banner da Home
 }
 
 .btn-menu {
@@ -261,7 +263,7 @@ $largura-lateral: 232px;
   padding: 6px;
   border: 0;
   background: none;
-  color: var(--texto);
+  color: var(--branco);
   font-size: 1.3rem;
   cursor: pointer;
 }
@@ -269,11 +271,11 @@ $largura-lateral: 232px;
 .trilha {
   flex: 1;
   margin: 0;
-  color: var(--texto-suave);
+  color: rgba(255, 255, 255, 0.75);
   font-size: 0.75rem;
 
   strong {
-    color: var(--texto);
+    color: var(--branco);
     font-weight: 600;
   }
 }
@@ -284,9 +286,9 @@ $largura-lateral: 232px;
   gap: 8px;
   width: min(280px, 100%);
   padding: 7px 10px;
-  border: 1px solid var(--borda);
+  border: 1px solid transparent;
   border-radius: 8px;
-  background: var(--campo);
+  background: var(--branco);
   color: var(--texto-suave);
   font-size: 0.95rem;
 
@@ -307,8 +309,7 @@ $largura-lateral: 232px;
   }
 
   &:focus-within {
-    border-color: var(--verde-medio);
-    background: var(--branco);
+    border-color: var(--verde-claro);
   }
 }
 
@@ -319,12 +320,12 @@ $largura-lateral: 232px;
   border: 0;
   border-radius: 8px;
   background: none;
-  color: var(--texto-suave);
+  color: var(--branco);
   font-size: 1.1rem;
   cursor: pointer;
 
   &:hover {
-    background: var(--campo);
+    background: rgba(255, 255, 255, 0.12);
   }
 }
 
