@@ -7,7 +7,13 @@ $largura-lateral: 232px;
   background: #f6f8f7;
 }
 
-/* ===== Menu lateral ===== */
+/* ===== Menu lateral (fundo verde-escuro, igual ao topo) ===== */
+// Tons de branco transparente usados no menu verde
+$branco-texto: rgba(255, 255, 255, 0.78); // textos e ícones comuns
+$branco-suave: rgba(255, 255, 255, 0.6); // textos secundários (small)
+$branco-hover: rgba(255, 255, 255, 0.1); // fundo ao passar o mouse
+$branco-linha: rgba(255, 255, 255, 0.14); // bordas e divisórias
+
 .lateral {
   position: sticky;
   top: 0;
@@ -16,10 +22,10 @@ $largura-lateral: 232px;
   height: 100vh;
   padding: 20px 14px 16px;
   overflow-y: auto;
-  border-right: 1px solid var(--borda);
-  background: var(--branco);
-  // Barra de rolagem verde: cor da "alça" e depois cor do "trilho"
-  scrollbar-color: var(--verde-medio) var(--verde-suave);
+  background: var(--verde-escuro);
+  color: var(--branco);
+  // Barra de rolagem: cor da "alça" e depois cor do "trilho"
+  scrollbar-color: var(--verde-claro) transparent;
   scrollbar-width: thin;
 }
 
@@ -28,7 +34,7 @@ $largura-lateral: 232px;
   align-items: center;
   gap: 10px;
   padding: 0 6px;
-  color: var(--verde-escuro);
+  color: var(--branco);
   font-size: 1.05rem;
   font-weight: 600;
 }
@@ -39,12 +45,12 @@ $largura-lateral: 232px;
   width: 30px;
   height: 30px;
   border-radius: 8px;
-  background: var(--verde);
+  background: var(--branco);
 
   svg {
     width: 16px;
     height: 16px;
-    fill: var(--branco);
+    fill: var(--verde);
   }
 }
 
@@ -54,7 +60,7 @@ $largura-lateral: 232px;
   padding: 4px;
   border: 0;
   background: none;
-  color: var(--texto-suave);
+  color: $branco-texto;
   font-size: 1.2rem;
   cursor: pointer;
 }
@@ -66,11 +72,16 @@ $largura-lateral: 232px;
   width: 100%;
   margin: 22px 0 18px;
   padding: 10px;
-  border: 1px solid var(--borda);
+  border: 1px solid $branco-linha;
   border-radius: 10px;
-  background: var(--campo);
+  background: $branco-hover;
+  color: inherit;
   text-align: left;
   cursor: pointer;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
 }
 
 .seletor-icone {
@@ -92,17 +103,17 @@ $largura-lateral: 232px;
 
   strong {
     font-size: 0.75rem;
-    color: var(--texto);
+    color: var(--branco);
   }
 
   small {
-    color: var(--texto-suave);
+    color: $branco-suave;
     font-size: 0.65rem;
   }
 }
 
 .seletor-seta {
-  color: var(--texto-suave);
+  color: $branco-texto;
   font-size: 0.9rem;
 }
 
@@ -118,7 +129,7 @@ $largura-lateral: 232px;
   gap: 12px;
   padding: 9px 10px;
   border-radius: 8px;
-  color: var(--texto-suave);
+  color: $branco-texto;
   font-size: 0.8rem;
   font-weight: 500;
   transition: background 0.15s, color 0.15s;
@@ -128,14 +139,15 @@ $largura-lateral: 232px;
   }
 
   &:hover {
-    background: var(--campo);
-    color: var(--texto);
+    background: $branco-hover;
+    color: var(--branco);
     text-decoration: none;
   }
 
+  // Página atual: "pílula" clara com texto verde, destaca bem no fundo escuro
   &.ativo {
     background: var(--verde-suave);
-    color: var(--verde);
+    color: var(--verde-escuro);
     font-weight: 600;
   }
 }
@@ -144,8 +156,8 @@ $largura-lateral: 232px;
   margin-left: auto;
   padding: 1px 7px;
   border-radius: 999px;
-  background: var(--verde-suave);
-  color: var(--verde);
+  background: var(--verde-claro);
+  color: var(--verde-escuro);
   font-size: 0.65rem;
   font-weight: 600;
 }
@@ -164,19 +176,20 @@ $largura-lateral: 232px;
   gap: 2px;
   margin-bottom: 10px;
   padding: 12px;
+  border: 1px solid $branco-linha;
   border-radius: 10px;
-  background: var(--verde-suave);
+  background: $branco-hover;
 
   strong {
     display: flex;
     align-items: center;
     gap: 6px;
-    color: var(--verde-escuro);
+    color: var(--verde-claro);
     font-size: 0.72rem;
   }
 
   small {
-    color: var(--texto-suave);
+    color: $branco-suave;
     font-size: 0.65rem;
   }
 }
@@ -187,9 +200,10 @@ $largura-lateral: 232px;
   gap: 10px;
   margin-top: 10px;
   padding: 12px 6px 0;
-  border-top: 1px solid var(--borda);
+  border-top: 1px solid $branco-linha;
 }
 
+// Usado no menu e no topo: círculo verde-claro com ícone verde
 .avatar {
   display: grid;
   place-items: center;
@@ -214,11 +228,12 @@ $largura-lateral: 232px;
   min-width: 0;
 
   strong {
+    color: var(--branco);
     font-size: 0.75rem;
   }
 
   small {
-    color: var(--texto-suave);
+    color: $branco-suave;
     font-size: 0.65rem;
   }
 }
@@ -230,13 +245,13 @@ $largura-lateral: 232px;
   border: 0;
   border-radius: 6px;
   background: none;
-  color: var(--texto-suave);
+  color: $branco-texto;
   font-size: 1.05rem;
   cursor: pointer;
 
   &:hover {
-    background: var(--campo);
-    color: var(--verde);
+    background: $branco-hover;
+    color: var(--branco);
   }
 }
 
