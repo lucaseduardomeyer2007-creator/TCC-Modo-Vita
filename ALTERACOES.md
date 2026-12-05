@@ -241,3 +241,22 @@ Pedido: deixar a barra do topo e a barra de rolagem do menu lateral verdes, na p
 O avatar do topo não mudou (círculo verde-claro), porque já combina com o fundo verde.
 
 Verificação: a Home foi aberta no navegador e as cores conferidas.
+
+### Ajuste seguinte: menu lateral também em verde
+
+Pedido depois: o menu lateral também deveria combinar com o topo. Agora ele tem o mesmo fundo `var(--verde-escuro)`, e topo e menu formam uma moldura verde em volta do conteúdo.
+
+| Parte do menu | Agora |
+|---|---|
+| Fundo | `var(--verde-escuro)`, sem a borda cinza da direita |
+| Logo | Texto branco. O quadradinho do coração ficou branco, com o coração verde. |
+| "Sua família" | Card em branco transparente, com texto branco |
+| Itens do menu | Texto e ícones em branco (78%). No hover, fundo branco transparente. |
+| Página atual (`.ativo`) | "Pílula" `--verde-suave` com texto `--verde-escuro`, que se destaca bem no fundo escuro |
+| "Família em sintonia" | Card em branco transparente, título em `--verde-claro` |
+| Perfil e botão Sair | Texto branco, linha divisória em branco transparente |
+| Barra de rolagem | Alça `--verde-claro` e trilho transparente. O trilho `--verde-suave` da etapa anterior ficava claro demais no fundo escuro. |
+
+Os tons de branco transparente ficaram em variáveis SCSS no topo da seção do menu (`$branco-texto`, `$branco-suave`, `$branco-hover`, `$branco-linha`), para facilitar ajustes.
+
+Verificação: a tela Financeiro foi aberta no navegador para conferir o menu com um item ativo.
