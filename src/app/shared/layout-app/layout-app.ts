@@ -31,9 +31,12 @@ export class LayoutApp {
     { rotulo: 'Rotina', icone: 'rotina', rota: '/rotina' },
     { rotulo: 'Calendário', icone: 'calendario', rota: '/calendario' },
     { rotulo: 'Tarefas', icone: 'tarefas', rota: '/tarefas' },
-    { rotulo: 'Notificações', icone: 'sino' },
+    { rotulo: 'Notificações', icone: 'sino', rota: '/notificacoes' },
     { rotulo: 'Relatórios', icone: 'relatorios' },
   ];
+
+  /** Páginas que ficam fora do menu principal (rodapé do menu e perfil), usadas na trilha do topo. */
+  private readonly outrasPaginas: ItemMenu[] = [];
 
   /** URL atual, atualizada a cada navegação. */
   private readonly url = toSignal(
@@ -46,7 +49,8 @@ export class LayoutApp {
 
   /** Nome da página atual, mostrado na trilha do topo ("Seu espaço familiar / Família"). */
   protected readonly paginaAtual = computed(
-    () => this.menu.find((i) => i.rota && this.url().startsWith(i.rota))?.rotulo ?? 'Home',
+    () =>
+      [...this.menu, ...this.outrasPaginas].find((i) => i.rota && this.url().startsWith(i.rota))?.rotulo ?? 'Home',
   );
 
   // Dados do usuário/família — ficam vazios até existir back-end.

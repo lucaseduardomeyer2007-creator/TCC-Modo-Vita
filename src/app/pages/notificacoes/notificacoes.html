@@ -1,0 +1,111 @@
+<!-- ===== Cabeçalho ===== -->
+<section class="pagina-cabecalho">
+  <div>
+    <h1>Nada importante fica para trás</h1>
+    <p>Lembretes e atualizações do seu espaço familiar • {{ naoLidas().length }} {{ naoLidas().length === 1 ? 'não lida' : 'não lidas' }}.</p>
+  </div>
+</section>
+
+<!-- ===== Filtros ===== -->
+<section class="filtros">
+  <div class="abas" role="tablist">
+    <button type="button" [class.ativa]="aba() === 'todas'" (click)="aba.set('todas')">Todas</button>
+    <button type="button" [class.ativa]="aba() === 'nao-lidas'" (click)="aba.set('nao-lidas')">
+      Não lidas ({{ naoLidas().length }})
+    </button>
+    <button type="button" [class.ativa]="aba() === 'lembretes'" (click)="aba.set('lembretes')">Lembretes</button>
+  </div>
+  <button type="button" class="btn-contorno" (click)="marcarTodasComoLidas()">
+    <app-icone nome="check" /> Marcar todas como lidas
+  </button>
+</section>
+
+<div class="grade">
+  <!-- ===== Lista de notificações ===== -->
+  <section class="coluna">
+    @if (visiveis().length) {
+      <p class="dia">Hoje</p>
+    }
+
+    @for (n of visiveis(); track n.titulo) {
+      <article class="card notificacao" [class.nao-lida]="!n.lida">
+        <span class="item-icone"><app-icone [nome]="n.icone" /></span>
+        <div class="item-texto">
+          <strong>{{ n.titulo }}</strong>
+          <small>{{ n.descricao }}</small>
+          <a href="#" (click)="$event.preventDefault()">{{ n.acao }} →</a>
+        </div>
+        <span class="horario">
+          @if (!n.lida) {
+            <span class="ponto"></span>
+          }
+          Hoje, {{ n.horario }}
+        </span>
+      </article>
+    } @empty {
+      <article class="card">
+        <div class="estado-vazio">
+          <span class="item-icone"><app-icone nome="sino" /></span>
+          <strong>Nenhuma notificação por aqui</strong>
+          <small>Quando houver compromissos, despesas, tarefas ou cuidados, os avisos aparecem aqui.</small>
+        </div>
+      </article>
+    }
+
+    <p class="rodape-lista">Você está em dia com as atualizações recentes.</p>
+  </section>
+
+  <!-- ===== Lateral ===== -->
+  <aside class="coluna">
+    <article class="card card-verde">
+      <h3>Lembretes inteligentes</h3>
+      <small>Um aviso na hora certa, sem excesso.</small>
+
+      <span class="icone-grande"><app-icone nome="sino" /></span>
+      <small>Agrupamos os lembretes por assunto para facilitar a leitura.</small>
+
+      <div class="preferencias">
+        <strong>Suas preferências atuais</strong>
+        <ul>
+          @for (p of preferencias; track p.tipo) {
+            <li>{{ p.tipo }} • {{ p.antecedencia }}</li>
+          }
+        </ul>
+      </div>
+
+      <button type="button" class="btn-contorno largura-total" (click)="avisar('Lembretes ajustados com sucesso!')">
+        Ajustar lembretes
+      </button>
+    </article>
+
+    <article class="card">
+      <h3>Você escolhe o que recebe</h3>
+
+      <ul class="lista">
+        <li>
+          <span class="item-icone"><app-icone nome="familia" /></span>
+          <div class="item-texto">
+            <strong>Atualizações da família</strong>
+            <small>Tarefas e compromissos compartilhados</small>
+          </div>
+          <app-icone nome="chevron" class="seta" />
+        </li>
+        <li>
+          <span class="item-icone"><app-icone nome="exportar" /></span>
+          <div class="item-texto">
+            <strong>Resumo diário</strong>
+            <small>Todos os dias, às 07:00</small>
+          </div>
+          <app-icone nome="chevron" class="seta" />
+        </li>
+      </ul>
+
+      <small>Dados de saúde aparecem apenas para pessoas autorizadas.</small>
+    </article>
+  </aside>
+</div>
+
+<!-- ===== Pop-up de sucesso (simulação, sem back-end) ===== -->
+@if (aviso(); as a) {
+  <app-popup-sucesso [titulo]="a.titulo" [mensagem]="a.mensagem" (fechar)="aviso.set(null)" />
+}
