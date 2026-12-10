@@ -39,6 +39,7 @@ export class LayoutApp {
   private readonly outrasPaginas: ItemMenu[] = [
     { rotulo: 'Perfil', icone: 'usuario', rota: '/perfil' },
     { rotulo: 'Configurações', icone: 'config', rota: '/configuracoes' },
+    { rotulo: 'Suporte / Contato', icone: 'suporte', rota: '/suporte' },
   ];
 
   /** URL atual, atualizada a cada navegação. */

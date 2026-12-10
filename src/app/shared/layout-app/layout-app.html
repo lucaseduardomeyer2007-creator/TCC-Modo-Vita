@@ -49,7 +49,7 @@
       </div>
 
       <a class="nav-item" routerLink="/configuracoes" routerLinkActive="ativo" (click)="menuAberto.set(false)"><app-icone nome="config" /> Configurações</a>
-      <a class="nav-item" href="#" (click)="$event.preventDefault()"><app-icone nome="suporte" /> Suporte / Contato</a>
+      <a class="nav-item" routerLink="/suporte" routerLinkActive="ativo" (click)="menuAberto.set(false)"><app-icone nome="suporte" /> Suporte / Contato</a>
 
       <div class="perfil">
         <a class="perfil-link" routerLink="/perfil" (click)="menuAberto.set(false)">
@@ -110,7 +110,7 @@
       <span>Modo Vitta • Cuidar da vida, juntos.</span>
       <nav>
         <a href="#" (click)="$event.preventDefault()">Privacidade</a>
-        <a href="#" (click)="$event.preventDefault()">Ajuda</a>
+        <a routerLink="/suporte">Ajuda</a>
         <span>Português (Brasil)</span>
       </nav>
     </footer>

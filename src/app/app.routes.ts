@@ -10,6 +10,7 @@ import { Financeiro } from './pages/financeiro/financeiro';
 import { Notificacoes } from './pages/notificacoes/notificacoes';
 import { Perfil } from './pages/perfil/perfil';
 import { Configuracoes } from './pages/configuracoes/configuracoes';
+import { Suporte } from './pages/suporte/suporte';
 import { LayoutApp } from './shared/layout-app/layout-app';
 
 export const routes: Routes = [
@@ -18,7 +19,7 @@ export const routes: Routes = [
   { path: 'cadastro', component: Cadastro, title: 'Criar conta | Modo Vitta' },
 
   // Telas logadas: todas usam o LayoutApp (menu lateral + topo + rodapé).
-  // Novas páginas (ex.: Saúde) entram aqui em "children".
+  // Novas páginas (ex.: Saúde, Relatórios) entram aqui em "children".
   {
     path: '',
     component: LayoutApp,
@@ -32,6 +33,7 @@ export const routes: Routes = [
       { path: 'notificacoes', component: Notificacoes, title: 'Notificações | Modo Vitta' },
       { path: 'perfil', component: Perfil, title: 'Meu perfil | Modo Vitta' },
       { path: 'configuracoes', component: Configuracoes, title: 'Configurações | Modo Vitta' },
+      { path: 'suporte', component: Suporte, title: 'Suporte / Contato | Modo Vitta' },
     ],
   },
 

@@ -1,0 +1,190 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.icone-grande {
+  color: var(--verde);
+  font-size: 1.5rem;
+}
+
+.seta {
+  color: var(--texto-suave);
+}
+
+/* ===== Faixa de busca ===== */
+.faixa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+
+  .icone-grande {
+    font-size: 2rem;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+}
+
+.busca-duvida {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(280px, 100%);
+  padding: 9px 12px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: var(--branco);
+  color: var(--texto-suave);
+
+  input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: var(--texto);
+    font: inherit;
+    font-size: 0.78rem;
+  }
+}
+
+/* ===== Grade ===== */
+.grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.coluna {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+.grade-dupla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+
+  a {
+    font-size: 0.72rem;
+    text-decoration: none;
+  }
+}
+
+/* ===== Perguntas frequentes ===== */
+.faq {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--borda);
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    &.sem-borda {
+      border: 0;
+    }
+  }
+
+  p {
+    margin: 6px 0 0;
+    color: var(--texto-suave);
+    font-size: 0.72rem;
+    line-height: 1.5;
+  }
+}
+
+.faq-pergunta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--texto);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+
+  app-icone {
+    color: var(--verde);
+  }
+}
+
+/* ===== Formulário ===== */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    background: var(--campo);
+    color: var(--texto);
+    font: inherit;
+    font-weight: 400;
+    resize: vertical;
+
+    &:focus {
+      outline: 2px solid var(--verde-claro);
+      outline-offset: -1px;
+    }
+  }
+}
+
+.campos-duplos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.autorizacao {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--texto-suave);
+  font-size: 0.68rem;
+
+  input {
+    margin: 2px 0 0;
+    accent-color: var(--verde);
+  }
+}
+
+@media (max-width: 1000px) {
+  .grade {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .grade-dupla,
+  .campos-duplos {
+    grid-template-columns: 1fr;
+  }
+}

@@ -55,6 +55,9 @@ import { Component, input } from '@angular/core';
         @case ('monitor') { <rect x="3" y="4.5" width="18" height="12" rx="2" /><path d="M8 20h8M12 16.5V20" /> }
         @case ('cesta') { <path d="M3.5 10h17l-1.8 9.5H5.3Z" /><path d="m8 10 3-6M16 10l-3-6M9 14v2.5M15 14v2.5" /> }
         @case ('documento') { <path d="M6 3h8l4 4v14H6Z" /><path d="M14 3v4h4M9 12h6M9 16h6" /> }
+        @case ('livro') { <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z" /><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" /> }
+        @case ('email') { <rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 6.5 8.5 6.5 8.5-6.5" /> }
+        @case ('chevron-cima') { <path d="m6 15 6-6 6 6" /> }
         @case ('vazio') { <rect x="4" y="4" width="16" height="16" rx="3" /><path d="M8 12h8" /> }
       }
     </svg>

@@ -1,0 +1,127 @@
+<!-- ===== Cabeçalho ===== -->
+<section class="pagina-cabecalho">
+  <div>
+    <h1>Pode contar com a gente</h1>
+    <p>Encontre uma resposta ou envie sua dúvida. Estamos aqui para ajudar.</p>
+  </div>
+</section>
+
+<!-- ===== Faixa de busca ===== -->
+<section class="card card-verde faixa">
+  <span class="icone-grande"><app-icone nome="coracao" /></span>
+  <div class="item-texto">
+    <h2>Organizar deve ser simples.</h2>
+    <small>Se algo não ficou claro, vamos ajudar você a dar o próximo passo.</small>
+  </div>
+  <label class="busca-duvida">
+    <app-icone nome="busca" />
+    <input type="search" placeholder="Buscar uma dúvida" [value]="busca()" (input)="busca.set($any($event.target).value)" />
+  </label>
+</section>
+
+<div class="grade">
+  <!-- ===== Coluna principal ===== -->
+  <section class="coluna">
+    <article class="card">
+      <h3>Perguntas frequentes</h3>
+      <small>Respostas para começar com confiança.</small>
+
+      <ul class="faq">
+        @for (p of perguntasVisiveis(); track p.pergunta) {
+          <li>
+            <button type="button" class="faq-pergunta" [attr.aria-expanded]="abertas().has(p.pergunta)" (click)="alternar(p.pergunta)">
+              {{ p.pergunta }}
+              <app-icone [nome]="abertas().has(p.pergunta) ? 'chevron-cima' : 'chevron-baixo'" />
+            </button>
+            @if (abertas().has(p.pergunta)) {
+              <p>{{ p.resposta }}</p>
+            }
+          </li>
+        } @empty {
+          <li class="sem-borda">
+            <div class="estado-vazio">
+              <span class="item-icone"><app-icone nome="busca" /></span>
+              <strong>Nenhuma resposta encontrada</strong>
+              <small>Tente outras palavras ou envie sua dúvida para a equipe.</small>
+            </div>
+          </li>
+        }
+      </ul>
+    </article>
+
+    <div class="grade-dupla">
+      <article class="card card-verde">
+        <h3>Primeiros passos</h3>
+        <span class="icone-grande"><app-icone nome="livro" /></span>
+        <small>Crie sua família, convide as pessoas e adicione a primeira tarefa.</small>
+        <a href="#" (click)="$event.preventDefault()">Ver guia de uso →</a>
+      </article>
+
+      <article class="card">
+        <h3>Cuidado com seus dados</h3>
+        <span class="icone-grande"><app-icone nome="escudo" /></span>
+        <small>Não envie senhas ou informações médicas sensíveis no contato.</small>
+        <a href="#" (click)="$event.preventDefault()">Consultar privacidade →</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== Lateral ===== -->
+  <aside class="coluna">
+    <article class="card">
+      <h3>Fale com a equipe</h3>
+      <small>Sua resposta será enviada por e-mail.</small>
+
+      <form class="formulario" (submit)="enviar($event)">
+        <div class="campos-duplos">
+          <label class="campo">
+            Nome
+            <input type="text" [value]="usuario().nome" placeholder="Seu nome" required />
+          </label>
+          <label class="campo">
+            E-mail
+            <input type="email" [value]="usuario().email" placeholder="nome@exemplo.com" required />
+          </label>
+        </div>
+        <label class="campo">
+          Assunto
+          <select>
+            @for (a of assuntos; track a) {
+              <option>{{ a }}</option>
+            }
+          </select>
+        </label>
+        <label class="campo">
+          Mensagem
+          <textarea rows="4" placeholder="Conte o que aconteceu e como podemos ajudar." required></textarea>
+        </label>
+        <label class="autorizacao">
+          <input type="checkbox" [checked]="autorizado()" (change)="autorizado.set($any($event.target).checked)" />
+          Autorizo o uso destes dados para responder à minha solicitação.
+        </label>
+        <button type="submit" class="btn-verde"><app-icone nome="enviar" /> Enviar mensagem</button>
+      </form>
+      <small>Prazo estimado: até 2 dias úteis.</small>
+    </article>
+
+    <article class="card">
+      <h3>Outras formas de contato</h3>
+      <ul class="lista">
+        <li>
+          <span class="item-icone"><app-icone nome="email" /></span>
+          <div class="item-texto">
+            <strong>{{ emailSuporte }}</strong>
+            <small>Segunda a sexta • 9h às 18h (Brasília)</small>
+          </div>
+          <app-icone nome="chevron" class="seta" />
+        </li>
+      </ul>
+      <small>Este canal não atende emergências. Em uma urgência médica, procure um serviço de saúde ou ligue 192.</small>
+    </article>
+  </aside>
+</div>
+
+<!-- ===== Pop-up de sucesso (simulação, sem back-end) ===== -->
+@if (aviso(); as a) {
+  <app-popup-sucesso [titulo]="a.titulo" [mensagem]="a.mensagem" (fechar)="aviso.set(null)" />
+}
