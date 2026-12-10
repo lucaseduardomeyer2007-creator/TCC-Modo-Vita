@@ -19,7 +19,7 @@ export const routes: Routes = [
   { path: 'cadastro', component: Cadastro, title: 'Criar conta | Modo Vitta' },
 
   // Telas logadas: todas usam o LayoutApp (menu lateral + topo + rodapé).
-  // Novas páginas (ex.: Saúde, Relatórios) entram aqui em "children".
+  // Novas páginas (ex.: Relatórios) entram aqui em "children".
   {
     path: '',
     component: LayoutApp,

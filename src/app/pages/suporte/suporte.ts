@@ -43,7 +43,7 @@ export class Suporte {
     {
       pergunta: 'Como ajusto os lembretes?',
       resposta:
-        'Abra Configurações e escolha a antecedência dos avisos. Medicamentos usam os horários cadastrados na área Saúde.',
+        'Abra Configurações e escolha a antecedência dos avisos.',
     },
   ];
 
