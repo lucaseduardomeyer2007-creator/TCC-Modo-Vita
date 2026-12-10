@@ -1,0 +1,226 @@
+<!-- ===== Cabeçalho ===== -->
+<section class="pagina-cabecalho">
+  <div>
+    <h1>Um espaço que funciona para você</h1>
+    <p>Ajuste a leitura, os lembretes e a privacidade da família.</p>
+  </div>
+</section>
+
+<div class="abas" role="tablist">
+  <button type="button" [class.ativa]="aba() === 'geral'" (click)="aba.set('geral')">Geral</button>
+  <button type="button" [class.ativa]="aba() === 'lembretes'" (click)="aba.set('lembretes')">Lembretes</button>
+  <button type="button" [class.ativa]="aba() === 'privacidade'" (click)="aba.set('privacidade')">Privacidade</button>
+</div>
+
+
+<div class="grade">
+  <!-- ===== Coluna principal ===== -->
+  <section class="coluna">
+    @if (aba() === 'geral') {
+      <article class="card">
+        <h3>Aparência e acessibilidade</h3>
+        <small>Mais conforto para diferentes idades e necessidades.</small>
+
+        <div class="campos-duplos">
+          <label class="campo">
+            Tamanho do texto
+            <select>
+              @for (t of tamanhosTexto; track t) {
+                <option [selected]="t.startsWith('Padrão')">{{ t }}</option>
+              }
+            </select>
+          </label>
+          <label class="campo">
+            Tema
+            <select>
+              @for (t of temas; track t) {
+                <option>{{ t }}</option>
+              }
+            </select>
+          </label>
+        </div>
+
+        <div class="opcao">
+          <div class="item-texto">
+            <strong>Contraste reforçado</strong>
+            <small>Destaca textos e controles para facilitar a leitura.</small>
+          </div>
+          <span class="interruptor-rotulo">{{ contrasteReforcado() ? 'Ativado' : 'Desativado' }}</span>
+          <button type="button" role="switch" class="interruptor" [class.ligado]="contrasteReforcado()" [attr.aria-checked]="contrasteReforcado()" (click)="contrasteReforcado.set(!contrasteReforcado())">
+            <span></span>
+          </button>
+        </div>
+
+        <div class="opcao">
+          <div class="item-texto">
+            <strong>Reduzir animações</strong>
+            <small>Uma experiência mais tranquila e com menos movimento.</small>
+          </div>
+          <span class="interruptor-rotulo">{{ reduzirAnimacoes() ? 'Ativado' : 'Desativado' }}</span>
+          <button type="button" role="switch" class="interruptor" [class.ligado]="reduzirAnimacoes()" [attr.aria-checked]="reduzirAnimacoes()" (click)="reduzirAnimacoes.set(!reduzirAnimacoes())">
+            <span></span>
+          </button>
+        </div>
+
+        <div class="campos-duplos">
+          <label class="campo">
+            Idioma
+            <select>
+              @for (i of idiomas; track i) {
+                <option>{{ i }}</option>
+              }
+            </select>
+          </label>
+          <label class="campo">
+            Fuso horário
+            <select>
+              @for (f of fusos; track f) {
+                <option>{{ f }}</option>
+              }
+            </select>
+          </label>
+        </div>
+      </article>
+    }
+
+    @if (aba() !== 'privacidade') {
+      <article class="card">
+        <h3>Lembretes e notificações</h3>
+
+        <div class="opcao">
+          <div class="item-texto">
+            <strong>Lembretes no aplicativo</strong>
+            <small>Avisos de tarefas, compromissos, despesas e cuidados.</small>
+          </div>
+          <span class="interruptor-rotulo">{{ lembretesNoApp() ? 'Ativado' : 'Desativado' }}</span>
+          <button type="button" role="switch" class="interruptor" [class.ligado]="lembretesNoApp()" [attr.aria-checked]="lembretesNoApp()" (click)="lembretesNoApp.set(!lembretesNoApp())">
+            <span></span>
+          </button>
+        </div>
+
+        <div class="opcao">
+          <div class="item-texto">
+            <strong>Resumo diário por e-mail</strong>
+            <small>Um resumo da família todos os dias às 07:00.</small>
+          </div>
+          <span class="interruptor-rotulo">{{ resumoPorEmail() ? 'Ativado' : 'Desativado' }}</span>
+          <button type="button" role="switch" class="interruptor" [class.ligado]="resumoPorEmail()" [attr.aria-checked]="resumoPorEmail()" (click)="resumoPorEmail.set(!resumoPorEmail())">
+            <span></span>
+          </button>
+        </div>
+
+        <div class="campos-duplos">
+          <label class="campo">
+            Compromissos
+            <select>
+              @for (a of antecedencias; track a) {
+                <option [selected]="a === '1 hora antes'">{{ a }}</option>
+              }
+            </select>
+          </label>
+          <label class="campo">
+            Tarefas
+            <select>
+              @for (a of antecedencias; track a) {
+                <option [selected]="a === '30 minutos antes'">{{ a }}</option>
+              }
+            </select>
+          </label>
+          <label class="campo">
+            Despesas
+            <select>
+              @for (a of antecedencias; track a) {
+                <option [selected]="a === '1 dia antes'">{{ a }}</option>
+              }
+            </select>
+          </label>
+          <label class="campo">
+            Horário silencioso
+            <input type="text" value="22:00 às 07:00" />
+          </label>
+        </div>
+
+        <small>Medicamentos: avisos no horário cadastrado. Revise exceções na área Saúde.</small>
+      </article>
+    }
+
+    @if (aba() === 'privacidade') {
+      <article class="card">
+        <h3>Privacidade e compartilhamento</h3>
+        <small>Você decide quem vê cada informação da família.</small>
+        <ul class="lista">
+          @for (p of privacidade; track p.titulo) {
+            <li>
+              <span class="item-icone"><app-icone [nome]="p.icone" /></span>
+              <div class="item-texto">
+                <strong>{{ p.titulo }}</strong>
+                <small>{{ p.descricao }}</small>
+              </div>
+              <app-icone nome="chevron" class="seta" />
+            </li>
+          }
+        </ul>
+      </article>
+    }
+
+    <div class="salvar">
+      <small>As preferências são aplicadas à sua conta.</small>
+      <button type="button" class="btn-verde" (click)="avisar('Preferências salvas com sucesso!')">Salvar preferências</button>
+    </div>
+  </section>
+
+  <!-- ===== Lateral ===== -->
+  <aside class="coluna">
+    <article class="card">
+      <h3>Integração com calendário</h3>
+      <small>Escolha se deseja conectar sua agenda.</small>
+
+      <div class="integracao">
+        <span class="item-icone"><app-icone nome="calendario" /></span>
+        <div class="item-texto">
+          <strong>Google Agenda</strong>
+          <span class="tag" [class.tag-neutra]="!calendarioConectado()">
+            {{ calendarioConectado() ? 'Conectado' : 'Não conectado' }}
+          </span>
+        </div>
+      </div>
+      <small>Ao configurar, escolha o calendário e quais compromissos deseja sincronizar. Nenhuma conexão está ativa.</small>
+      <button type="button" class="btn-contorno largura-total" (click)="avisar('Integração configurada com sucesso!')">
+        Configurar integração
+      </button>
+    </article>
+
+    @if (aba() !== 'privacidade') {
+      <article class="card">
+        <h3>Privacidade e compartilhamento</h3>
+        <ul class="lista">
+          @for (p of privacidade; track p.titulo) {
+            <li>
+              <span class="item-icone"><app-icone [nome]="p.icone" /></span>
+              <div class="item-texto">
+                <strong>{{ p.titulo }}</strong>
+                <small>{{ p.descricao }}</small>
+              </div>
+              <app-icone nome="chevron" class="seta" />
+            </li>
+          }
+        </ul>
+      </article>
+    }
+
+    <article class="card">
+      <h3>Sua conta</h3>
+      <small>{{ email() || 'Nenhum e-mail cadastrado' }}</small>
+      <button type="button" class="btn-contorno largura-total" (click)="sairDaConta()">
+        <app-icone nome="sair" /> Sair da conta
+      </button>
+      <a href="#" class="perigo" (click)="$event.preventDefault(); avisar('Pedido de exclusão enviado!')">Solicitar exclusão da conta</a>
+      <small>Você receberá orientações antes de confirmar a exclusão.</small>
+    </article>
+  </aside>
+</div>
+
+<!-- ===== Pop-up de sucesso (simulação, sem back-end) ===== -->
+@if (aviso(); as a) {
+  <app-popup-sucesso [titulo]="a.titulo" [mensagem]="a.mensagem" (fechar)="aviso.set(null)" />
+}

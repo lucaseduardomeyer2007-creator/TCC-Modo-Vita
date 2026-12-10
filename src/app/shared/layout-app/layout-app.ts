@@ -38,6 +38,7 @@ export class LayoutApp {
   /** Páginas que ficam fora do menu principal (rodapé do menu e perfil), usadas na trilha do topo. */
   private readonly outrasPaginas: ItemMenu[] = [
     { rotulo: 'Perfil', icone: 'usuario', rota: '/perfil' },
+    { rotulo: 'Configurações', icone: 'config', rota: '/configuracoes' },
   ];
 
   /** URL atual, atualizada a cada navegação. */

@@ -48,7 +48,7 @@
         <small>Nenhuma atualização ainda</small>
       </div>
 
-      <a class="nav-item" href="#" (click)="$event.preventDefault()"><app-icone nome="config" /> Configurações</a>
+      <a class="nav-item" routerLink="/configuracoes" routerLinkActive="ativo" (click)="menuAberto.set(false)"><app-icone nome="config" /> Configurações</a>
       <a class="nav-item" href="#" (click)="$event.preventDefault()"><app-icone nome="suporte" /> Suporte / Contato</a>
 
       <div class="perfil">
