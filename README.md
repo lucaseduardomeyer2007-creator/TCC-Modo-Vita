@@ -20,6 +20,11 @@ Aplicativo de gestão familiar (finanças, rotinas e tarefas). Por enquanto só 
 - `/rotina`     → src/app/pages/rotina
 - `/calendario` → src/app/pages/calendario
 - `/financeiro` → src/app/pages/financeiro
+- `/notificacoes` → src/app/pages/notificacoes
+- `/relatorios` → src/app/pages/relatorios
+- `/perfil` → src/app/pages/perfil
+- `/configuracoes` → src/app/pages/configuracoes
+- `/suporte` → src/app/pages/suporte
 - Layout das telas logadas (menu, topo, rodapé) → src/app/shared/layout-app
 - Estilos compartilhados das páginas → src/app/shared/_paginas.scss
 - Cores do projeto → src/styles.scss (variáveis `--verde`, etc.)
@@ -30,4 +35,4 @@ Detalhes da última atualização: veja `ALTERACOES.md`.
 Salve a imagem do Figma como `public/images/familia.jpg`.
 
 ## Próximo passo
-Criar as telas de Notificações e Relatórios e, depois, conectar o back-end.
+Todas as telas do front-end estão criadas. Agora é conectar o back-end.

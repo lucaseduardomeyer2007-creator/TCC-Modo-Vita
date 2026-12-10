@@ -292,6 +292,29 @@ Pedido: retirar a página de Saúde. Ela ainda não existia (era um item "Em bre
 
 **O que continua:**
 - A categoria **Saúde** do Calendário (legenda e cor `cat-saude`). Ela é um tipo de compromisso, como uma consulta médica, e não a página.
-- O ícone `saude` em `icone.ts`. Ele não é mais usado, mas não atrapalha.
 
 Verificação: o build passou sem erros, e no navegador o menu aparece sem Saúde e a tabela da Família com 3 colunas.
+
+---
+
+## Etapa seguinte: Notificações, Perfil, Configurações, Suporte / Contato e Relatórios
+
+Pedido: finalizar as páginas que faltavam, com um commit para cada tela. Todas seguem o mesmo padrão das anteriores: dados em `signal`s vazios até existir back-end, mensagens amigáveis quando não há dados e botões de ação abrindo o pop-up de simulação.
+
+| Rota | Pasta | O que tem |
+|---|---|---|
+| `/notificacoes` | `notificacoes/` | Abas Todas / Não lidas / Lembretes; "Marcar todas como lidas"; lista de notificações (vazia); cards "Lembretes inteligentes" e "Você escolhe o que recebe". |
+| `/perfil` | `perfil/` | Cartão com avatar e "Alterar foto"; "Sua privacidade"; formulário de informações pessoais; preferências (idioma e fuso); segurança da conta; "Minha participação". |
+| `/configuracoes` | `configuracoes/` | Abas Geral / Lembretes / Privacidade; aparência e acessibilidade; lembretes e notificações com interruptores liga/desliga; integração com calendário; privacidade; "Sua conta" ("Sair da conta" volta ao login). |
+| `/suporte` | `suporte/` | Busca que filtra as perguntas frequentes; perguntas que abrem e fecham; "Primeiros passos"; "Cuidado com seus dados"; formulário "Fale com a equipe" (só envia com a autorização marcada); outras formas de contato. |
+| `/relatorios` | `relatorios/` | Abas Financeiro / Rotina e tarefas; "Exportar relatório"; 4 cards de resumo do mês; gráfico de barras de receitas e despesas (a legenda liga/desliga cada série); gráfico de rosca das despesas; tabela "Resumo por categoria"; card "Para o seu planejamento". |
+
+**Navegação:**
+- Notificações e Relatórios do menu lateral, o sino do topo, o bloco do perfil no fim do menu, o avatar do topo, Configurações, Suporte / Contato e "Ajuda" do rodapé agora navegam.
+- A trilha do topo também mostra o nome de Perfil, Configurações e Suporte / Contato (lista `outrasPaginas` em `layout-app.ts`).
+
+**Ícones novos:** `camera`, `monitor`, `cesta`, `documento`, `livro`, `email` e `chevron-cima`. O ícone `saude`, que não era mais usado, foi apagado.
+
+**Atenção:** o e-mail de suporte `suporte@modovitta.com.br` (em `suporte.ts`) é provisório. Troque pelo endereço real.
+
+Verificação: o build passou sem erros e cada tela foi aberta no navegador.
