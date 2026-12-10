@@ -1,0 +1,199 @@
+<!-- ===== Cabeçalho ===== -->
+<section class="pagina-cabecalho">
+  <div>
+    <h1>Entenda o ritmo da sua família</h1>
+    <p>Uma visão clara para planejar os próximos passos.</p>
+  </div>
+</section>
+
+<!-- ===== Filtros ===== -->
+<section class="filtros">
+  <div class="abas" role="tablist">
+    <button type="button" [class.ativa]="aba() === 'financeiro'" (click)="aba.set('financeiro')">Financeiro</button>
+    <button type="button" [class.ativa]="aba() === 'rotina'" (click)="aba.set('rotina')">Rotina e tarefas</button>
+  </div>
+  <div class="pagina-acoes">
+    <button type="button" class="btn-contorno"><app-icone nome="calendario" /> {{ mesReferencia }}</button>
+    <button type="button" class="btn-verde" (click)="avisar('Relatório exportado com sucesso!')">
+      <app-icone nome="exportar" /> Exportar relatório
+    </button>
+  </div>
+</section>
+
+@if (aba() === 'financeiro') {
+  <!-- ===== Resumo ===== -->
+  <section class="resumo-cards">
+    <article class="card card-resumo">
+      <header><span>Receitas registradas</span><app-icone nome="tendencia-cima" /></header>
+      <strong>{{ moeda(receitas()) }}</strong>
+      <small>{{ receitas() ? 'Total do mês' : 'Nenhuma receita registrada' }}</small>
+    </article>
+    <article class="card card-resumo">
+      <header><span>Despesas registradas</span><app-icone nome="tendencia-baixo" /></header>
+      <strong>{{ moeda(totalDespesas()) }}</strong>
+      <small>{{ totalDespesas() ? 'Total do mês' : 'Nenhuma despesa registrada' }}</small>
+    </article>
+    <article class="card card-resumo">
+      <header><span>Disponível no mês</span><app-icone nome="carteira" /></header>
+      <strong>{{ moeda(disponivel()) }}</strong>
+      <small>Receitas menos despesas</small>
+    </article>
+    <article class="card card-resumo">
+      <header><span>Limite do orçamento</span><app-icone nome="grafico" /></header>
+      <strong>{{ moeda(orcamento()) }}</strong>
+      <small>{{ orcamento() ? usoOrcamento() + '% utilizado' : 'Nenhum orçamento definido' }}</small>
+    </article>
+  </section>
+
+  <!-- ===== Gráficos ===== -->
+  <div class="grade">
+    <article class="card">
+      <header class="card-topo">
+        <div>
+          <h3>Receitas e despesas ao longo do tempo</h3>
+          <small>Valores registrados nos últimos meses.</small>
+        </div>
+        <div class="legenda-barras">
+          <button type="button" [class.desligada]="!mostrarReceitas()" (click)="mostrarReceitas.set(!mostrarReceitas())">
+            <i class="cor-receita"></i> Receitas
+          </button>
+          <button type="button" [class.desligada]="!mostrarDespesas()" (click)="mostrarDespesas.set(!mostrarDespesas())">
+            <i class="cor-despesa"></i> Despesas
+          </button>
+        </div>
+      </header>
+
+      <div class="barras">
+        @for (p of historico(); track p.mes) {
+          <div class="barras-mes">
+            <div class="barras-par">
+              @if (mostrarReceitas()) {
+                <span class="barra-vertical cor-receita" [style.height.%]="altura(p.receitas)" [title]="moeda(p.receitas)"></span>
+              }
+              @if (mostrarDespesas()) {
+                <span class="barra-vertical cor-despesa" [style.height.%]="altura(p.despesas)" [title]="moeda(p.despesas)"></span>
+              }
+            </div>
+            <small>{{ p.mes }}</small>
+          </div>
+        } @empty {
+          <div class="estado-vazio">
+            <span class="item-icone"><app-icone nome="relatorios" /></span>
+            <strong>Ainda não há histórico</strong>
+            <small>Registre receitas e despesas no Financeiro para acompanhar a evolução mês a mês.</small>
+          </div>
+        }
+      </div>
+    </article>
+
+    <article class="card">
+      <h3>Distribuição das despesas</h3>
+      <div class="rosca">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="40" class="rosca-fundo" />
+          @for (f of fatias(); track f.categoria) {
+            <circle
+              cx="50"
+              cy="50"
+              r="40"
+              [attr.stroke]="f.cor"
+              [attr.stroke-dasharray]="f.tamanho + ' ' + circunferencia"
+              [attr.stroke-dashoffset]="f.deslocamento"
+            />
+          }
+        </svg>
+        <div class="rosca-centro">
+          <small>Total</small>
+          <strong>{{ moeda(totalDespesas()) }}</strong>
+        </div>
+      </div>
+
+      <ul class="legenda">
+        @for (f of fatias(); track f.categoria) {
+          <li>
+            <i [style.background]="f.cor"></i>
+            <span>{{ f.categoria }}</span>
+            <small>{{ moeda(f.registrado) }}</small>
+            <small>{{ f.porcentagem }}%</small>
+          </li>
+        } @empty {
+          <li><small>As categorias aparecerão quando houver despesas.</small></li>
+        }
+      </ul>
+    </article>
+  </div>
+
+  <!-- ===== Tabela + planejamento ===== -->
+  <div class="grade">
+    <article class="card">
+      <header class="card-topo">
+        <h3>Resumo por categoria</h3>
+        <a routerLink="/financeiro">Abrir Financeiro</a>
+      </header>
+
+      <div class="tabela-rolagem">
+        <table class="tabela">
+          <thead>
+            <tr>
+              <th>Categoria</th>
+              <th>Planejado</th>
+              <th>Registrado</th>
+              <th>Diferença</th>
+              <th>Uso do limite</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (c of categorias(); track c.categoria) {
+              <tr>
+                <td><i class="ponto-cor" [style.background]="c.cor"></i> {{ c.categoria }}</td>
+                <td>{{ moeda(c.planejado) }}</td>
+                <td>{{ moeda(c.registrado) }}</td>
+                <td [class.negativo]="c.planejado - c.registrado < 0">{{ moeda(c.planejado - c.registrado) }}</td>
+                <td>
+                  <div class="uso">
+                    <div class="barra"><div class="barra-cheia" [style.width.%]="uso(c)"></div></div>
+                    <small>{{ uso(c) }}%</small>
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              <tr class="linha-vazia">
+                <td colspan="5">Nenhuma categoria com valores neste mês.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="card card-verde planejamento">
+      <h3>Para o seu planejamento</h3>
+      <span class="icone-grande"><app-icone nome="brilho" /></span>
+      @if (orcamento()) {
+        <strong>Vocês usaram {{ usoOrcamento() }}% do orçamento.</strong>
+        <small>
+          {{ usoOrcamento() <= 100 ? 'Ainda há espaço dentro do combinado para o restante do mês.' : 'O limite foi ultrapassado. Vale revisar as categorias juntos.' }}
+        </small>
+      } @else {
+        <strong>Defina um orçamento para o mês.</strong>
+        <small>Com um limite combinado, o relatório mostra quanto cada categoria já usou.</small>
+      }
+      <a routerLink="/financeiro" class="btn-contorno largura-total">Revisar orçamento</a>
+    </article>
+  </div>
+} @else {
+  <!-- ===== Rotina e tarefas ===== -->
+  <article class="card">
+    <div class="estado-vazio">
+      <span class="item-icone"><app-icone nome="tarefas" /></span>
+      <strong>Ainda não há registros de rotina e tarefas</strong>
+      <small>Quando a família concluir tarefas e atividades da rotina, o resumo do mês aparece aqui.</small>
+      <a routerLink="/tarefas" class="btn-contorno">Abrir tarefas</a>
+    </div>
+  </article>
+}
+
+<!-- ===== Pop-up de sucesso (simulação, sem back-end) ===== -->
+@if (aviso(); as a) {
+  <app-popup-sucesso [titulo]="a.titulo" [mensagem]="a.mensagem" (fechar)="aviso.set(null)" />
+}

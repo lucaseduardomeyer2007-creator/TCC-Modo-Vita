@@ -32,7 +32,7 @@ export class LayoutApp {
     { rotulo: 'Calendário', icone: 'calendario', rota: '/calendario' },
     { rotulo: 'Tarefas', icone: 'tarefas', rota: '/tarefas' },
     { rotulo: 'Notificações', icone: 'sino', rota: '/notificacoes' },
-    { rotulo: 'Relatórios', icone: 'relatorios' },
+    { rotulo: 'Relatórios', icone: 'relatorios', rota: '/relatorios' },
   ];
 
   /** Páginas que ficam fora do menu principal (rodapé do menu e perfil), usadas na trilha do topo. */
