@@ -8,6 +8,7 @@ import { Rotina } from './pages/rotina/rotina';
 import { Calendario } from './pages/calendario/calendario';
 import { Financeiro } from './pages/financeiro/financeiro';
 import { Notificacoes } from './pages/notificacoes/notificacoes';
+import { Perfil } from './pages/perfil/perfil';
 import { LayoutApp } from './shared/layout-app/layout-app';
 
 export const routes: Routes = [
@@ -28,6 +29,7 @@ export const routes: Routes = [
       { path: 'calendario', component: Calendario, title: 'Calendário | Modo Vitta' },
       { path: 'tarefas', component: Tarefas, title: 'Tarefas | Modo Vitta' },
       { path: 'notificacoes', component: Notificacoes, title: 'Notificações | Modo Vitta' },
+      { path: 'perfil', component: Perfil, title: 'Meu perfil | Modo Vitta' },
     ],
   },
 

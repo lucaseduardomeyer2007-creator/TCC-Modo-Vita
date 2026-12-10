@@ -1,0 +1,173 @@
+<!-- ===== Cabeçalho ===== -->
+<section class="pagina-cabecalho">
+  <div>
+    <h1>Meu perfil</h1>
+    <p>Suas informações e preferências, do seu jeito.</p>
+  </div>
+</section>
+
+<div class="grade">
+  <!-- ===== Coluna da esquerda ===== -->
+  <aside class="coluna">
+    <article class="card cartao-perfil">
+      <span class="avatar-grande">
+        @if (perfil().iniciais) {
+          {{ perfil().iniciais }}
+        } @else {
+          <app-icone nome="usuario" />
+        }
+      </span>
+      <h2>{{ perfil().nome || 'Seu nome' }}</h2>
+      @if (perfil().papel) {
+        <span class="tag">{{ perfil().papel }}</span>
+      }
+      <small>{{ perfil().familia || 'Nenhuma família ainda' }}</small>
+      @if (perfil().membroDesde) {
+        <small>Membro desde {{ perfil().membroDesde }}</small>
+      }
+
+      <button type="button" class="btn-contorno largura-total" (click)="avisar('Foto alterada com sucesso!')">
+        <app-icone nome="camera" /> Alterar foto
+      </button>
+
+      <div class="espaco-familia">
+        <strong>Seu espaço na família</strong>
+        <small>
+          @if (perfil().papel) {
+            Você participa como {{ perfil().papel.toLowerCase() }} do espaço familiar.
+          } @else {
+            Quando você entrar em uma família, seu papel aparece aqui.
+          }
+        </small>
+      </div>
+    </article>
+
+    <article class="card card-verde privacidade">
+      <h3>Sua privacidade</h3>
+      <span class="icone-grande"><app-icone nome="escudo" /></span>
+      <small>Você escolhe quais informações pessoais compartilhar com a família.</small>
+      <a href="#" (click)="$event.preventDefault(); avisar('Compartilhamento revisado com sucesso!')">Revisar compartilhamento →</a>
+    </article>
+  </aside>
+
+  <!-- ===== Coluna da direita ===== -->
+  <section class="coluna">
+    <!-- Informações pessoais -->
+    <article class="card">
+      <header class="card-topo">
+        <div>
+          <h3>Informações pessoais</h3>
+          <small>Mantenha seus dados atualizados para receber os lembretes.</small>
+        </div>
+      </header>
+
+      <form class="formulario" (submit)="$event.preventDefault(); avisar('Alterações salvas com sucesso!')">
+        <label class="campo">
+          Nome completo
+          <input type="text" [value]="perfil().nome" placeholder="Seu nome completo" />
+        </label>
+        <label class="campo">
+          Data de nascimento
+          <input type="date" [value]="perfil().nascimento" />
+        </label>
+        <label class="campo">
+          E-mail
+          <input type="email" [value]="perfil().email" placeholder="nome@exemplo.com" />
+        </label>
+        <label class="campo">
+          Telefone (opcional)
+          <input type="tel" [value]="perfil().telefone" placeholder="(11) 99999-1234" />
+        </label>
+        <label class="campo">
+          Cidade
+          <input type="text" [value]="perfil().cidade" placeholder="Sua cidade" />
+        </label>
+        <label class="campo">
+          Como prefere ser chamado(a)?
+          <input type="text" [value]="perfil().apelido" placeholder="Seu apelido" />
+        </label>
+
+        <div class="formulario-rodape">
+          <small>{{ perfil().email ? 'Seu e-mail está confirmado.' : 'Cadastre um e-mail para receber os lembretes.' }}</small>
+          <button type="submit" class="btn-verde">Salvar alterações</button>
+        </div>
+      </form>
+    </article>
+
+    <div class="grade-dupla">
+      <!-- Preferências pessoais -->
+      <article class="card">
+        <h3>Preferências pessoais</h3>
+        <div class="campos-coluna">
+          <label class="campo">
+            Idioma
+            <select>
+              @for (i of idiomas; track i) {
+                <option>{{ i }}</option>
+              }
+            </select>
+          </label>
+          <label class="campo">
+            Fuso horário
+            <select>
+              @for (f of fusos; track f) {
+                <option>{{ f }}</option>
+              }
+            </select>
+          </label>
+          <small>Os horários são exibidos no seu fuso local.</small>
+        </div>
+      </article>
+
+      <!-- Segurança da conta -->
+      <article class="card">
+        <h3>Segurança da conta</h3>
+        <ul class="lista">
+          <li>
+            <span class="item-icone"><app-icone nome="cadeado" /></span>
+            <div class="item-texto">
+              <strong>Senha de acesso</strong>
+              <small>{{ senhaAlteradaEm() ? 'Alterada em ' + senhaAlteradaEm() : 'Nunca alterada' }}</small>
+            </div>
+            <app-icone nome="chevron" class="seta" />
+          </li>
+          <li>
+            <span class="item-icone"><app-icone nome="monitor" /></span>
+            <div class="item-texto">
+              <strong>Sessão atual</strong>
+              <small>Este navegador • hoje</small>
+            </div>
+            <app-icone nome="chevron" class="seta" />
+          </li>
+        </ul>
+        <button type="button" class="btn-contorno largura-total" (click)="avisar('Senha alterada com sucesso!')">
+          Alterar senha
+        </button>
+      </article>
+    </div>
+
+    <!-- Minha participação -->
+    <article class="card">
+      <h3>Minha participação</h3>
+      <div class="participacoes">
+        @for (p of participacoes(); track p.titulo) {
+          <div class="participacao">
+            <span class="item-icone"><app-icone [nome]="p.icone" /></span>
+            <div class="item-texto">
+              <strong>{{ p.titulo }}</strong>
+              <small>{{ p.descricao }}</small>
+            </div>
+            <app-icone nome="chevron" class="seta" />
+          </div>
+        } @empty {
+          <small>Quando você assumir tarefas ou cuidar do orçamento, suas responsabilidades aparecem aqui.</small>
+        }
+      </div>
+    </article>
+  </section>
+</div>
+
+<!-- ===== Pop-up de sucesso (simulação, sem back-end) ===== -->
+@if (aviso(); as a) {
+  <app-popup-sucesso [titulo]="a.titulo" [mensagem]="a.mensagem" (fechar)="aviso.set(null)" />
+}

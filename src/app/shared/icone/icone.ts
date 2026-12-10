@@ -51,6 +51,9 @@ import { Component, input } from '@angular/core';
         @case ('grafico') { <path d="M12 3a9 9 0 1 0 9 9h-9Z" /><path d="M15 3.5A9 9 0 0 1 20.5 9H15Z" /> }
         @case ('tendencia-cima') { <path d="m4 16 6-6 4 4 6-6" /><path d="M15 8h5v5" /> }
         @case ('tendencia-baixo') { <path d="m4 8 6 6 4-4 6 6" /><path d="M15 16h5v-5" /> }
+        @case ('camera') { <path d="M4 8h3l1.5-2.5h7L17 8h3v11H4Z" /><circle cx="12" cy="13" r="3.5" /> }
+        @case ('monitor') { <rect x="3" y="4.5" width="18" height="12" rx="2" /><path d="M8 20h8M12 16.5V20" /> }
+        @case ('cesta') { <path d="M3.5 10h17l-1.8 9.5H5.3Z" /><path d="m8 10 3-6M16 10l-3-6M9 14v2.5M15 14v2.5" /> }
         @case ('vazio') { <rect x="4" y="4" width="16" height="16" rx="3" /><path d="M8 12h8" /> }
       }
     </svg>

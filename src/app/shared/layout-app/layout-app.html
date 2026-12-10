@@ -52,17 +52,19 @@
       <a class="nav-item" href="#" (click)="$event.preventDefault()"><app-icone nome="suporte" /> Suporte / Contato</a>
 
       <div class="perfil">
-        <span class="avatar">
-          @if (usuario().iniciais) {
-            {{ usuario().iniciais }}
-          } @else {
-            <app-icone nome="usuario" />
-          }
-        </span>
-        <span class="perfil-texto">
-          <strong>{{ usuario().nome || 'Seu perfil' }}</strong>
-          <small>Meu perfil</small>
-        </span>
+        <a class="perfil-link" routerLink="/perfil" (click)="menuAberto.set(false)">
+          <span class="avatar">
+            @if (usuario().iniciais) {
+              {{ usuario().iniciais }}
+            } @else {
+              <app-icone nome="usuario" />
+            }
+          </span>
+          <span class="perfil-texto">
+            <strong>{{ usuario().nome || 'Seu perfil' }}</strong>
+            <small>Meu perfil</small>
+          </span>
+        </a>
         <button type="button" class="btn-sair" (click)="sair()" aria-label="Sair" title="Sair">
           <app-icone nome="sair" />
         </button>
@@ -91,13 +93,13 @@
       <a class="btn-icone" routerLink="/notificacoes" aria-label="Notificações">
         <app-icone nome="sino" />
       </a>
-      <span class="avatar avatar-topo">
+      <a class="avatar avatar-topo" routerLink="/perfil" aria-label="Meu perfil">
         @if (usuario().iniciais) {
           {{ usuario().iniciais }}
         } @else {
           <app-icone nome="usuario" />
         }
-      </span>
+      </a>
     </header>
 
     <main class="conteudo">

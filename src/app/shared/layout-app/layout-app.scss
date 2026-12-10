@@ -221,6 +221,17 @@ $branco-linha: rgba(255, 255, 255, 0.14); // bordas e divisórias
   }
 }
 
+.perfil-link {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+}
+
 .perfil-texto {
   display: flex;
   flex: 1;
