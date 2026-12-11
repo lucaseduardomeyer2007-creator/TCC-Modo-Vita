@@ -1,0 +1,57 @@
+<div class="fundo" (click)="fechar.emit()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-tarefa" (click)="$event.stopPropagation()">
+    <header class="modal-topo">
+      <div>
+        <h2 id="titulo-tarefa">Nova tarefa</h2>
+        <p>Defina o que precisa ser feito, quem cuida e quando.</p>
+      </div>
+      <button type="button" class="btn-icone-pequeno" (click)="fechar.emit()" aria-label="Fechar">
+        <app-icone nome="fechar" />
+      </button>
+    </header>
+
+    <form #form="ngForm" (ngSubmit)="criarTarefa(form)" novalidate>
+      <label class="campo">
+        O que precisa ser feito?
+        <input name="titulo" type="text" placeholder="Ex.: Levar o lixo para fora" [(ngModel)]="titulo" required pattern=".*\S.*" #tituloCtrl="ngModel" [class.invalido]="form.submitted && tituloCtrl.invalid" />
+        @if (form.submitted && tituloCtrl.invalid) {
+          <span class="erro">Informe a tarefa.</span>
+        }
+      </label>
+
+      <label class="campo">
+        Responsável
+        <input name="responsavel" type="text" placeholder="Quem vai fazer?" [(ngModel)]="responsavel" required pattern=".*\S.*" #responsavelCtrl="ngModel" [class.invalido]="form.submitted && responsavelCtrl.invalid" />
+        @if (form.submitted && responsavelCtrl.invalid) {
+          <span class="erro">Informe quem vai fazer.</span>
+        }
+      </label>
+
+      <div class="linha">
+        <label class="campo">
+          Horário
+          <input name="horario" type="time" [(ngModel)]="horario" required #horarioCtrl="ngModel" [class.invalido]="form.submitted && horarioCtrl.invalid" />
+          @if (form.submitted && horarioCtrl.invalid) {
+            <span class="erro">Escolha o horário.</span>
+          }
+        </label>
+
+        <label class="campo">
+          Repetição
+          <select name="repeticao" [(ngModel)]="repeticao">
+            @for (r of repeticoes; track r) {
+              <option [value]="r">{{ r }}</option>
+            }
+          </select>
+        </label>
+      </div>
+
+      <small class="nota"><app-icone nome="info" /> A tarefa começa como pendente.</small>
+
+      <footer class="modal-acoes">
+        <button type="button" class="btn-contorno" (click)="fechar.emit()">Cancelar</button>
+        <button type="submit" class="btn-verde"><app-icone nome="mais" /> Criar tarefa</button>
+      </footer>
+    </form>
+  </div>
+</div>

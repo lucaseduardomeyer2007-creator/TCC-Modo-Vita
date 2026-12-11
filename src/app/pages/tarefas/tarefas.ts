@@ -1,6 +1,7 @@
 import { Component, computed, signal } from '@angular/core';
 import { Icone } from '../../shared/icone/icone';
 import { Aviso, PopupSucesso } from '../../shared/popup-sucesso/popup-sucesso';
+import { ModalTarefa, NovaTarefa } from './modal-tarefa/modal-tarefa';
 
 /** Uma tarefa da família. */
 export interface Tarefa {
@@ -24,7 +25,7 @@ type Aba = 'todas' | 'pendentes' | 'concluidas';
 
 @Component({
   selector: 'app-tarefas',
-  imports: [Icone, PopupSucesso],
+  imports: [Icone, PopupSucesso, ModalTarefa],
   templateUrl: './tarefas.html',
   styleUrl: './tarefas.scss',
 })
@@ -51,6 +52,17 @@ export class Tarefas {
         return this.tarefas();
     }
   });
+
+  // ===== Modal "Nova tarefa" — false = fechado, true = aberto =====
+  protected readonly mostrarNovaTarefa = signal(false);
+
+  /** Chamado quando o modal cria a tarefa (evento `criar`). */
+  protected criarTarefa(tarefa: NovaTarefa): void {
+    // Apenas visual por enquanto — quando houver back-end, a tarefa será enviada para a API aqui.
+    console.log('Nova tarefa (visual):', tarefa);
+    this.mostrarNovaTarefa.set(false);
+    this.avisar('Tarefa criada com sucesso!');
+  }
 
   // ===== Pop-up de sucesso — simula as ações até existir back-end =====
   protected readonly aviso = signal<Aviso | null>(null);

@@ -4,7 +4,7 @@
     <h1>Cada um faz um pouco. Juntos, fazemos mais.</h1>
     <p>Responsabilidades claras para a vida do dia a dia.</p>
   </div>
-  <button type="button" class="btn-verde" (click)="avisar('Tarefa criada com sucesso!')"><app-icone nome="mais" /> Nova tarefa</button>
+  <button type="button" class="btn-verde" (click)="mostrarNovaTarefa.set(true)"><app-icone nome="mais" /> Nova tarefa</button>
 </section>
 
 <!-- ===== Resumo ===== -->
@@ -107,6 +107,11 @@
     }
   </div>
 </article>
+
+<!-- ===== Modal "Nova tarefa" ===== -->
+@if (mostrarNovaTarefa()) {
+  <app-modal-tarefa (fechar)="mostrarNovaTarefa.set(false)" (criar)="criarTarefa($event)" />
+}
 
 <!-- ===== Pop-up de sucesso (simulação, sem back-end) ===== -->
 @if (aviso(); as a) {
