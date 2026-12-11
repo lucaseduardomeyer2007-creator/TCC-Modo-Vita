@@ -41,3 +41,16 @@ export function dataPorExtenso(data: Date): string {
 export function capitalizar(texto: string): string {
   return texto.charAt(0).toUpperCase() + texto.slice(1);
 }
+
+/** Date → "2026-10-05", o formato que o <input type="date"> usa. */
+export function paraCampoData(data: Date): string {
+  const mes = String(data.getMonth() + 1).padStart(2, '0');
+  const dia = String(data.getDate()).padStart(2, '0');
+  return `${data.getFullYear()}-${mes}-${dia}`;
+}
+
+/** "2026-10-05" (do <input type="date">) → Date à meia-noite, no fuso local. */
+export function deCampoData(texto: string): Date {
+  const [ano, mes, dia] = texto.split('-').map(Number);
+  return new Date(ano, mes - 1, dia);
+}
