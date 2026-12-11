@@ -1,0 +1,74 @@
+<div class="fundo" (click)="fechar.emit()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-atividade" (click)="$event.stopPropagation()">
+    <header class="modal-topo">
+      <div>
+        <h2 id="titulo-atividade">Adicionar atividade</h2>
+        <p>A atividade entra na rotina do dia, no turno certo pelo horário.</p>
+      </div>
+      <button type="button" class="btn-icone-pequeno" (click)="fechar.emit()" aria-label="Fechar">
+        <app-icone nome="fechar" />
+      </button>
+    </header>
+
+    <form #form="ngForm" (ngSubmit)="adicionarAtividade(form)" novalidate>
+      <label class="campo">
+        Atividade
+        <input name="titulo" type="text" placeholder="Ex.: Café da manhã juntos" [(ngModel)]="titulo" required pattern=".*\S.*" #tituloCtrl="ngModel" [class.invalido]="form.submitted && tituloCtrl.invalid" />
+        @if (form.submitted && tituloCtrl.invalid) {
+          <span class="erro">Informe a atividade.</span>
+        }
+      </label>
+
+      <div class="linha">
+        <label class="campo">
+          Dia
+          <input name="data" type="date" [(ngModel)]="data" required #dataCtrl="ngModel" [class.invalido]="form.submitted && dataCtrl.invalid" />
+          @if (form.submitted && dataCtrl.invalid) {
+            <span class="erro">Escolha o dia.</span>
+          }
+        </label>
+
+        <label class="campo">
+          Horário
+          <input name="horario" type="time" [(ngModel)]="horario" required #horarioCtrl="ngModel" [class.invalido]="form.submitted && horarioCtrl.invalid" />
+          @if (form.submitted && horarioCtrl.invalid) {
+            <span class="erro">Escolha o horário.</span>
+          }
+        </label>
+      </div>
+
+      <div class="linha">
+        <label class="campo">
+          Responsável
+          <input name="responsavel" type="text" placeholder="Quem participa?" [(ngModel)]="responsavel" required pattern=".*\S.*" #responsavelCtrl="ngModel" [class.invalido]="form.submitted && responsavelCtrl.invalid" />
+          @if (form.submitted && responsavelCtrl.invalid) {
+            <span class="erro">Informe o responsável.</span>
+          }
+        </label>
+
+        <label class="campo">
+          Repetição
+          <select name="repeticao" [(ngModel)]="repeticao">
+            @for (r of repeticoes; track r) {
+              <option [value]="r">{{ r }}</option>
+            }
+          </select>
+        </label>
+      </div>
+
+      <small class="nota">
+        <app-icone nome="relogio" />
+        @if (turno(); as t) {
+          Vai aparecer na {{ t }}.
+        } @else {
+          Escolha o horário para ver em qual turno a atividade vai aparecer.
+        }
+      </small>
+
+      <footer class="modal-acoes">
+        <button type="button" class="btn-contorno" (click)="fechar.emit()">Cancelar</button>
+        <button type="submit" class="btn-verde"><app-icone nome="mais" /> Adicionar</button>
+      </footer>
+    </form>
+  </div>
+</div>

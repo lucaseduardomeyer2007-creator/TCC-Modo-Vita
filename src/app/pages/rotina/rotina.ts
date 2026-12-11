@@ -2,6 +2,7 @@ import { Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Icone } from '../../shared/icone/icone';
 import { Aviso, PopupSucesso } from '../../shared/popup-sucesso/popup-sucesso';
+import { ModalAtividade, NovaAtividade } from './modal-atividade/modal-atividade';
 import {
   DIAS_SEMANA_CURTO,
   MESES,
@@ -36,7 +37,7 @@ interface Turno {
 
 @Component({
   selector: 'app-rotina',
-  imports: [Icone, PopupSucesso, RouterLink],
+  imports: [Icone, PopupSucesso, RouterLink, ModalAtividade],
   templateUrl: './rotina.html',
   styleUrl: './rotina.scss',
 })
@@ -97,6 +98,17 @@ export class Rotina {
 
   protected selecionado(data: Date): boolean {
     return mesmoDia(data, this.diaSelecionado());
+  }
+
+  // ===== Modal "Adicionar atividade" — false = fechado, true = aberto =====
+  protected readonly mostrarNovaAtividade = signal(false);
+
+  /** Chamado quando o modal adiciona a atividade (evento `adicionar`). */
+  protected adicionarAtividade(atividade: NovaAtividade): void {
+    // Apenas visual por enquanto — quando houver back-end, a atividade será enviada para a API aqui.
+    console.log('Nova atividade (visual):', atividade);
+    this.mostrarNovaAtividade.set(false);
+    this.avisar('Atividade adicionada com sucesso!');
   }
 
   // ===== Pop-up de sucesso — simula as ações até existir back-end =====

@@ -4,7 +4,7 @@
     <h1>Uma rotina mais leve</h1>
     <p>Distribua e dê conta do que importa, respeitando o tempo de cada pessoa.</p>
   </div>
-  <button type="button" class="btn-verde" (click)="avisar('Atividade adicionada com sucesso!')"><app-icone nome="mais" /> Adicionar atividade</button>
+  <button type="button" class="btn-verde" (click)="mostrarNovaAtividade.set(true)"><app-icone nome="mais" /> Adicionar atividade</button>
 </section>
 
 <!-- ===== Visão + semana ===== -->
@@ -126,6 +126,11 @@
     }
   </div>
 </article>
+
+<!-- ===== Modal "Adicionar atividade" (o dia começa no dia selecionado) ===== -->
+@if (mostrarNovaAtividade()) {
+  <app-modal-atividade [dataInicial]="diaSelecionado()" (fechar)="mostrarNovaAtividade.set(false)" (adicionar)="adicionarAtividade($event)" />
+}
 
 <!-- ===== Pop-up de sucesso (simulação, sem back-end) ===== -->
 @if (aviso(); as a) {
