@@ -318,3 +318,32 @@ Pedido: finalizar as páginas que faltavam, com um commit para cada tela. Todas 
 **Atenção:** o e-mail de suporte `suporte@modovitta.com.br` (em `suporte.ts`) é provisório. Troque pelo endereço real.
 
 Verificação: o build passou sem erros e cada tela foi aberta no navegador.
+
+---
+
+## Etapa seguinte: modais de Tarefas, Calendário, Financeiro e Rotina
+
+Pedido: fazer os modais que faltavam, só no front-end. Os botões de criar, que antes só mostravam o pop-up de sucesso, agora abrem um modal com formulário. Todos seguem o roteiro de [PASSO-A-PASSO-MODAL.md](PASSO-A-PASSO-MODAL.md): o modal só avisa a página por `output`s, a página guarda o aberto/fechado num `signal`, e ao enviar a página registra os dados no console (F12), fecha o modal e mostra o pop-up de sucesso. **Nada é salvo** e nada aparece nas listas até existir back-end.
+
+| Tela | Botão | Pasta do modal | Campos | Evento de envio |
+|---|---|---|---|---|
+| Tarefas | Nova tarefa | `tarefas/modal-tarefa/` | Tarefa, Responsável, Horário, Repetição | `criar` (`NovaTarefa`) |
+| Calendário | Novo compromisso | `calendario/modal-compromisso/` | Compromisso, Data, Horário, Responsável, Categoria | `criar` (`Compromisso`) |
+| Financeiro | Nova transação | `financeiro/modal-transacao/` | Despesa ou Receita, Descrição, Valor, Data, Categoria, Responsável, Situação (só despesa) | `registrar` (`NovaTransacao`) |
+| Rotina | Adicionar atividade | `rotina/modal-atividade/` | Atividade, Dia, Horário, Responsável, Repetição | `adicionar` (`NovaAtividade`) |
+
+**Detalhes de cada um:**
+- **Novo compromisso** e **Adicionar atividade** recebem a data inicial da página por um `input` (`[dataInicial]="diaSelecionado()"`): o campo de data já começa no dia que estava selecionado. O Novo compromisso também recebe as categorias da legenda (`[categorias]`), então a lista é sempre a mesma do calendário.
+- **Nova transação** tem uma escolha Despesa / Receita no topo. A lista de categorias muda conforme o tipo, o campo "Situação" (A pagar / Pago) só aparece para despesas, e o botão vira "Registrar despesa" ou "Registrar receita". O valor precisa ser maior que zero.
+- **Adicionar atividade** mostra embaixo dos campos em qual turno a atividade vai aparecer (Manhã até 12h, Tarde até 18h, Noite depois), e manda o `turno` junto com os dados.
+
+**Arquivos compartilhados:**
+
+| Arquivo | O que mudou |
+|---|---|
+| `src/app/shared/_modal.scss` | **Novo.** O visual comum dos modais (fundo, caixa, topo, `.linha`, `.nota`, botões do rodapé, validação e animações), que antes estava só no `modal-convite.scss`. Cada modal importa com `@use '../../../shared/modal';`. |
+| `src/app/pages/familia/modal-convite/modal-convite.scss` | Agora só importa o `_modal.scss`. O visual não mudou. |
+| `src/app/shared/datas.ts` | Duas funções novas para o `<input type="date">`: `paraCampoData(data)` (Date → "2026-10-05") e `deCampoData(texto)` ("2026-10-05" → Date no fuso local). |
+| `PASSO-A-PASSO-MODAL.md` | Diz que o estilo foi para `_modal.scss` e que os 4 modais já foram feitos. |
+
+Verificação: o build passou sem erros. No navegador, em cada uma das 4 telas: enviar vazio mostra os erros e o modal continua aberto; enviar preenchido fecha o modal, mostra o pop-up e registra os dados no console; o Esc fecha o modal.

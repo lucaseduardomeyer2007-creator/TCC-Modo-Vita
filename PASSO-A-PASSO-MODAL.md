@@ -234,6 +234,8 @@ O **E-mail** segue o mesmo padrão, com um `pattern` de e-mail e duas mensagens:
 
 ## Passo 4: O estilo do modal (`modal-convite.scss`)
 
+> **Atualização:** depois que vieram os outros modais, esse estilo foi movido para `src/app/shared/_modal.scss`, e o `modal-convite.scss` agora só tem `@use '../../../shared/modal';`. O código abaixo continua valendo: ele só mudou de arquivo.
+
 ```scss
 .fundo {
   position: fixed;          // fica preso na tela, mesmo rolando a página
@@ -385,7 +387,7 @@ Antes, esse botão chamava `avisar(...)` e só mostrava o pop-up. Agora ele abre
    - Crie as variáveis dos campos e o método de envio com `if (form.invalid) return;`.
    - Coloque `FormsModule` e `Icone` no `imports`, e o `host` do Esc.
 3. No `.html` do modal: o `.fundo` com `(click)`, a `.modal` com `stopPropagation`, o cabeçalho com o X, o formulário e os botões.
-4. No `.scss` do modal: copie o `.fundo`, o `.modal`, o `.invalido` e o `.erro` deste modal e ajuste o resto.
+4. No `.scss` do modal: comece com `@use '../../../shared/modal';` (o fundo, a caixa, o topo, os botões e a validação já vêm prontos) e escreva só o que for diferente.
 5. Na página:
    - Importe o modal no topo (caminho começando com `./`).
    - Coloque o modal em `imports: [...]`.
@@ -393,4 +395,4 @@ Antes, esse botão chamava `avisar(...)` e só mostrava o pop-up. Agora ele abre
    - Faça o botão chamar `.set(true)` e adicione o `@if` com `(fechar)` e `(enviar)`.
 6. Teste os 5 itens do Passo 7.
 
-Sugestões de próximos modais: **Nova tarefa** (Tarefas), **Novo compromisso** (Calendário), **Nova transação** (Financeiro) e **Adicionar atividade** (Rotina).
+Os modais **Nova tarefa** (Tarefas), **Novo compromisso** (Calendário), **Nova transação** (Financeiro) e **Adicionar atividade** (Rotina) já foram feitos seguindo este roteiro. Veja o resumo em [ALTERACOES.md](ALTERACOES.md).
