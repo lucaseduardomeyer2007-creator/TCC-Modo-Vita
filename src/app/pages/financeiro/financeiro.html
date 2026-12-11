@@ -6,7 +6,7 @@
   </div>
   <div class="pagina-acoes">
     <button type="button" class="btn-contorno"><app-icone nome="calendario" /> {{ mesReferencia }}</button>
-    <button type="button" class="btn-verde" (click)="avisar('Transação registrada com sucesso!')"><app-icone nome="mais" /> Nova transação</button>
+    <button type="button" class="btn-verde" (click)="mostrarNovaTransacao.set(true)"><app-icone nome="mais" /> Nova transação</button>
   </div>
 </section>
 
@@ -166,6 +166,11 @@
     </ul>
   </article>
 </div>
+
+<!-- ===== Modal "Nova transação" ===== -->
+@if (mostrarNovaTransacao()) {
+  <app-modal-transacao (fechar)="mostrarNovaTransacao.set(false)" (registrar)="registrarTransacao($event)" />
+}
 
 <!-- ===== Pop-up de sucesso (simulação, sem back-end) ===== -->
 @if (aviso(); as a) {

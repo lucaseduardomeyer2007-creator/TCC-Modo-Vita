@@ -1,0 +1,34 @@
+/* O visual do modal (fundo, caixa, topo, botões e validação) vem de src/app/shared/_modal.scss. */
+@use '../../../shared/modal';
+
+/* ===== Escolha Despesa / Receita ===== */
+.tipo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--campo);
+
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--texto-suave);
+    font: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+
+    &.ativo {
+      background: var(--branco);
+      color: var(--verde-escuro);
+      font-weight: 600;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+  }
+}
