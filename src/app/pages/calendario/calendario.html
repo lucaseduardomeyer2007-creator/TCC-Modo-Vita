@@ -4,7 +4,7 @@
     <h1>O mês da sua família</h1>
     <p>Compromissos, rotinas e datas importantes em um só lugar.</p>
   </div>
-  <button type="button" class="btn-verde" (click)="avisar('Compromisso criado com sucesso!')"><app-icone nome="mais" /> Novo compromisso</button>
+  <button type="button" class="btn-verde" (click)="mostrarNovoCompromisso.set(true)"><app-icone nome="mais" /> Novo compromisso</button>
 </section>
 
 <div class="grade">
@@ -93,6 +93,11 @@
   </span>
   <a href="#" (click)="$event.preventDefault(); avisar('Calendário configurado!')">Configurar</a>
 </section>
+
+<!-- ===== Modal "Novo compromisso" (a data começa no dia selecionado) ===== -->
+@if (mostrarNovoCompromisso()) {
+  <app-modal-compromisso [dataInicial]="diaSelecionado()" [categorias]="nomesCategorias" (fechar)="mostrarNovoCompromisso.set(false)" (criar)="criarCompromisso($event)" />
+}
 
 <!-- ===== Pop-up de sucesso (simulação, sem back-end) ===== -->
 @if (aviso(); as a) {

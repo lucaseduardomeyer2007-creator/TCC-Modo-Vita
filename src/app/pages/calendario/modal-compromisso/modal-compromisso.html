@@ -1,0 +1,69 @@
+<div class="fundo" (click)="fechar.emit()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-compromisso" (click)="$event.stopPropagation()">
+    <header class="modal-topo">
+      <div>
+        <h2 id="titulo-compromisso">Novo compromisso</h2>
+        <p>Toda a família poderá ver o compromisso no calendário.</p>
+      </div>
+      <button type="button" class="btn-icone-pequeno" (click)="fechar.emit()" aria-label="Fechar">
+        <app-icone nome="fechar" />
+      </button>
+    </header>
+
+    <form #form="ngForm" (ngSubmit)="criarCompromisso(form)" novalidate>
+      <label class="campo">
+        Compromisso
+        <input name="titulo" type="text" placeholder="Ex.: Consulta no dentista" [(ngModel)]="titulo" required pattern=".*\S.*" #tituloCtrl="ngModel" [class.invalido]="form.submitted && tituloCtrl.invalid" />
+        @if (form.submitted && tituloCtrl.invalid) {
+          <span class="erro">Informe o compromisso.</span>
+        }
+      </label>
+
+      <div class="linha">
+        <label class="campo">
+          Data
+          <input name="data" type="date" [(ngModel)]="data" required #dataCtrl="ngModel" [class.invalido]="form.submitted && dataCtrl.invalid" />
+          @if (form.submitted && dataCtrl.invalid) {
+            <span class="erro">Escolha a data.</span>
+          }
+        </label>
+
+        <label class="campo">
+          Horário
+          <input name="horario" type="time" [(ngModel)]="horario" required #horarioCtrl="ngModel" [class.invalido]="form.submitted && horarioCtrl.invalid" />
+          @if (form.submitted && horarioCtrl.invalid) {
+            <span class="erro">Escolha o horário.</span>
+          }
+        </label>
+      </div>
+
+      <div class="linha">
+        <label class="campo">
+          Responsável
+          <input name="responsavel" type="text" placeholder="Quem vai?" [(ngModel)]="responsavel" required pattern=".*\S.*" #responsavelCtrl="ngModel" [class.invalido]="form.submitted && responsavelCtrl.invalid" />
+          @if (form.submitted && responsavelCtrl.invalid) {
+            <span class="erro">Informe o responsável.</span>
+          }
+        </label>
+
+        <label class="campo">
+          Categoria
+          <select name="categoria" [(ngModel)]="categoria" required #categoriaCtrl="ngModel" [class.invalido]="form.submitted && categoriaCtrl.invalid">
+            <option value="" disabled>Escolha</option>
+            @for (c of categorias(); track c) {
+              <option [value]="c">{{ c }}</option>
+            }
+          </select>
+          @if (form.submitted && categoriaCtrl.invalid) {
+            <span class="erro">Escolha a categoria.</span>
+          }
+        </label>
+      </div>
+
+      <footer class="modal-acoes">
+        <button type="button" class="btn-contorno" (click)="fechar.emit()">Cancelar</button>
+        <button type="submit" class="btn-verde"><app-icone nome="calendario" /> Criar compromisso</button>
+      </footer>
+    </form>
+  </div>
+</div>

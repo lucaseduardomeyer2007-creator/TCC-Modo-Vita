@@ -1,6 +1,7 @@
 import { Component, computed, signal } from '@angular/core';
 import { Icone } from '../../shared/icone/icone';
 import { Aviso, PopupSucesso } from '../../shared/popup-sucesso/popup-sucesso';
+import { ModalCompromisso } from './modal-compromisso/modal-compromisso';
 import {
   DIAS_SEMANA_CURTO,
   MESES,
@@ -24,7 +25,7 @@ export interface Compromisso {
 
 @Component({
   selector: 'app-calendario',
-  imports: [Icone, PopupSucesso],
+  imports: [Icone, PopupSucesso, ModalCompromisso],
   templateUrl: './calendario.html',
   styleUrl: './calendario.scss',
 })
@@ -99,6 +100,19 @@ export class Calendario {
 
   protected classeCategoria(categoria: Categoria): string {
     return this.categorias.find((c) => c.nome === categoria)?.classe ?? '';
+  }
+
+  // ===== Modal "Novo compromisso" — false = fechado, true = aberto =====
+  protected readonly mostrarNovoCompromisso = signal(false);
+  /** Só os nomes das categorias, para o campo de escolha do modal. */
+  protected readonly nomesCategorias = this.categorias.map((c) => c.nome);
+
+  /** Chamado quando o modal cria o compromisso (evento `criar`). */
+  protected criarCompromisso(compromisso: Compromisso): void {
+    // Apenas visual por enquanto — quando houver back-end, o compromisso será enviado para a API aqui.
+    console.log('Novo compromisso (visual):', compromisso);
+    this.mostrarNovoCompromisso.set(false);
+    this.avisar('Compromisso criado com sucesso!');
   }
 
   // ===== Pop-up de sucesso — simula as ações até existir back-end =====
