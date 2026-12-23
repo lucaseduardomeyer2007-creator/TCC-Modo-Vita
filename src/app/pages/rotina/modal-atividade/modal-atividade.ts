@@ -28,6 +28,10 @@ export interface NovaAtividade {
 export class ModalAtividade implements OnInit {
   // ===== Dado que a página manda para o modal =====
   readonly dataInicial = input(new Date());
+  /** Título do modal: a tela Rotina também usa este modal como "Novo combinado". */
+  readonly cabecalho = input('Adicionar atividade');
+  /** Repetição já escolhida ao abrir (o "Novo combinado" começa em "Toda semana"). */
+  readonly repeticaoInicial = input('Só neste dia');
 
   // ===== Eventos que o modal manda para a página =====
   readonly fechar = output<void>();
@@ -45,6 +49,7 @@ export class ModalAtividade implements OnInit {
 
   ngOnInit(): void {
     this.data = paraCampoData(this.dataInicial());
+    this.repeticao = this.repeticaoInicial();
   }
 
   /** Em qual turno da tela Rotina a atividade vai aparecer (Manhã até 12h, Tarde até 18h). */

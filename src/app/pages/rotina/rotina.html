@@ -97,7 +97,7 @@
     <article class="card">
       <h3>Lembretes do seu jeito</h3>
       <small class="bloco">Escolha como e quando a família recebe os avisos da rotina.</small>
-      <a href="#" (click)="$event.preventDefault(); avisar('Lembretes configurados!')" class="link">Configurar lembretes <app-icone nome="seta-direita" /></a>
+      <a href="#" (click)="$event.preventDefault(); mostrarLembretes.set(true)" class="link">Configurar lembretes <app-icone nome="seta-direita" /></a>
     </article>
   </aside>
 </div>
@@ -109,7 +109,7 @@
       <h3>Combinados que se repetem</h3>
       <small>Atividades recorrentes da semana, sem precisar recriar.</small>
     </div>
-    <a href="#" (click)="$event.preventDefault(); avisar('Combinados atualizados!')">Gerenciar</a>
+    <a href="#" (click)="$event.preventDefault(); mostrarNovoCombinado.set(true)">Novo combinado</a>
   </header>
 
   <div class="combinados">
@@ -130,6 +130,16 @@
 <!-- ===== Modal "Adicionar atividade" (o dia começa no dia selecionado) ===== -->
 @if (mostrarNovaAtividade()) {
   <app-modal-atividade [dataInicial]="diaSelecionado()" (fechar)="mostrarNovaAtividade.set(false)" (adicionar)="adicionarAtividade($event)" />
+}
+
+<!-- ===== Modal de lembretes (o mesmo da tela Notificações) ===== -->
+@if (mostrarLembretes()) {
+  <app-modal-lembretes (fechar)="mostrarLembretes.set(false)" (salvar)="salvarLembretes($event)" />
+}
+
+<!-- ===== Modal "Novo combinado" (reaproveita o "Adicionar atividade") ===== -->
+@if (mostrarNovoCombinado()) {
+  <app-modal-atividade cabecalho="Novo combinado" [dataInicial]="diaSelecionado()" repeticaoInicial="Toda semana" (fechar)="mostrarNovoCombinado.set(false)" (adicionar)="adicionarCombinado($event)" />
 }
 
 <!-- ===== Pop-up de sucesso (simulação, sem back-end) ===== -->

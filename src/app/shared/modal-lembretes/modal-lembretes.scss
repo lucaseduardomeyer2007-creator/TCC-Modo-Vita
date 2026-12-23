@@ -1,0 +1,6 @@
+/* O visual do modal (fundo, caixa, topo, botões e validação) vem de src/app/shared/_modal.scss. */
+@use '../modal';
+
+.nota.alerta {
+  color: #b26a00;
+}

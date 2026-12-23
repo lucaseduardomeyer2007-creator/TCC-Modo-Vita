@@ -2,7 +2,7 @@
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-atividade" (click)="$event.stopPropagation()">
     <header class="modal-topo">
       <div>
-        <h2 id="titulo-atividade">Adicionar atividade</h2>
+        <h2 id="titulo-atividade">{{ cabecalho() }}</h2>
         <p>A atividade entra na rotina do dia, no turno certo pelo horário.</p>
       </div>
       <button type="button" class="btn-icone-pequeno" (click)="fechar.emit()" aria-label="Fechar">

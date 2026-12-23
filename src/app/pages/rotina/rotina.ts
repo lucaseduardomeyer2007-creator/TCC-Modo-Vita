@@ -2,6 +2,7 @@ import { Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Icone } from '../../shared/icone/icone';
 import { Aviso, PopupSucesso } from '../../shared/popup-sucesso/popup-sucesso';
+import { AjusteLembretes, ModalLembretes } from '../../shared/modal-lembretes/modal-lembretes';
 import { ModalAtividade, NovaAtividade } from './modal-atividade/modal-atividade';
 import {
   DIAS_SEMANA_CURTO,
@@ -37,7 +38,7 @@ interface Turno {
 
 @Component({
   selector: 'app-rotina',
-  imports: [Icone, PopupSucesso, RouterLink, ModalAtividade],
+  imports: [Icone, PopupSucesso, RouterLink, ModalAtividade, ModalLembretes],
   templateUrl: './rotina.html',
   styleUrl: './rotina.scss',
 })
@@ -109,6 +110,28 @@ export class Rotina {
     console.log('Nova atividade (visual):', atividade);
     this.mostrarNovaAtividade.set(false);
     this.avisar('Atividade adicionada com sucesso!');
+  }
+
+  // ===== Modal de lembretes — false = fechado, true = aberto =====
+  protected readonly mostrarLembretes = signal(false);
+
+  /** Chamado quando o modal salva os lembretes (evento `salvar`). */
+  protected salvarLembretes(ajuste: AjusteLembretes): void {
+    // Apenas visual por enquanto — quando houver back-end, as preferências serão enviadas para a API aqui.
+    console.log('Lembretes (visual):', ajuste);
+    this.mostrarLembretes.set(false);
+    this.avisar('Lembretes ajustados com sucesso!');
+  }
+
+  // ===== "Novo combinado": o mesmo modal "Adicionar atividade", já com repetição semanal =====
+  protected readonly mostrarNovoCombinado = signal(false);
+
+  /** Chamado quando o modal adiciona a atividade recorrente (evento `adicionar`). */
+  protected adicionarCombinado(atividade: NovaAtividade): void {
+    // Apenas visual por enquanto — quando houver back-end, a atividade será enviada para a API aqui.
+    console.log('Novo combinado (visual):', atividade);
+    this.mostrarNovoCombinado.set(false);
+    this.avisar('Combinado criado com sucesso!');
   }
 
   // ===== Pop-up de sucesso — simula as ações até existir back-end =====

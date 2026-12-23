@@ -1,0 +1,60 @@
+<div class="fundo" (click)="fechar.emit()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-lembretes" (click)="$event.stopPropagation()">
+    <header class="modal-topo">
+      <div>
+        <h2 id="titulo-lembretes">Lembretes</h2>
+        <p>Escolha quando e como a família recebe os avisos.</p>
+      </div>
+      <button type="button" class="btn-icone-pequeno" (click)="fechar.emit()" aria-label="Fechar">
+        <app-icone nome="fechar" />
+      </button>
+    </header>
+
+    <form (ngSubmit)="salvarLembretes()" novalidate>
+      <div class="linha">
+        @for (t of tipos; track t) {
+          <label class="campo">
+            {{ t }}
+            <select [name]="'antecedencia-' + $index" [(ngModel)]="antecedencias[t]">
+              @for (o of opcoes; track o) {
+                <option [value]="o">{{ o }}</option>
+              }
+            </select>
+          </label>
+        }
+      </div>
+
+      <fieldset class="checks">
+        <legend>Onde receber</legend>
+        <label class="check">
+          <input type="checkbox" name="noApp" [(ngModel)]="noApp" />
+          <span>No app <small>Aparece no sino e na tela de Notificações.</small></span>
+        </label>
+        <label class="check">
+          <input type="checkbox" name="porEmail" [(ngModel)]="porEmail" />
+          <span>Por e-mail <small>Um resumo por dia, sem excesso.</small></span>
+        </label>
+      </fieldset>
+
+      @if (!noApp && !porEmail) {
+        <small class="nota alerta"><app-icone nome="info" /> Sem nenhum dos dois, ninguém recebe os lembretes.</small>
+      }
+
+      <div class="linha">
+        <label class="campo">
+          Não avisar das
+          <input name="silencioDe" type="time" [(ngModel)]="silencioDe" />
+        </label>
+        <label class="campo">
+          Até as
+          <input name="silencioAte" type="time" [(ngModel)]="silencioAte" />
+        </label>
+      </div>
+
+      <footer class="modal-acoes">
+        <button type="button" class="btn-contorno" (click)="fechar.emit()">Cancelar</button>
+        <button type="submit" class="btn-verde"><app-icone nome="check" /> Salvar lembretes</button>
+      </footer>
+    </form>
+  </div>
+</div>

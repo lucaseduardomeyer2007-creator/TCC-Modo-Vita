@@ -73,7 +73,7 @@
         </ul>
       </div>
 
-      <button type="button" class="btn-contorno largura-total" (click)="avisar('Lembretes ajustados com sucesso!')">
+      <button type="button" class="btn-contorno largura-total" (click)="mostrarLembretes.set(true)">
         Ajustar lembretes
       </button>
     </article>
@@ -104,6 +104,11 @@
     </article>
   </aside>
 </div>
+
+<!-- ===== Modal de lembretes (o mesmo da tela Rotina) ===== -->
+@if (mostrarLembretes()) {
+  <app-modal-lembretes (fechar)="mostrarLembretes.set(false)" (salvar)="salvarLembretes($event)" />
+}
 
 <!-- ===== Pop-up de sucesso (simulação, sem back-end) ===== -->
 @if (aviso(); as a) {

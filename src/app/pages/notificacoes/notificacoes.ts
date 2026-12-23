@@ -1,6 +1,7 @@
 import { Component, computed, signal } from '@angular/core';
 import { Icone } from '../../shared/icone/icone';
 import { Aviso, PopupSucesso } from '../../shared/popup-sucesso/popup-sucesso';
+import { AjusteLembretes, ModalLembretes } from '../../shared/modal-lembretes/modal-lembretes';
 
 /** Uma notificação do espaço familiar. */
 export interface Notificacao {
@@ -25,7 +26,7 @@ type Aba = 'todas' | 'nao-lidas' | 'lembretes';
 
 @Component({
   selector: 'app-notificacoes',
-  imports: [Icone, PopupSucesso],
+  imports: [Icone, PopupSucesso, ModalLembretes],
   templateUrl: './notificacoes.html',
   styleUrl: './notificacoes.scss',
 })
@@ -64,6 +65,17 @@ export class Notificacoes {
   protected marcarTodasComoLidas(): void {
     this.notificacoes.update((lista) => lista.map((n) => ({ ...n, lida: true })));
     this.avisar('Todas as notificações foram marcadas como lidas!');
+  }
+
+  // ===== Modal de lembretes — false = fechado, true = aberto =====
+  protected readonly mostrarLembretes = signal(false);
+
+  /** Chamado quando o modal salva os lembretes (evento `salvar`). */
+  protected salvarLembretes(ajuste: AjusteLembretes): void {
+    // Apenas visual por enquanto — quando houver back-end, as preferências serão enviadas para a API aqui.
+    console.log('Lembretes (visual):', ajuste);
+    this.mostrarLembretes.set(false);
+    this.avisar('Lembretes ajustados com sucesso!');
   }
 
   // ===== Pop-up de sucesso — simula as ações até existir back-end =====
