@@ -1,0 +1,35 @@
+<div class="fundo" (click)="fechar.emit()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-compartilhamento" (click)="$event.stopPropagation()">
+    <header class="modal-topo">
+      <div>
+        <h2 id="titulo-compartilhamento">Revisar compartilhamento</h2>
+        <p>Escolha quais informações suas a família pode ver.</p>
+      </div>
+      <button type="button" class="btn-icone-pequeno" (click)="fechar.emit()" aria-label="Fechar">
+        <app-icone nome="fechar" />
+      </button>
+    </header>
+
+    <form (ngSubmit)="salvarCompartilhamento()" novalidate>
+      <fieldset class="checks">
+        <legend>Compartilhar com a família</legend>
+        @for (o of opcoes; track o.chave) {
+          <label class="check">
+            <input type="checkbox" [name]="o.chave" [(ngModel)]="escolhas[o.chave]" />
+            <span>
+              {{ o.titulo }}
+              <small>{{ o.descricao }}</small>
+            </span>
+          </label>
+        }
+      </fieldset>
+
+      <small class="nota"><app-icone nome="escudo" /> Seu nome e sua foto sempre aparecem para quem está na família.</small>
+
+      <footer class="modal-acoes">
+        <button type="button" class="btn-contorno" (click)="fechar.emit()">Cancelar</button>
+        <button type="submit" class="btn-verde"><app-icone nome="check" /> Salvar escolhas</button>
+      </footer>
+    </form>
+  </div>
+</div>

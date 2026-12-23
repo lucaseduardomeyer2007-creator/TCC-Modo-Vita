@@ -1,0 +1,42 @@
+/* O visual do modal (fundo, caixa, topo, botões e validação) vem de src/app/shared/_modal.scss. */
+@use '../../../shared/modal';
+
+.previa {
+  display: grid;
+  place-items: center;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--verde-suave);
+  color: var(--verde-escuro);
+  font-size: 2.2rem;
+  font-weight: 600;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; // corta a imagem para caber no círculo sem deformar
+  }
+}
+
+.botoes-foto {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+
+  input[type='file'] {
+    display: none;
+  }
+
+  .invalido {
+    border-color: #d93025;
+    color: #d93025;
+  }
+}
+
+.centro {
+  justify-content: center;
+  text-align: center;
+}

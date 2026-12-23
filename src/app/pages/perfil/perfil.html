@@ -26,7 +26,7 @@
         <small>Membro desde {{ perfil().membroDesde }}</small>
       }
 
-      <button type="button" class="btn-contorno largura-total" (click)="avisar('Foto alterada com sucesso!')">
+      <button type="button" class="btn-contorno largura-total" (click)="mostrarFoto.set(true)">
         <app-icone nome="camera" /> Alterar foto
       </button>
 
@@ -46,7 +46,7 @@
       <h3>Sua privacidade</h3>
       <span class="icone-grande"><app-icone nome="escudo" /></span>
       <small>Você escolhe quais informações pessoais compartilhar com a família.</small>
-      <a href="#" (click)="$event.preventDefault(); avisar('Compartilhamento revisado com sucesso!')">Revisar compartilhamento →</a>
+      <a href="#" (click)="$event.preventDefault(); mostrarCompartilhamento.set(true)">Revisar compartilhamento →</a>
     </article>
   </aside>
 
@@ -140,7 +140,7 @@
             <app-icone nome="chevron" class="seta" />
           </li>
         </ul>
-        <button type="button" class="btn-contorno largura-total" (click)="avisar('Senha alterada com sucesso!')">
+        <button type="button" class="btn-contorno largura-total" (click)="mostrarSenha.set(true)">
           Alterar senha
         </button>
       </article>
@@ -166,6 +166,21 @@
     </article>
   </section>
 </div>
+
+<!-- ===== Modal "Alterar foto" ===== -->
+@if (mostrarFoto()) {
+  <app-modal-foto [iniciais]="perfil().iniciais" (fechar)="mostrarFoto.set(false)" (salvar)="salvarFoto($event)" />
+}
+
+<!-- ===== Modal "Alterar senha" ===== -->
+@if (mostrarSenha()) {
+  <app-modal-senha (fechar)="mostrarSenha.set(false)" (salvar)="salvarSenha()" />
+}
+
+<!-- ===== Modal "Revisar compartilhamento" ===== -->
+@if (mostrarCompartilhamento()) {
+  <app-modal-compartilhamento (fechar)="mostrarCompartilhamento.set(false)" (salvar)="salvarCompartilhamento($event)" />
+}
 
 <!-- ===== Pop-up de sucesso (simulação, sem back-end) ===== -->
 @if (aviso(); as a) {

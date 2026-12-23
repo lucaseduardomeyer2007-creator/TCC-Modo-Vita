@@ -1,0 +1,55 @@
+<div class="fundo" (click)="fechar.emit()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-senha" (click)="$event.stopPropagation()">
+    <header class="modal-topo">
+      <div>
+        <h2 id="titulo-senha">Alterar senha</h2>
+        <p>Por segurança, confirme a senha atual antes de criar a nova.</p>
+      </div>
+      <button type="button" class="btn-icone-pequeno" (click)="fechar.emit()" aria-label="Fechar">
+        <app-icone nome="fechar" />
+      </button>
+    </header>
+
+    <form #form="ngForm" (ngSubmit)="salvarSenha(form)" novalidate>
+      <label class="campo">
+        Senha atual
+        <input name="senhaAtual" [type]="mostrarSenhas ? 'text' : 'password'" autocomplete="current-password" [(ngModel)]="senhaAtual" required #atualCtrl="ngModel" [class.invalido]="form.submitted && atualCtrl.invalid" />
+        @if (form.submitted && atualCtrl.invalid) {
+          <span class="erro">Informe a senha atual.</span>
+        }
+      </label>
+
+      <label class="campo">
+        Nova senha
+        <input name="novaSenha" [type]="mostrarSenhas ? 'text' : 'password'" autocomplete="new-password" [(ngModel)]="novaSenha" required [pattern]="regraSenha" #novaCtrl="ngModel" [class.invalido]="form.submitted && novaCtrl.invalid" />
+        @if (form.submitted && novaCtrl.errors?.['required']) {
+          <span class="erro">Crie a nova senha.</span>
+        } @else if (form.submitted && novaCtrl.errors?.['pattern']) {
+          <span class="erro">Use pelo menos 8 caracteres, com letras e números.</span>
+        }
+      </label>
+
+      <label class="campo">
+        Confirme a nova senha
+        <input name="confirmacao" [type]="mostrarSenhas ? 'text' : 'password'" autocomplete="new-password" [(ngModel)]="confirmacao" required #confirmacaoCtrl="ngModel" [class.invalido]="form.submitted && (confirmacaoCtrl.invalid || confirmacaoDiferente())" />
+        @if (form.submitted && confirmacaoCtrl.invalid) {
+          <span class="erro">Digite a nova senha de novo.</span>
+        } @else if (form.submitted && confirmacaoDiferente()) {
+          <span class="erro">As senhas não são iguais.</span>
+        }
+      </label>
+
+      <label class="check">
+        <input type="checkbox" name="mostrarSenhas" [(ngModel)]="mostrarSenhas" />
+        Mostrar senhas
+      </label>
+
+      <small class="nota"><app-icone nome="cadeado" /> Depois da troca, as outras sessões abertas precisam entrar de novo.</small>
+
+      <footer class="modal-acoes">
+        <button type="button" class="btn-contorno" (click)="fechar.emit()">Cancelar</button>
+        <button type="submit" class="btn-verde"><app-icone nome="check" /> Alterar senha</button>
+      </footer>
+    </form>
+  </div>
+</div>
