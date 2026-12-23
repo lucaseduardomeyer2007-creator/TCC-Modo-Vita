@@ -2,6 +2,7 @@ import { Component, computed, signal } from '@angular/core';
 import { Icone } from '../../shared/icone/icone';
 import { Aviso, PopupSucesso } from '../../shared/popup-sucesso/popup-sucesso';
 import { ModalCompromisso } from './modal-compromisso/modal-compromisso';
+import { ModalDetalhes } from './modal-detalhes/modal-detalhes';
 import {
   DIAS_SEMANA_CURTO,
   MESES,
@@ -25,7 +26,7 @@ export interface Compromisso {
 
 @Component({
   selector: 'app-calendario',
-  imports: [Icone, PopupSucesso, ModalCompromisso],
+  imports: [Icone, PopupSucesso, ModalCompromisso, ModalDetalhes],
   templateUrl: './calendario.html',
   styleUrl: './calendario.scss',
 })
@@ -113,6 +114,16 @@ export class Calendario {
     console.log('Novo compromisso (visual):', compromisso);
     this.mostrarNovoCompromisso.set(false);
     this.avisar('Compromisso criado com sucesso!');
+  }
+
+  // ===== Modal "Detalhes do compromisso" — null = fechado, um compromisso = aberto com ele =====
+  protected readonly compromissoAberto = signal<Compromisso | null>(null);
+
+  /** Fecha o modal e mostra no calendário o dia do compromisso (evento `verNoCalendario`). */
+  protected verNoCalendario(data: Date): void {
+    this.compromissoAberto.set(null);
+    this.mesAtual.set(new Date(data.getFullYear(), data.getMonth(), 1));
+    this.diaSelecionado.set(inicioDoDia(data));
   }
 
   // ===== Pop-up de sucesso — simula as ações até existir back-end =====

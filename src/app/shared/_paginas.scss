@@ -210,6 +210,12 @@
     &:hover {
       background: var(--campo);
     }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      background: var(--branco);
+    }
   }
 
   .btn-icone-pequeno {

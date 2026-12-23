@@ -1,0 +1,31 @@
+/* O visual do modal (fundo, caixa, topo e botões) vem de src/app/shared/_modal.scss. */
+@use '../../../shared/modal';
+
+.modal-topo .tag {
+  display: inline-block;
+  margin-bottom: 6px;
+}
+
+.dados {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  app-icone {
+    color: var(--verde);
+  }
+}
+
+.modal-acoes {
+  margin-top: 16px;
+}

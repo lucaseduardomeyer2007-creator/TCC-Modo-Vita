@@ -1,0 +1,26 @@
+<div class="fundo" (click)="fechar.emit()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-detalhes" (click)="$event.stopPropagation()">
+    <header class="modal-topo">
+      <div>
+        <span class="tag">{{ compromisso().categoria }}</span>
+        <h2 id="titulo-detalhes">{{ compromisso().titulo }}</h2>
+      </div>
+      <button type="button" class="btn-icone-pequeno" (click)="fechar.emit()" aria-label="Fechar">
+        <app-icone nome="fechar" />
+      </button>
+    </header>
+
+    <ul class="dados">
+      <li><app-icone nome="calendario" /> {{ dataPorExtenso() }}</li>
+      <li><app-icone nome="relogio" /> {{ compromisso().horario }}</li>
+      <li><app-icone nome="usuario" /> {{ compromisso().responsavel }}</li>
+    </ul>
+
+    <small class="nota"><app-icone nome="sino" /> A família recebe o lembrete conforme as preferências de cada pessoa.</small>
+
+    <footer class="modal-acoes">
+      <button type="button" class="btn-contorno" (click)="fechar.emit()">Fechar</button>
+      <button type="button" class="btn-verde" (click)="verNoCalendario.emit(compromisso().data)"><app-icone nome="calendario" /> Ver no calendário</button>
+    </footer>
+  </div>
+</div>

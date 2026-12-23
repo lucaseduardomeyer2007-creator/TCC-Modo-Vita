@@ -80,7 +80,7 @@
       } @else {
         <small class="bloco">Nada agendado por enquanto.</small>
       }
-      <button type="button" class="btn-contorno largura-total" (click)="avisar('Detalhes do compromisso abertos!')">Ver detalhes</button>
+      <button type="button" class="btn-contorno largura-total" [disabled]="!proximo()" (click)="compromissoAberto.set(proximo())">Ver detalhes</button>
     </article>
   </aside>
 </div>
@@ -97,6 +97,11 @@
 <!-- ===== Modal "Novo compromisso" (a data começa no dia selecionado) ===== -->
 @if (mostrarNovoCompromisso()) {
   <app-modal-compromisso [dataInicial]="diaSelecionado()" [categorias]="nomesCategorias" (fechar)="mostrarNovoCompromisso.set(false)" (criar)="criarCompromisso($event)" />
+}
+
+<!-- ===== Modal "Detalhes do compromisso" ===== -->
+@if (compromissoAberto(); as c) {
+  <app-modal-detalhes [compromisso]="c" (fechar)="compromissoAberto.set(null)" (verNoCalendario)="verNoCalendario($event)" />
 }
 
 <!-- ===== Pop-up de sucesso (simulação, sem back-end) ===== -->
