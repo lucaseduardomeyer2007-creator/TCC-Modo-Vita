@@ -1,0 +1,26 @@
+/* O visual do modal (fundo, caixa, topo, botões e validação) vem de src/app/shared/_modal.scss. */
+@use '../../../shared/modal';
+
+.pessoa {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--verde-suave);
+  color: var(--verde-escuro);
+  font-weight: 600;
+}
+
+.descricao {
+  margin: -8px 0 16px;
+  color: var(--texto-suave);
+  font-size: 0.8rem;
+}

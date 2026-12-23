@@ -1,0 +1,58 @@
+<div class="fundo" (click)="fechar.emit()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-membro" (click)="$event.stopPropagation()">
+    <header class="modal-topo">
+      <div class="pessoa">
+        <span class="avatar">{{ membro().iniciais }}</span>
+        <div>
+          <h2 id="titulo-membro">{{ membro().nome }}</h2>
+          <p>{{ membro().parentesco }}{{ membro().idade !== null ? ' • ' + membro().idade + ' anos' : '' }}</p>
+        </div>
+      </div>
+      <button type="button" class="btn-icone-pequeno" (click)="fechar.emit()" aria-label="Fechar">
+        <app-icone nome="fechar" />
+      </button>
+    </header>
+
+    @if (membro().descricao) {
+      <p class="descricao">{{ membro().descricao }}</p>
+    }
+
+    <form (ngSubmit)="salvarMembro()" novalidate>
+      <label class="campo">
+        Papel na família
+        <select name="papel" [(ngModel)]="papel">
+          @for (p of papeis; track p) {
+            <option [value]="p">{{ p }}</option>
+          }
+        </select>
+      </label>
+
+      <div class="linha">
+        <label class="campo">
+          Rotina e tarefas
+          <select name="rotinaTarefas" [(ngModel)]="rotinaTarefas">
+            @for (n of niveis; track n) {
+              <option [value]="n">{{ n }}</option>
+            }
+          </select>
+        </label>
+
+        <label class="campo">
+          Financeiro
+          <select name="financeiro" [(ngModel)]="financeiro">
+            @for (n of niveis; track n) {
+              <option [value]="n">{{ n }}</option>
+            }
+          </select>
+        </label>
+      </div>
+
+      <small class="nota"><app-icone nome="cadeado" /> Administradores podem convidar pessoas e mudar permissões.</small>
+
+      <footer class="modal-acoes">
+        <button type="button" class="btn-contorno" (click)="fechar.emit()">Cancelar</button>
+        <button type="submit" class="btn-verde"><app-icone nome="check" /> Salvar alterações</button>
+      </footer>
+    </form>
+  </div>
+</div>

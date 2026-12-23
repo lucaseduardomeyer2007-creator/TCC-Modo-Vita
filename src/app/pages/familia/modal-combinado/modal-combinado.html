@@ -1,0 +1,44 @@
+<div class="fundo" (click)="fechar.emit()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-combinado" (click)="$event.stopPropagation()">
+    <header class="modal-topo">
+      <div>
+        <h2 id="titulo-combinado">Novo combinado</h2>
+        <p>Uma regra que a família decidiu junto e que todos podem ver.</p>
+      </div>
+      <button type="button" class="btn-icone-pequeno" (click)="fechar.emit()" aria-label="Fechar">
+        <app-icone nome="fechar" />
+      </button>
+    </header>
+
+    <form #form="ngForm" (ngSubmit)="criarCombinado(form)" novalidate>
+      <label class="campo">
+        Combinado
+        <input name="titulo" type="text" placeholder="Ex.: Jantar juntos às sextas" maxlength="60" [(ngModel)]="titulo" required pattern=".*\S.*" #tituloCtrl="ngModel" [class.invalido]="form.submitted && tituloCtrl.invalid" />
+        @if (form.submitted && tituloCtrl.invalid) {
+          <span class="erro">Escreva o combinado.</span>
+        }
+      </label>
+
+      <label class="campo">
+        Detalhes — opcional
+        <input name="descricao" type="text" placeholder="Ex.: Celular fora da mesa" maxlength="120" [(ngModel)]="descricao" />
+      </label>
+
+      <div class="campo" role="radiogroup" aria-labelledby="rotulo-icone">
+        <span id="rotulo-icone">Ícone</span>
+        <div class="icones">
+          @for (i of icones; track i.nome) {
+            <button type="button" role="radio" [attr.aria-checked]="icone === i.nome" [attr.aria-label]="i.rotulo" [title]="i.rotulo" [class.ativo]="icone === i.nome" (click)="icone = i.nome">
+              <app-icone [nome]="i.nome" />
+            </button>
+          }
+        </div>
+      </div>
+
+      <footer class="modal-acoes">
+        <button type="button" class="btn-contorno" (click)="fechar.emit()">Cancelar</button>
+        <button type="submit" class="btn-verde"><app-icone nome="mais" /> Criar combinado</button>
+      </footer>
+    </form>
+  </div>
+</div>

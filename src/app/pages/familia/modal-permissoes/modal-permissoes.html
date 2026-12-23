@@ -1,0 +1,71 @@
+<div class="fundo" (click)="fechar.emit()">
+  <div class="modal modal-largo" role="dialog" aria-modal="true" aria-labelledby="titulo-permissoes" (click)="$event.stopPropagation()">
+    <header class="modal-topo">
+      <div>
+        <h2 id="titulo-permissoes">Editar permissões</h2>
+        <p>Escolha o que cada pessoa pode fazer em cada área.</p>
+      </div>
+      <button type="button" class="btn-icone-pequeno" (click)="fechar.emit()" aria-label="Fechar">
+        <app-icone nome="fechar" />
+      </button>
+    </header>
+
+    <form (ngSubmit)="salvarPermissoes()" novalidate>
+      @if (linhas.length) {
+        <div class="tabela-rolagem">
+          <table class="tabela">
+            <thead>
+              <tr>
+                <th>Pessoa</th>
+                <th>Rotina e tarefas</th>
+                <th>Financeiro</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (p of linhas; track p.nome; let i = $index) {
+                <tr>
+                  <td><strong>{{ p.nome }}</strong></td>
+                  <td>
+                    <label class="campo">
+                      <select [name]="'rotina-' + i" [(ngModel)]="p.rotinaTarefas" [attr.aria-label]="'Rotina e tarefas de ' + p.nome">
+                        @for (n of niveis; track n) {
+                          <option [value]="n">{{ n }}</option>
+                        }
+                      </select>
+                    </label>
+                  </td>
+                  <td>
+                    <label class="campo">
+                      <select [name]="'financeiro-' + i" [(ngModel)]="p.financeiro" [attr.aria-label]="'Financeiro de ' + p.nome">
+                        @for (n of niveis; track n) {
+                          <option [value]="n">{{ n }}</option>
+                        }
+                      </select>
+                    </label>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <div class="estado-vazio">
+          <span class="item-icone"><app-icone nome="familia" /></span>
+          <strong>Ninguém na família ainda</strong>
+          <small>Convide alguém primeiro. Depois você escolhe as permissões aqui.</small>
+        </div>
+      }
+
+      <small class="nota">
+        <app-icone nome="cadeado" /> Gerenciar: cria e edita • Participar: marca o que fez • Visualizar: só vê.
+      </small>
+
+      <footer class="modal-acoes">
+        <button type="button" class="btn-contorno" (click)="fechar.emit()">{{ linhas.length ? 'Cancelar' : 'Fechar' }}</button>
+        @if (linhas.length) {
+          <button type="submit" class="btn-verde"><app-icone nome="check" /> Salvar permissões</button>
+        }
+      </footer>
+    </form>
+  </div>
+</div>

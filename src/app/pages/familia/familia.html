@@ -19,7 +19,7 @@
       <small>{{ m.parentesco }}{{ m.idade !== null ? ' • ' + m.idade + ' anos' : '' }}</small>
       <span class="tag" [class.tag-neutra]="m.papel === 'Membro'">{{ m.papel }}</span>
       <p>{{ m.descricao }}</p>
-      <button type="button" class="btn-contorno" (click)="avisar('Perfil aberto!')">Ver perfil e permissões</button>
+      <button type="button" class="btn-contorno" (click)="membroAberto.set(m)">Ver perfil e permissões</button>
     </article>
   } @empty {
     <article class="card membros-vazio">
@@ -40,7 +40,7 @@
         <h3>Permissões da família</h3>
         <small>Cada pessoa acessa apenas o que faz sentido.</small>
       </div>
-      <a href="#" (click)="$event.preventDefault(); avisar('Permissões atualizadas!')">Editar permissões</a>
+      <a href="#" (click)="$event.preventDefault(); mostrarPermissoes.set(true)">Editar permissões</a>
     </header>
 
     <div class="tabela-rolagem">
@@ -100,7 +100,7 @@
   <article class="card">
     <header class="card-topo">
       <h3>Combinados da casa</h3>
-      <a href="#" (click)="$event.preventDefault(); avisar('Combinados atualizados!')">Editar</a>
+      <a href="#" (click)="$event.preventDefault(); mostrarCombinado.set(true)">Novo combinado</a>
     </header>
 
     <ul class="lista combinados">
@@ -136,6 +136,21 @@
 <!-- ===== Modal "Convidar pessoa" ===== -->
 @if (mostrarConvite()) {
   <app-modal-convite (fechar)="mostrarConvite.set(false)" (enviar)="convidar($event)" />
+}
+
+<!-- ===== Modal "Editar permissões" ===== -->
+@if (mostrarPermissoes()) {
+  <app-modal-permissoes [permissoes]="permissoes()" (fechar)="mostrarPermissoes.set(false)" (salvar)="salvarPermissoes($event)" />
+}
+
+<!-- ===== Modal "Ver perfil e permissões" (abre com a pessoa clicada) ===== -->
+@if (membroAberto(); as m) {
+  <app-modal-membro [membro]="m" [permissao]="permissaoDe(m.nome)" (fechar)="membroAberto.set(null)" (salvar)="salvarMembro($event)" />
+}
+
+<!-- ===== Modal "Novo combinado" ===== -->
+@if (mostrarCombinado()) {
+  <app-modal-combinado (fechar)="mostrarCombinado.set(false)" (criar)="criarCombinado($event)" />
 }
 
 <!-- ===== Pop-up de sucesso (simulação, sem back-end) ===== -->
