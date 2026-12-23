@@ -2,6 +2,8 @@ import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { Icone } from '../../shared/icone/icone';
 import { Aviso, PopupSucesso } from '../../shared/popup-sucesso/popup-sucesso';
+import { Integracao, ModalIntegracao } from './modal-integracao/modal-integracao';
+import { ModalExclusao } from './modal-exclusao/modal-exclusao';
 
 type Aba = 'geral' | 'lembretes' | 'privacidade';
 
@@ -14,7 +16,7 @@ interface ItemPrivacidade {
 
 @Component({
   selector: 'app-configuracoes',
-  imports: [Icone, PopupSucesso],
+  imports: [Icone, PopupSucesso, ModalIntegracao, ModalExclusao],
   templateUrl: './configuracoes.html',
   styleUrl: './configuracoes.scss',
 })
@@ -48,6 +50,28 @@ export class Configuracoes {
   protected sairDaConta(): void {
     // Sem back-end ainda: apenas volta para o login.
     this.router.navigate(['/login']);
+  }
+
+  // ===== Modal "Configurar integração" — false = fechado, true = aberto =====
+  protected readonly mostrarIntegracao = signal(false);
+
+  /** Chamado quando o modal conecta a agenda (evento `conectar`). */
+  protected conectarAgenda(integracao: Integracao): void {
+    // Apenas visual por enquanto — quando houver back-end, a conexão com a agenda começa aqui.
+    console.log('Integração (visual):', integracao);
+    this.mostrarIntegracao.set(false);
+    this.avisar('Integração configurada com sucesso!');
+  }
+
+  // ===== Modal "Solicitar exclusão da conta" — false = fechado, true = aberto =====
+  protected readonly mostrarExclusao = signal(false);
+
+  /** Chamado quando a pessoa confirma a exclusão (evento `confirmar`). */
+  protected solicitarExclusao(motivo: string): void {
+    // Apenas visual por enquanto — quando houver back-end, o pedido será enviado para a API aqui.
+    console.log('Pedido de exclusão (visual):', { motivo: motivo || 'não informado' });
+    this.mostrarExclusao.set(false);
+    this.avisar('Pedido de exclusão enviado!');
   }
 
   // ===== Pop-up de sucesso — simula as ações até existir back-end =====

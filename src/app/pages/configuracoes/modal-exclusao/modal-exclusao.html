@@ -1,0 +1,48 @@
+<div class="fundo" (click)="fechar.emit()">
+  <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="titulo-exclusao" aria-describedby="texto-exclusao" (click)="$event.stopPropagation()">
+    <header class="modal-topo">
+      <div>
+        <h2 id="titulo-exclusao">Excluir sua conta?</h2>
+        <p id="texto-exclusao">Seu perfil, suas tarefas e seus registros serão apagados em até 30 dias.</p>
+      </div>
+      <button type="button" class="btn-icone-pequeno" (click)="fechar.emit()" aria-label="Fechar">
+        <app-icone nome="fechar" />
+      </button>
+    </header>
+
+    <form #form="ngForm" (ngSubmit)="confirmarExclusao(form)" novalidate>
+      <div class="alerta">
+        <app-icone nome="info" />
+        <span>Se você for a única pessoa administradora, escolha outra antes, ou a família ficará sem quem gerencie as permissões.</span>
+      </div>
+
+      <label class="campo">
+        Por que você quer sair? — opcional
+        <select name="motivo" [(ngModel)]="motivo">
+          <option value="">Prefiro não dizer</option>
+          @for (m of motivos; track m) {
+            <option [value]="m">{{ m }}</option>
+          }
+        </select>
+      </label>
+
+      <label class="check" [class.invalido]="form.submitted && !entendeu">
+        <input type="checkbox" name="entendeu" [(ngModel)]="entendeu" required />
+        <span>Entendi que isso não pode ser desfeito depois do prazo.</span>
+      </label>
+
+      <label class="campo">
+        Para confirmar, digite {{ palavra }}
+        <input name="confirmacao" type="text" autocomplete="off" [(ngModel)]="confirmacao" required #confirmacaoCtrl="ngModel" [class.invalido]="form.submitted && !palavraCerta()" />
+        @if (form.submitted && !palavraCerta()) {
+          <span class="erro">Digite {{ palavra }} para confirmar.</span>
+        }
+      </label>
+
+      <footer class="modal-acoes">
+        <button type="button" class="btn-contorno" (click)="fechar.emit()">Manter minha conta</button>
+        <button type="submit" class="btn-perigo">Solicitar exclusão</button>
+      </footer>
+    </form>
+  </div>
+</div>

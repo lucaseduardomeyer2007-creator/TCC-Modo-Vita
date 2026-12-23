@@ -1,0 +1,62 @@
+<div class="fundo" (click)="fechar.emit()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-integracao" (click)="$event.stopPropagation()">
+    <header class="modal-topo">
+      <div>
+        <h2 id="titulo-integracao">Configurar integração</h2>
+        <p>Veja os compromissos da família também na sua agenda.</p>
+      </div>
+      <button type="button" class="btn-icone-pequeno" (click)="fechar.emit()" aria-label="Fechar">
+        <app-icone nome="fechar" />
+      </button>
+    </header>
+
+    <form #form="ngForm" (ngSubmit)="conectarAgenda(form)" novalidate>
+      <label class="campo">
+        Agenda
+        <select name="servico" [(ngModel)]="servico">
+          @for (s of servicos; track s) {
+            <option [value]="s">{{ s }}</option>
+          }
+        </select>
+      </label>
+
+      <div class="campo" role="radiogroup" aria-labelledby="rotulo-direcao">
+        <span id="rotulo-direcao">Sincronizar</span>
+        <div class="escolha">
+          @for (d of direcoes; track d.valor) {
+            <button type="button" role="radio" [attr.aria-checked]="direcao === d.valor" [class.ativo]="direcao === d.valor" (click)="direcao = d.valor">{{ d.rotulo }}</button>
+          }
+        </div>
+        <small class="nota">
+          @switch (direcao) {
+            @case ('Enviar') { Os compromissos do Modo Vitta aparecem na sua agenda. }
+            @case ('Receber') { Os eventos da sua agenda aparecem no calendário da família. }
+            @default { As duas agendas ficam iguais. }
+          }
+        </small>
+      </div>
+
+      <fieldset class="checks">
+        <legend>Quais categorias</legend>
+        <div class="categorias">
+          @for (c of categorias; track c) {
+            <label class="check">
+              <input type="checkbox" [name]="'cat-' + c" [(ngModel)]="marcadas[c]" />
+              {{ c }}
+            </label>
+          }
+        </div>
+        @if (tentouSalvar && escolhidas().length === 0) {
+          <span class="erro">Marque pelo menos uma categoria.</span>
+        }
+      </fieldset>
+
+      <small class="nota"><app-icone nome="cadeado" /> Você vai entrar na conta da agenda numa janela dela. O Modo Vitta não vê sua senha.</small>
+
+      <footer class="modal-acoes">
+        <button type="button" class="btn-contorno" (click)="fechar.emit()">Cancelar</button>
+        <button type="submit" class="btn-verde"><app-icone nome="calendario" /> Conectar agenda</button>
+      </footer>
+    </form>
+  </div>
+</div>

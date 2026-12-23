@@ -1,0 +1,22 @@
+/* O visual do modal (fundo, caixa, topo, botões e validação) vem de src/app/shared/_modal.scss. */
+@use '../../../shared/modal';
+
+.alerta {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fdf3f2;
+  color: #a5281b;
+  font-size: 0.75rem;
+
+  app-icone {
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+}
+
+.check.invalido {
+  color: #d93025;
+}

@@ -185,7 +185,7 @@
         </div>
       </div>
       <small>Ao configurar, escolha o calendário e quais compromissos deseja sincronizar. Nenhuma conexão está ativa.</small>
-      <button type="button" class="btn-contorno largura-total" (click)="avisar('Integração configurada com sucesso!')">
+      <button type="button" class="btn-contorno largura-total" (click)="mostrarIntegracao.set(true)">
         Configurar integração
       </button>
     </article>
@@ -214,11 +214,21 @@
       <button type="button" class="btn-contorno largura-total" (click)="sairDaConta()">
         <app-icone nome="sair" /> Sair da conta
       </button>
-      <a href="#" class="perigo" (click)="$event.preventDefault(); avisar('Pedido de exclusão enviado!')">Solicitar exclusão da conta</a>
+      <a href="#" class="perigo" (click)="$event.preventDefault(); mostrarExclusao.set(true)">Solicitar exclusão da conta</a>
       <small>Você receberá orientações antes de confirmar a exclusão.</small>
     </article>
   </aside>
 </div>
+
+<!-- ===== Modal "Configurar integração" ===== -->
+@if (mostrarIntegracao()) {
+  <app-modal-integracao (fechar)="mostrarIntegracao.set(false)" (conectar)="conectarAgenda($event)" />
+}
+
+<!-- ===== Modal "Solicitar exclusão da conta" ===== -->
+@if (mostrarExclusao()) {
+  <app-modal-exclusao (fechar)="mostrarExclusao.set(false)" (confirmar)="solicitarExclusao($event)" />
+}
 
 <!-- ===== Pop-up de sucesso (simulação, sem back-end) ===== -->
 @if (aviso(); as a) {
