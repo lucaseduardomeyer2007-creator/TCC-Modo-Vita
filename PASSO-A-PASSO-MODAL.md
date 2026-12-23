@@ -395,4 +395,8 @@ Antes, esse botão chamava `avisar(...)` e só mostrava o pop-up. Agora ele abre
    - Faça o botão chamar `.set(true)` e adicione o `@if` com `(fechar)` e `(enviar)`.
 6. Teste os 5 itens do Passo 7.
 
-Os modais **Nova tarefa** (Tarefas), **Novo compromisso** (Calendário), **Nova transação** (Financeiro) e **Adicionar atividade** (Rotina) já foram feitos seguindo este roteiro. Veja o resumo em [ALTERACOES.md](ALTERACOES.md).
+Todos os modais do app já foram feitos seguindo este roteiro: os de criar (Nova tarefa, Novo compromisso, Nova transação, Adicionar atividade) e os outros, como Editar orçamento, Alterar senha e Exportar relatório. Veja a lista completa em [ALTERACOES.md](ALTERACOES.md).
+
+Dois casos diferentes que aparecem neles:
+- **Modal usado por mais de uma página:** o modal de lembretes fica em `src/app/shared/modal-lembretes/`, e o `@use` do estilo vira `@use '../modal';`.
+- **Modal que abre com uma pessoa ou um item:** em vez de `signal(false)`, a página guarda o item aberto, como `signal<Membro | null>(null)`. `null` quer dizer fechado, e o `@if (membroAberto(); as m)` passa o item para o modal.

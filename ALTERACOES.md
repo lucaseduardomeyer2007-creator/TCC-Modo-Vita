@@ -347,3 +347,37 @@ Pedido: fazer os modais que faltavam, só no front-end. Os botões de criar, que
 | `PASSO-A-PASSO-MODAL.md` | Diz que o estilo foi para `_modal.scss` e que os 4 modais já foram feitos. |
 
 Verificação: o build passou sem erros. No navegador, em cada uma das 4 telas: enviar vazio mostra os erros e o modal continua aberto; enviar preenchido fecha o modal, mostra o pop-up e registra os dados no console; o Esc fecha o modal.
+
+---
+
+## Etapa seguinte: os modais que faltavam
+
+Pedido: fazer o resto dos modais, **só no front-end**. O back-end e o banco de dados vêm depois. Os botões e links que antes só mostravam o pop-up de sucesso agora abrem um modal. Todos seguem o roteiro de [PASSO-A-PASSO-MODAL.md](PASSO-A-PASSO-MODAL.md): ao enviar, a página registra os dados no console (F12), fecha o modal e mostra o pop-up de sucesso. **Nada é salvo** e nenhuma lista ou valor da tela muda até existir back-end. Cada lugar está marcado no código com o comentário "quando houver back-end, ... aqui".
+
+| Tela | Botão ou link | Pasta do modal | O que tem | Evento |
+|---|---|---|---|---|
+| Financeiro | Editar orçamento | `financeiro/modal-orcamento/` | Limite de gastos do mês (maior que zero) e meta da reserva (opcional). Abre com os valores atuais e avisa se o limite passa das receitas. | `salvar` (`Orcamento`) |
+| Família | Editar permissões | `familia/modal-permissoes/` | Tabela com o nível de cada pessoa em Rotina e tarefas e em Financeiro. Sem ninguém na família, mostra uma mensagem. | `salvar` (`PermissaoMembro[]`) |
+| Família | Ver perfil e permissões | `familia/modal-membro/` | Dados da pessoa clicada, papel e permissões. | `salvar` (`AlteracaoMembro`) |
+| Família | Novo combinado (antes "Editar") | `familia/modal-combinado/` | Combinado, detalhes (opcional) e ícone. | `criar` (`Combinado`) |
+| Perfil | Alterar foto | `perfil/modal-foto/` | Escolha da imagem com prévia redonda. Aceita JPG, PNG ou WebP de até 5 MB. | `salvar` (`File`) |
+| Perfil | Alterar senha | `perfil/modal-senha/` | Senha atual, nova (8 caracteres, com letras e números) e confirmação igual. Opção de mostrar as senhas. **As senhas nunca vão para o console.** | `salvar` (`TrocaSenha`) |
+| Perfil | Revisar compartilhamento | `perfil/modal-compartilhamento/` | Caixas de marcar com o que a família pode ver (e-mail, telefone, nascimento, cidade, saúde). | `salvar` (`Compartilhamento`) |
+| Configurações | Configurar integração | `configuracoes/modal-integracao/` | Agenda (Google, Outlook, iCloud), direção da sincronização e categorias (pelo menos uma). Nada é conectado de verdade. | `conectar` (`Integracao`) |
+| Configurações | Solicitar exclusão da conta | `configuracoes/modal-exclusao/` | Motivo (opcional), "Entendi" obrigatório e a palavra EXCLUIR digitada. Botão vermelho. | `confirmar` (motivo) |
+| Relatórios | Exportar relatório | `relatorios/modal-exportar/` | PDF ou Planilha, período e partes do relatório. As partes mudam conforme a aba aberta. Nenhum arquivo é gerado. | `exportar` (`Exportacao`) |
+| Notificações e Rotina | Ajustar lembretes / Configurar lembretes | `shared/modal-lembretes/` | Antecedência de cada tipo, onde receber (app e e-mail) e horário sem avisos. | `salvar` (`AjusteLembretes`) |
+| Rotina | Novo combinado (antes "Gerenciar") | `rotina/modal-atividade/` (reaproveitado) | O mesmo "Adicionar atividade", com o título "Novo combinado" e a repetição já em "Toda semana". | `adicionar` (`NovaAtividade`) |
+| Calendário | Ver detalhes | `calendario/modal-detalhes/` | Só mostra o próximo compromisso (categoria, data por extenso, horário e responsável). "Ver no calendário" leva ao dia dele. O botão fica desativado quando não há compromisso. | `verNoCalendario` (`Date`) |
+
+**Outras mudanças:**
+
+| Arquivo | O que mudou |
+|---|---|
+| `src/app/shared/_modal.scss` | Estilos novos para todos os modais: `.checks` e `.check` (lista de caixas de marcar), `.escolha` (opções em botões lado a lado) e `.btn-perigo` (botão vermelho). |
+| `src/app/shared/_paginas.scss` | O `.btn-contorno` ganhou o visual de desativado (`:disabled`). |
+| `src/app/pages/rotina/modal-atividade/` | Dois `input`s novos: `cabecalho` (o título) e `repeticaoInicial`. O "Adicionar atividade" continua igual. |
+
+**O que ficou como estava:** o link "Configurar" do aviso do Calendário, os botões que salvam formulários que já estão na própria tela (Perfil, Configurações) e o formulário de convite do card da Família continuam só com o pop-up.
+
+Verificação: o build passou sem erros. No navegador, em cada tela: enviar com campos faltando mostra os erros e o modal continua aberto; enviar preenchido fecha o modal, mostra o pop-up e registra os dados no console; o Esc fecha o modal. Os modais que dependem de dados (Editar permissões com pessoas, Ver perfil e Ver detalhes) foram testados com dados de teste colocados só no navegador, sem mudar o código.
