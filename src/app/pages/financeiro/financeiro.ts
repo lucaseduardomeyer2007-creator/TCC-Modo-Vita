@@ -3,6 +3,7 @@ import { Icone } from '../../shared/icone/icone';
 import { Aviso, PopupSucesso } from '../../shared/popup-sucesso/popup-sucesso';
 import { MESES, capitalizar } from '../../shared/datas';
 import { ModalTransacao, NovaTransacao } from './modal-transacao/modal-transacao';
+import { ModalOrcamento, Orcamento } from './modal-orcamento/modal-orcamento';
 
 /** Uma despesa do mês. */
 export interface Despesa {
@@ -34,7 +35,7 @@ const CIRCUNFERENCIA = 2 * Math.PI * 40;
 
 @Component({
   selector: 'app-financeiro',
-  imports: [Icone, PopupSucesso, ModalTransacao],
+  imports: [Icone, PopupSucesso, ModalTransacao, ModalOrcamento],
   templateUrl: './financeiro.html',
   styleUrl: './financeiro.scss',
 })
@@ -92,6 +93,23 @@ export class Financeiro {
     console.log('Nova transação (visual):', transacao);
     this.mostrarNovaTransacao.set(false);
     this.avisar(transacao.tipo === 'Despesa' ? 'Despesa registrada com sucesso!' : 'Receita registrada com sucesso!');
+  }
+
+  // ===== Modal "Editar orçamento" — false = fechado, true = aberto =====
+  protected readonly mostrarOrcamento = signal(false);
+
+  /** Valores atuais, para o modal já abrir preenchido. */
+  protected readonly orcamentoAtual = computed<Orcamento>(() => ({
+    limite: this.orcamento(),
+    metaReserva: this.reserva().meta,
+  }));
+
+  /** Chamado quando o modal salva o orçamento (evento `salvar`). */
+  protected salvarOrcamento(orcamento: Orcamento): void {
+    // Apenas visual por enquanto — quando houver back-end, o orçamento será enviado para a API aqui.
+    console.log('Orçamento (visual):', orcamento);
+    this.mostrarOrcamento.set(false);
+    this.avisar('Orçamento atualizado com sucesso!');
   }
 
   // ===== Pop-up de sucesso — simula as ações até existir back-end =====

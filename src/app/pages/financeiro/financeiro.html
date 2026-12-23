@@ -128,7 +128,7 @@
     </div>
     <div class="barra"><div class="barra-cheia" [style.width.%]="usoOrcamento()"></div></div>
     <small class="bloco">{{ orcamento() ? 'Dentro do combinado.' : 'Defina um orçamento para acompanhar os gastos.' }}</small>
-    <button type="button" class="btn-contorno largura-total" (click)="avisar('Orçamento atualizado!')"><app-icone nome="editar" /> Editar orçamento</button>
+    <button type="button" class="btn-contorno largura-total" (click)="mostrarOrcamento.set(true)"><app-icone nome="editar" /> Editar orçamento</button>
   </article>
 
   <article class="card card-reserva">
@@ -170,6 +170,11 @@
 <!-- ===== Modal "Nova transação" ===== -->
 @if (mostrarNovaTransacao()) {
   <app-modal-transacao (fechar)="mostrarNovaTransacao.set(false)" (registrar)="registrarTransacao($event)" />
+}
+
+<!-- ===== Modal "Editar orçamento" (abre com os valores atuais) ===== -->
+@if (mostrarOrcamento()) {
+  <app-modal-orcamento [atual]="orcamentoAtual()" [receitas]="receitas()" (fechar)="mostrarOrcamento.set(false)" (salvar)="salvarOrcamento($event)" />
 }
 
 <!-- ===== Pop-up de sucesso (simulação, sem back-end) ===== -->

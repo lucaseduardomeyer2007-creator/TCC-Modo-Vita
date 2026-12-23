@@ -98,3 +98,96 @@ form {
 @keyframes subir {
   from { opacity: 0; transform: translateY(12px); }
 }
+
+/* ===== Lista de caixas de marcar (ex.: o que exportar, o que compartilhar) ===== */
+.checks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  legend {
+    margin-bottom: 8px;
+    padding: 0;
+    font-size: 0.72rem;
+    font-weight: 500;
+  }
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.8rem;
+  cursor: pointer;
+
+  input {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    margin: 2px 0 0;
+    accent-color: var(--verde);
+  }
+
+  small {
+    display: block;
+    color: var(--texto-suave);
+    font-size: 0.7rem;
+  }
+}
+
+/* ===== Escolha entre poucas opções, em botões lado a lado (ex.: PDF / Planilha) ===== */
+.escolha {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--campo);
+
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--texto-suave);
+    font: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+
+    &.ativo {
+      background: var(--branco);
+      color: var(--verde-escuro);
+      font-weight: 600;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+  }
+}
+
+/* ===== Botão de ação perigosa (ex.: excluir a conta) ===== */
+.btn-perigo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #c0392b;
+  color: var(--branco);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: #a5281b;
+  }
+}
