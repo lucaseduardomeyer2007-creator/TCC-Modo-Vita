@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { Icone } from '../../shared/icone/icone';
 import { Aviso, PopupSucesso } from '../../shared/popup-sucesso/popup-sucesso';
 import { MESES, capitalizar } from '../../shared/datas';
+import { Exportacao, ModalExportar } from './modal-exportar/modal-exportar';
 
 /** Receitas e despesas de um mês (gráfico de barras). */
 export interface PontoHistorico {
@@ -26,7 +27,7 @@ const CIRCUNFERENCIA = 2 * Math.PI * 40;
 
 @Component({
   selector: 'app-relatorios',
-  imports: [Icone, PopupSucesso, RouterLink],
+  imports: [Icone, PopupSucesso, RouterLink, ModalExportar],
   templateUrl: './relatorios.html',
   styleUrl: './relatorios.scss',
 })
@@ -88,6 +89,17 @@ export class Relatorios {
 
   protected moeda(valor: number): string {
     return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  }
+
+  // ===== Modal "Exportar relatório" — false = fechado, true = aberto =====
+  protected readonly mostrarExportar = signal(false);
+
+  /** Chamado quando o modal exporta o relatório (evento `exportar`). */
+  protected exportarRelatorio(exportacao: Exportacao): void {
+    // Apenas visual por enquanto — quando houver back-end, o arquivo será gerado aqui.
+    console.log('Exportar relatório (visual):', exportacao);
+    this.mostrarExportar.set(false);
+    this.avisar('Relatório exportado com sucesso!');
   }
 
   // ===== Pop-up de sucesso — simula as ações até existir back-end =====

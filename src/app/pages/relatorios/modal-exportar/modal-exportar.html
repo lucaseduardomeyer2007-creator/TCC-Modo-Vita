@@ -1,0 +1,54 @@
+<div class="fundo" (click)="fechar.emit()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-exportar" (click)="$event.stopPropagation()">
+    <header class="modal-topo">
+      <div>
+        <h2 id="titulo-exportar">Exportar relatório</h2>
+        <p>{{ aba() === 'financeiro' ? 'Relatório financeiro' : 'Relatório de rotina e tarefas' }} para guardar ou imprimir.</p>
+      </div>
+      <button type="button" class="btn-icone-pequeno" (click)="fechar.emit()" aria-label="Fechar">
+        <app-icone nome="fechar" />
+      </button>
+    </header>
+
+    <form #form="ngForm" (ngSubmit)="exportarRelatorio(form)" novalidate>
+      <div class="campo" role="radiogroup" aria-labelledby="rotulo-formato">
+        <span id="rotulo-formato">Formato</span>
+        <div class="escolha">
+          @for (f of formatos; track f) {
+            <button type="button" role="radio" [attr.aria-checked]="formato === f" [class.ativo]="formato === f" (click)="formato = f">
+              <app-icone [nome]="f === 'PDF' ? 'documento' : 'relatorios'" /> {{ f }}
+            </button>
+          }
+        </div>
+        <small class="nota">{{ formato === 'PDF' ? 'Bom para imprimir ou mandar para alguém.' : 'Abre no Excel ou no Google Planilhas (arquivo .csv).' }}</small>
+      </div>
+
+      <label class="campo">
+        Período
+        <select name="periodo" [(ngModel)]="periodo">
+          @for (p of periodos; track p) {
+            <option [value]="p">{{ p }}</option>
+          }
+        </select>
+      </label>
+
+      <fieldset class="checks">
+        <legend>O que incluir</legend>
+        @for (s of secoes; track s) {
+          <label class="check">
+            <input type="checkbox" [name]="'secao-' + $index" [(ngModel)]="marcadas[s]" />
+            {{ s }}
+          </label>
+        }
+        @if (tentouSalvar && escolhidas().length === 0) {
+          <span class="erro">Marque pelo menos uma parte do relatório.</span>
+        }
+      </fieldset>
+
+      <footer class="modal-acoes">
+        <button type="button" class="btn-contorno" (click)="fechar.emit()">Cancelar</button>
+        <button type="submit" class="btn-verde"><app-icone nome="exportar" /> Exportar {{ formato }}</button>
+      </footer>
+    </form>
+  </div>
+</div>

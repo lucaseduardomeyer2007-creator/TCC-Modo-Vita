@@ -14,7 +14,7 @@
   </div>
   <div class="pagina-acoes">
     <button type="button" class="btn-contorno"><app-icone nome="calendario" /> {{ mesReferencia }}</button>
-    <button type="button" class="btn-verde" (click)="avisar('Relatório exportado com sucesso!')">
+    <button type="button" class="btn-verde" (click)="mostrarExportar.set(true)">
       <app-icone nome="exportar" /> Exportar relatório
     </button>
   </div>
@@ -191,6 +191,11 @@
       <a routerLink="/tarefas" class="btn-contorno">Abrir tarefas</a>
     </div>
   </article>
+}
+
+<!-- ===== Modal "Exportar relatório" (as partes mudam conforme a aba aberta) ===== -->
+@if (mostrarExportar()) {
+  <app-modal-exportar [aba]="aba()" (fechar)="mostrarExportar.set(false)" (exportar)="exportarRelatorio($event)" />
 }
 
 <!-- ===== Pop-up de sucesso (simulação, sem back-end) ===== -->
